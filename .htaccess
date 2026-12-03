@@ -1,0 +1,21 @@
+﻿Options -Indexes
+RewriteEngine On
+
+# Block direct browser access to internal repository folders and hidden files
+RewriteRule ^(source|scripts|worker|\.openai|\.git)(/|$) - [F,L]
+RewriteRule (^|/)\. - [F,L]
+
+# Serve dist/index.html for the site root
+RewriteRule ^$ /dist/index.html [L]
+
+# Rewrite requests to files or directories inside dist/
+RewriteCond %{REQUEST_URI} !^/dist/
+RewriteCond %{DOCUMENT_ROOT}/dist%{REQUEST_URI} -f [OR]
+RewriteCond %{DOCUMENT_ROOT}/dist%{REQUEST_URI} -d
+RewriteRule ^(.*)$ /dist/$1 [L]
+
+# Fallback to dist/index.html for clean client-side routes (skipping real files/folders)
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteCond %{REQUEST_URI} !^/dist/
+RewriteRule ^ /dist/index.html [L]
