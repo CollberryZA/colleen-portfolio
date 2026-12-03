@@ -1,0 +1,360 @@
+
+    /* =====================================================================
+       DESIGN TOKENS & GLOBAL RESET (BRAND CONSISTENT WITH HOME PAGE)
+       ===================================================================== */
+    :root {
+      --color-berry: #cb3576;
+      --color-hover-teal: #30D5C8;
+      --color-charcoal: #36383E;
+      --color-charcoal-soft: #43464E;
+      --color-footer-bg: #2B2D31;
+      --color-body-text: #525660;
+      --color-muted-text: #6E7380;
+      --color-card-surface: #F4F4F6;
+      --color-beige-frame: #D6CFAF;
+      --color-sand-band: #EAE4D3;
+      --color-sand-border: #D2C9B0;
+      --color-white: #FFFFFF;
+
+      /* Unified Spacing Rhythm */
+      --section-padding-y: 88px;
+      --container-max-width: 1180px;
+      --container-padding-x: 32px;
+      --grid-gap: 40px;
+
+      /* Pronounced 3D Floating Card Shadow */
+      --shadow-3d-card:
+        0 28px 55px -12px rgba(34, 36, 42, 0.16),
+        0 12px 24px -8px rgba(34, 36, 42, 0.08);
+      --shadow-3d-card-hover:
+        0 36px 64px -12px rgba(34, 36, 42, 0.22),
+        0 16px 32px -8px rgba(34, 36, 42, 0.12);
+      --shadow-3d-note:
+        0 22px 42px -8px rgba(0, 0, 0, 0.24),
+        0 8px 16px -4px rgba(0, 0, 0, 0.10);
+    }
+
+
+.cp-site-header *, .cp-site-footer * {box-sizing:border-box;margin:0;padding:0;}
+.cp-site-header a,.cp-site-footer a {text-decoration:none;}
+.cp-container {max-width:1180px;margin:0 auto;padding:0 32px;}
+    .cp-site-header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background-color: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid #ECEAE4;
+      padding: 16px 0;
+    }
+
+    .cp-header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .cp-brand-lockup {
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .cp-brand-badge {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background-color: var(--color-charcoal);
+      border: 2px solid var(--color-berry);
+      color: var(--color-white);
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 20px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 6px 14px rgba(54, 56, 62, 0.16);
+    }
+
+    .cp-brand-text-group {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .cp-brand-divider {
+      width: 1.5px;
+      height: 32px;
+      background-color: var(--color-berry);
+      opacity: 0.7;
+    }
+
+    .cp-brand-name {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      color: var(--color-charcoal);
+      line-height: 1.2;
+      text-transform: uppercase;
+      display: block;
+    }
+
+    .cp-brand-subtitle {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--color-berry);
+      line-height: 1.3;
+      margin-top: 2px;
+      display: block;
+    }
+
+    .cp-primary-nav {
+      display: flex;
+      align-items: center;
+      gap: 32px;
+    }
+
+    .cp-nav-item {
+      font-size: 15px;
+      font-weight: 500;
+      color: var(--color-charcoal);
+      padding: 6px 2px;
+      position: relative;
+      transition: color 0.2s ease;
+    }
+
+    .cp-nav-item:hover {
+      color: var(--color-hover-teal);
+    }
+
+    .cp-nav-item.active {
+      color: var(--color-berry);
+      font-weight: 600;
+    }
+
+    .cp-nav-item.active::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -2px;
+      height: 2.5px;
+      background-color: var(--color-berry);
+      border-radius: 99px;
+    }
+
+    .cp-site-footer {
+      background-color: var(--color-footer-bg);
+      color: #E2E4E9;
+      padding-top: 68px;
+      padding-bottom: 28px;
+    }
+
+    .cp-footer-grid {
+      display: grid;
+      grid-template-columns: 1.35fr 0.85fr 0.95fr 1.15fr;
+      gap: 36px;
+      align-items: start;
+      padding-bottom: 48px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .cp-footer-brand-col {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+    }
+
+    .cp-footer-brand-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+    }
+
+    .cp-footer-badge {
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      background-color: var(--color-charcoal);
+      border: 2px solid var(--color-berry);
+      color: var(--color-white);
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 23px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: -12px; /* Lifts circular badge slightly so top of COLLEEN THOMAS aligns flush with column headings */
+    }
+
+    .cp-footer-brand-divider {
+      width: 1.5px;
+      height: 36px;
+      background-color: var(--color-berry);
+      opacity: 0.75;
+      margin-top: 2px;
+    }
+
+    .cp-footer-brand-name {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      color: var(--color-white);
+      line-height: 1.15;
+      text-transform: uppercase;
+    }
+
+    .cp-footer-brand-role {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--color-berry);
+      margin-top: 4px;
+    }
+
+    .cp-footer-slogan {
+      font-size: 13.5px;
+      color: #C7CBD3;
+      line-height: 1.65;
+      margin-top: 18px;
+      max-width: 290px;
+    }
+
+    .cp-footer-col-title {
+      font-size: 12.5px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--color-white);
+      line-height: 1.2;
+      margin-bottom: 18px;
+    }
+
+    .cp-footer-links {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      font-size: 14px;
+      color: #D2D5DC;
+    }
+
+    .cp-footer-links a,
+    .cp-footer-links button {
+      color: #D2D5DC;
+      text-align: left;
+      font-size: 14px;
+      transition: color 0.2s ease;
+    }
+
+    .cp-footer-links a:hover,
+    .cp-footer-links button:hover {
+      color: var(--color-hover-teal);
+    }
+
+    .cp-footer-social-row {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-top: 20px;
+    }
+
+    .cp-footer-social-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 10px 20px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      color: var(--color-white);
+      font-size: 13.5px;
+      font-weight: 600;
+      transition: background-color 0.22s ease, border-color 0.22s ease, color 0.22s ease, transform 0.22s ease;
+    }
+
+    .cp-footer-social-btn:hover {
+      background-color: var(--color-hover-teal);
+      border-color: var(--color-hover-teal);
+      color: var(--color-white);
+      transform: translateY(-2px);
+    }
+
+    .cp-footer-bottom {
+      padding-top: 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      font-size: 12.5px;
+      color: #AEB3BD;
+    }
+
+    .cp-footer-copyright-block {
+      line-height: 1.5;
+    }
+
+    .cp-footer-copyright-block p + p {
+      margin-top: 4px;
+      color: #9399A5;
+    }
+
+    .cp-footer-terms-link {
+      color: #D2D5DC;
+      font-weight: 500;
+      border-bottom: 1px solid transparent;
+      transition: color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .cp-footer-terms-link:hover {
+      color: var(--color-hover-teal);
+      border-color: var(--color-hover-teal);
+    }
+
+    /* =====================================================================
+       6. SMART SCROLL-AWARE "BACK TO TOP" BUTTON
+       ===================================================================== */
+    .back-to-top {
+      position: fixed;
+      right: 28px;
+      bottom: 28px;
+      z-index: 50;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 20px;
+      border-radius: 10px;
+      background-color: var(--color-footer-bg);
+      color: var(--color-white);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      font-size: 13.5px;
+      font-weight: 600;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.24);
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(12px);
+      transition: opacity 0.25s ease, visibility 0.25s ease, transform 0.25s ease, background-color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .back-to-top.visible {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+
+    .back-to-top:hover {
+      background-color: var(--color-hover-teal);
+      border-color: var(--color-hover-teal);
+      color: var(--color-white);
+      transform: translateY(-2px);
+    }
+
+
+.cp-footer-brand-role{color:#fff;}
+@media(max-width:1024px){.cp-footer-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:680px){.cp-header-inner{flex-direction:column;align-items:flex-start}.cp-primary-nav{flex-wrap:wrap;gap:18px}.cp-footer-grid{grid-template-columns:1fr}}

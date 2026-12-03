@@ -1,0 +1,3655 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <!-- Private Resume-Linked Portfolio Protection -->
+  <meta name="robots" content="noindex, nofollow, noarchive" />
+  <meta name="googlebot" content="noindex, nofollow, noarchive" />
+  <title>Colleen Thomas | Portfolio</title>
+
+  <!-- Solid Transparent-Background CT Badge Favicon -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='31' fill='%2336383E'/%3E%3Ccircle cx='32' cy='32' r='27' fill='none' stroke='%23CB3576' stroke-width='2.5'/%3E%3Ctext x='32' y='40' font-family='Georgia,serif' font-weight='700' font-size='24' fill='%23FFFFFF' text-anchor='middle'%3ECT%3C/text%3E%3C/svg%3E" />
+
+  <!-- Google Fonts: Poppins, Playfair Display & Caveat -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Playfair+Display:wght@600;700&family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Font Awesome 6.5.1 Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <style>
+    /* =====================================================================
+       DESIGN TOKENS & GLOBAL RESET (FROZEN UNIFIED PORTFOLIO DESIGN SYSTEM)
+       ===================================================================== */
+    :root {
+      --color-berry: #cb3576;
+      --color-hover-teal: #30D5C8;
+      --color-charcoal: #36383E;
+      --color-charcoal-deep: #2C2E33;
+      --color-footer-bg: #2B2D32;
+      --color-body-text: #4F535E;
+      --color-muted-text: #6B707B;
+      --color-card-surface: #F4F4F6;
+      --color-beige-frame: #D6CFAF;
+      --color-sand-band: #EAE4D3;
+      --color-sand-border: #D2C9B0;
+      --color-sand-divider: #C4B99B;
+      --color-white: #FFFFFF;
+
+      /* Unified 88px Section Rhythm & 1180px Container */
+      --section-padding-y: 88px;
+      --container-max-width: 1180px;
+      --container-padding-x: 32px;
+      --grid-gap: 36px;
+
+      /* 3D Floating Card & Note Shadow System */
+      --shadow-3d-card:
+        0 28px 50px -12px rgba(45, 42, 34, 0.18),
+        0 12px 24px -6px rgba(45, 42, 34, 0.09),
+        0 1px 3px rgba(45, 42, 34, 0.05);
+      --shadow-3d-card-hover:
+        0 36px 64px -12px rgba(45, 42, 34, 0.25),
+        0 16px 32px -6px rgba(45, 42, 34, 0.13),
+        0 2px 6px rgba(45, 42, 34, 0.07);
+      --shadow-3d-note:
+        0 24px 44px -8px rgba(0, 0, 0, 0.24),
+        0 8px 18px -4px rgba(0, 0, 0, 0.11);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Poppins', -apple-system, BlinkMacSystemFont, sans-serif;
+      color: var(--color-body-text);
+      background-color: var(--color-white);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    img, svg {
+      display: block;
+      max-width: 100%;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border: none;
+      background: none;
+    }
+
+    .container {
+      max-width: var(--container-max-width);
+      margin: 0 auto;
+      padding: 0 var(--container-padding-x);
+    }
+
+    /* =====================================================================
+       VIEW SWITCHING TRANSITION
+       ===================================================================== */
+    .page-view {
+      display: none;
+      animation: fadeInView 0.32s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .page-view.active-view {
+      display: block;
+    }
+
+    @keyframes fadeInView {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* =====================================================================
+       1. COMPACT STICKY HEADER & EXACT 5-ITEM NAVIGATION
+       ===================================================================== */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background-color: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid #ECEAE4;
+      padding: 16px 0;
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .brand-lockup {
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+      cursor: pointer;
+    }
+
+    .brand-badge {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background-color: var(--color-charcoal);
+      border: 2px solid var(--color-berry);
+      color: var(--color-white);
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 20px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 6px 14px rgba(54, 56, 62, 0.16);
+      transition: transform 0.25s ease, border-color 0.25s ease;
+    }
+
+    .brand-lockup:hover .brand-badge {
+      transform: scale(1.04);
+      border-color: var(--color-hover-teal);
+    }
+
+    .brand-text-group {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .brand-divider {
+      width: 1.5px;
+      height: 32px;
+      background-color: var(--color-berry);
+      opacity: 0.7;
+    }
+
+    .brand-name {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      color: var(--color-charcoal);
+      line-height: 1.2;
+      text-transform: uppercase;
+      display: block;
+    }
+
+    .brand-subtitle {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--color-berry);
+      line-height: 1.3;
+      margin-top: 2px;
+      display: block;
+    }
+
+    .primary-nav {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+    }
+
+    .nav-item {
+      font-size: 14.5px;
+      font-weight: 500;
+      color: var(--color-charcoal);
+      padding: 6px 2px;
+      position: relative;
+      transition: color 0.2s ease;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+
+    .nav-item:hover {
+      color: var(--color-hover-teal);
+    }
+
+    .nav-item.active {
+      color: var(--color-berry);
+      font-weight: 600;
+    }
+
+    .nav-item.active::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -2px;
+      height: 2.5px;
+      background-color: var(--color-berry);
+      border-radius: 99px;
+    }
+
+    /* =====================================================================
+       2. BUTTONS (TITLE CASE + #30D5C8 HOVER WITH WHITE TEXT)
+       ===================================================================== */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 14px 26px;
+      border-radius: 10px;
+      font-size: 14.5px;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+      transition: background-color 0.22s ease, color 0.22s ease, border-color 0.22s ease, transform 0.22s ease, box-shadow 0.22s ease;
+      cursor: pointer;
+    }
+
+    .btn-primary {
+      background-color: var(--color-berry);
+      color: var(--color-white);
+      box-shadow: 0 8px 18px -4px rgba(203, 53, 118, 0.35);
+    }
+
+    .btn-primary:hover {
+      background-color: var(--color-hover-teal);
+      color: var(--color-white);
+      transform: translateY(-2px);
+      box-shadow: 0 12px 24px -4px rgba(48, 213, 200, 0.42);
+    }
+
+    .btn-secondary {
+      background-color: var(--color-charcoal);
+      color: var(--color-white);
+      box-shadow: 0 8px 18px -4px rgba(54, 56, 62, 0.25);
+    }
+
+    .btn-secondary:hover {
+      background-color: var(--color-hover-teal);
+      color: var(--color-white);
+      transform: translateY(-2px);
+      box-shadow: 0 12px 24px -4px rgba(48, 213, 200, 0.42);
+    }
+
+    .btn-outline {
+      background-color: var(--color-white);
+      color: var(--color-charcoal);
+      border: 1.5px solid #D4D6DC;
+    }
+
+    .btn-outline:hover {
+      background-color: var(--color-hover-teal);
+      border-color: var(--color-hover-teal);
+      color: var(--color-white);
+      transform: translateY(-2px);
+      box-shadow: 0 12px 24px -4px rgba(48, 213, 200, 0.35);
+    }
+
+    /* =====================================================================
+       3. SHARED SECTION RHYTHM, INTRO BANDS & 3D SURFACE CARDS
+       ===================================================================== */
+    .white-section {
+      background-color: var(--color-white);
+      padding: var(--section-padding-y) 0;
+    }
+
+    .sand-band {
+      background-color: var(--color-sand-band);
+      border-top: 1px solid var(--color-sand-border);
+      border-bottom: 1px solid var(--color-sand-border);
+      padding: var(--section-padding-y) 0;
+    }
+
+    .page-intro-band {
+      background-color: var(--color-white);
+      padding-top: var(--section-padding-y);
+      padding-bottom: 48px;
+      border-bottom: 1px solid #EFECE4;
+    }
+
+    .eyebrow-tag,
+    .hero-eyebrow {
+      display: inline-block;
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--color-berry);
+      margin-bottom: 14px;
+    }
+
+    .hero-headline,
+    .page-headline {
+      font-size: 44px;
+      font-weight: 800;
+      color: var(--color-charcoal);
+      line-height: 1.14;
+      letter-spacing: -0.02em;
+      margin-bottom: 18px;
+    }
+
+    .section-heading {
+      font-size: 34px;
+      font-weight: 800;
+      color: var(--color-charcoal);
+      line-height: 1.2;
+      letter-spacing: -0.015em;
+      margin-bottom: 14px;
+    }
+
+    .section-subtext {
+      font-size: 15.5px;
+      color: var(--color-body-text);
+      line-height: 1.7;
+      max-width: 700px;
+      margin-bottom: 44px;
+    }
+
+    /* =====================================================================
+       4. HOME PAGE HERO & PORTRAIT FRAME (20260608_083018_2.jpg)
+       ===================================================================== */
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: var(--grid-gap);
+      align-items: stretch;
+    }
+
+    .hero-content-card {
+      background-color: var(--color-card-surface);
+      border-radius: 24px;
+      padding: 48px;
+      box-shadow: var(--shadow-3d-card);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
+    }
+
+    .hero-content-card::after {
+      content: '';
+      position: absolute;
+      bottom: -16px;
+      left: 8%;
+      right: 8%;
+      height: 20px;
+      background: radial-gradient(ellipse at center, rgba(45, 42, 34, 0.24) 0%, rgba(45, 42, 34, 0) 74%);
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: -1;
+    }
+
+    .hero-content-card:hover {
+      transform: translateY(-6px);
+      box-shadow: var(--shadow-3d-card-hover);
+    }
+
+    .hero-body {
+      font-size: 15.5px;
+      color: var(--color-body-text);
+      line-height: 1.72;
+      margin-bottom: 18px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 16px;
+      margin-top: 24px;
+      margin-bottom: 24px;
+    }
+
+    .hero-availability {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding-top: 18px;
+      border-top: 1px solid #E2E3E7;
+      font-size: 13px;
+      color: var(--color-muted-text);
+      line-height: 1.55;
+    }
+
+    .availability-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background-color: var(--color-berry);
+      margin-top: 6px;
+      flex-shrink: 0;
+    }
+
+    .portrait-wrapper {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .portrait-beige-frame {
+      background-color: var(--color-beige-frame);
+      border-radius: 24px;
+      padding: 12px;
+      flex: 1;
+      display: flex;
+      box-shadow: 0 22px 42px -14px rgba(45, 42, 34, 0.18);
+    }
+
+    .portrait-inner-crop {
+      border-radius: 16px;
+      overflow: hidden;
+      width: 100%;
+      height: 100%;
+      min-height: 480px;
+      background-color: #E8E5DE;
+      position: relative;
+    }
+
+    .portrait-inner-crop img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+    }
+
+    .floating-quote-card {
+      position: absolute;
+      bottom: 22px;
+      right: -18px;
+      width: 295px;
+      background-color: var(--color-white);
+      border-radius: 16px;
+      border-left: 6px solid var(--color-berry);
+      padding: 18px 22px;
+      box-shadow: var(--shadow-3d-note);
+      z-index: 10;
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
+    }
+
+    .floating-quote-card:hover {
+      transform: translateY(-5px) rotate(-0.6deg);
+      box-shadow: 0 32px 54px -10px rgba(0, 0, 0, 0.32);
+    }
+
+    .quote-handwritten {
+      font-family: 'Caveat', cursive;
+      font-size: 24px;
+      font-weight: 700;
+      line-height: 1.22;
+      color: var(--color-charcoal);
+    }
+
+    /* Credibility Sand Band */
+    .credibility-band {
+      background-color: var(--color-sand-band);
+      border-top: 1px solid var(--color-sand-border);
+      border-bottom: 1px solid var(--color-sand-border);
+      padding: 60px 0;
+    }
+
+    .credibility-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+    }
+
+    .credibility-item {
+      padding: 8px 28px;
+      border-right: 1.5px solid var(--color-sand-divider);
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+    }
+
+    .credibility-item:first-child { padding-left: 0; }
+    .credibility-item:last-child { border-right: none; padding-right: 0; }
+
+    .credibility-title {
+      font-size: 16.5px;
+      font-weight: 700;
+      color: var(--color-charcoal);
+      margin-bottom: 8px;
+      line-height: 1.3;
+    }
+
+    .credibility-desc {
+      font-size: 13.5px;
+      color: var(--color-body-text);
+      line-height: 1.6;
+    }
+
+    /* Approach / Short Version */
+    .approach-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.1fr;
+      gap: 48px;
+      align-items: start;
+    }
+
+    .approach-copy {
+      font-size: 15.5px;
+      color: var(--color-body-text);
+      line-height: 1.75;
+    }
+
+    .approach-copy p + p { margin-top: 18px; }
+
+    .approach-principle strong {
+      color: var(--color-charcoal);
+      font-weight: 700;
+    }
+
+    .text-action-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 22px;
+      font-size: 14.5px;
+      font-weight: 600;
+      color: var(--color-berry);
+      border-bottom: 2px solid var(--color-berry);
+      padding-bottom: 3px;
+      transition: color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .text-action-link:hover {
+      color: var(--color-hover-teal);
+      border-color: var(--color-hover-teal);
+    }
+
+    /* Dark Proof Cards Band */
+    .proof-section {
+      background-color: var(--color-charcoal);
+      padding: var(--section-padding-y) 0;
+      color: var(--color-white);
+    }
+
+    .proof-eyebrow {
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--color-beige-frame);
+      margin-bottom: 12px;
+      display: block;
+    }
+
+    .proof-heading {
+      font-size: 36px;
+      font-weight: 800;
+      color: var(--color-white);
+      line-height: 1.18;
+      margin-bottom: 14px;
+    }
+
+    .proof-subtext {
+      font-size: 15px;
+      color: #D2D5DC;
+      line-height: 1.65;
+      max-width: 680px;
+      margin-bottom: 44px;
+    }
+
+    .proof-cards-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: var(--grid-gap);
+    }
+
+    .proof-image-card {
+      position: relative;
+      height: 360px;
+      border-radius: 22px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      box-shadow: 0 24px 44px -12px rgba(0, 0, 0, 0.35);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      transition: transform 0.35s ease, box-shadow 0.35s ease;
+      cursor: pointer;
+    }
+
+    .proof-image-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 32px 56px -12px rgba(0, 0, 0, 0.45);
+    }
+
+    .proof-card-bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.45s ease, filter 0.35s ease;
+      z-index: 1;
+    }
+
+    .proof-card-resting-scrim {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(30, 32, 36, 0.14) 0%, rgba(30, 32, 36, 0.88) 100%);
+      transition: opacity 0.35s ease;
+      z-index: 2;
+    }
+
+    .proof-card-hover-tint {
+      position: absolute;
+      inset: 0;
+      background-color: rgba(48, 213, 200, 0.90);
+      opacity: 0;
+      transition: opacity 0.35s ease;
+      z-index: 3;
+    }
+
+    .proof-image-card:hover .proof-card-bg {
+      transform: scale(1.06);
+      filter: blur(5px);
+    }
+
+    .proof-image-card:hover .proof-card-resting-scrim { opacity: 0; }
+    .proof-image-card:hover .proof-card-hover-tint { opacity: 1; }
+
+    .proof-card-content {
+      position: relative;
+      z-index: 4;
+      padding: 30px;
+      color: var(--color-white);
+    }
+
+    .proof-card-index {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--color-beige-frame);
+      margin-bottom: 8px;
+      transition: color 0.3s ease;
+    }
+
+    .proof-image-card:hover .proof-card-index,
+    .proof-image-card:hover .proof-card-desc { color: var(--color-white); }
+
+    .proof-card-title {
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--color-white);
+      margin-bottom: 10px;
+      line-height: 1.25;
+    }
+
+    .proof-card-desc {
+      font-size: 14px;
+      color: rgba(255, 255, 255, 0.88);
+      line-height: 1.6;
+      margin-bottom: 16px;
+      transition: color 0.3s ease;
+    }
+
+    .proof-card-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--color-white);
+    }
+
+    /* Resume Download Section */
+    .resume-section {
+      background-color: var(--color-white);
+      padding: var(--section-padding-y) 0;
+    }
+
+    .resume-grid {
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: 56px;
+      align-items: center;
+    }
+
+    .resume-preview-frame {
+      background-color: var(--color-beige-frame);
+      border-radius: 24px;
+      padding: 20px;
+      box-shadow: var(--shadow-3d-card);
+      transition: transform 0.35s ease, box-shadow 0.35s ease;
+    }
+
+    .resume-preview-frame:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow-3d-card-hover);
+    }
+
+    .resume-sheet {
+      background-color: var(--color-white);
+      border-radius: 14px;
+      padding: 28px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+      color: var(--color-charcoal);
+    }
+
+    .resume-sheet-header {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding-bottom: 16px;
+      border-bottom: 2px solid var(--color-berry);
+      margin-bottom: 18px;
+    }
+
+    .resume-mini-avatar {
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      object-fit: cover;
+      object-position: center top;
+      border: 2px solid var(--color-beige-frame);
+      flex-shrink: 0;
+    }
+
+    .resume-sheet-name {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--color-charcoal);
+      letter-spacing: 0.03em;
+    }
+
+    .resume-sheet-role {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--color-berry);
+    }
+
+    .resume-sheet-cols {
+      display: grid;
+      grid-template-columns: 0.38fr 0.62fr;
+      gap: 18px;
+      font-size: 10.5px;
+      line-height: 1.55;
+      color: var(--color-body-text);
+    }
+
+    .resume-sheet-label {
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--color-charcoal);
+      margin-bottom: 6px;
+    }
+
+    .resume-sheet-list { list-style: none; }
+    .resume-sheet-list li { margin-bottom: 4px; }
+
+    .resume-details-col {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+    }
+
+    .resume-desc {
+      font-size: 15.5px;
+      color: var(--color-body-text);
+      line-height: 1.7;
+      margin-top: 12px;
+      margin-bottom: 30px;
+    }
+
+    .resume-button-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      width: 100%;
+      max-width: 440px;
+    }
+
+    .resume-button-stack .btn { width: 100%; }
+
+    .resume-pdf-note {
+      margin-top: 18px;
+      font-size: 13.5px;
+      color: var(--color-muted-text);
+    }
+
+    .resume-pdf-note button {
+      color: var(--color-berry);
+      font-weight: 600;
+      border-bottom: 1.5px solid var(--color-berry);
+      padding-bottom: 1px;
+      transition: color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .resume-pdf-note button:hover {
+      color: var(--color-hover-teal);
+      border-color: var(--color-hover-teal);
+    }
+
+    /* =====================================================================
+       5. ABOUT PAGE — CLEANLY DIVIDED EDITORIAL FLOW (INSPIRED BY SAMPLE)
+       ===================================================================== */
+    .about-split-hero {
+      display: grid;
+      grid-template-columns: 0.85fr 1.15fr;
+      gap: 48px;
+      align-items: center;
+    }
+
+    .about-journey-split {
+      display: grid;
+      grid-template-columns: 0.82fr 1.18fr;
+      gap: 48px;
+      align-items: center;
+    }
+
+    .about-journey-card {
+      background-color: var(--color-white);
+      border-radius: 24px;
+      padding: 46px 44px;
+      box-shadow: var(--shadow-3d-card);
+      border-left: 6px solid var(--color-berry);
+    }
+
+    .about-journey-card p + p {
+      margin-top: 16px;
+    }
+
+    .about-banner-strip {
+      position: relative;
+      background-color: var(--color-charcoal);
+      background-image: linear-gradient(95deg, rgba(36, 38, 43, 0.92) 0%, rgba(54, 56, 62, 0.72) 55%, rgba(54, 56, 62, 0.45) 100%),
+                        url('https://images.unsplash.com/photo-1593062096033-9a26b09da705?auto=format&fit=crop&w=1400&q=85');
+      background-size: cover;
+      background-position: center;
+      padding: 84px 0;
+      color: var(--color-white);
+    }
+
+    .about-banner-headline {
+      font-size: 36px;
+      font-weight: 800;
+      line-height: 1.22;
+      max-width: 660px;
+      color: var(--color-white);
+    }
+
+    .pillars-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: var(--grid-gap);
+    }
+
+    .surface-card {
+      background-color: var(--color-card-surface);
+      border-radius: 22px;
+      padding: 34px;
+      box-shadow: var(--shadow-3d-card);
+      border: 1px solid rgba(210, 201, 176, 0.45);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .surface-card:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow-3d-card-hover);
+    }
+
+    .card-index {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--color-berry);
+      margin-bottom: 10px;
+      display: block;
+    }
+
+    .card-title {
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--color-charcoal);
+      margin-bottom: 12px;
+      line-height: 1.3;
+    }
+
+    .card-copy {
+      font-size: 14.5px;
+      color: var(--color-body-text);
+      line-height: 1.68;
+    }
+
+    .painting-showcase-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 48px;
+      align-items: center;
+    }
+
+    .painting-card-frame {
+      background-color: var(--color-beige-frame);
+      border-radius: 24px;
+      padding: 16px;
+      box-shadow: var(--shadow-3d-card);
+    }
+
+    .painting-card-frame img {
+      border-radius: 16px;
+      width: 100%;
+      height: 360px;
+      object-fit: cover;
+    }
+
+    .painting-caption {
+      margin-top: 14px;
+      font-size: 13px;
+      color: var(--color-charcoal);
+      font-weight: 600;
+    }
+
+    .tools-pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 24px;
+    }
+
+    .tool-chip {
+      background-color: var(--color-card-surface);
+      border: 1px solid #DFDFE5;
+      color: var(--color-charcoal);
+      font-size: 13px;
+      font-weight: 600;
+      padding: 8px 16px;
+      border-radius: 99px;
+    }
+
+    /* =====================================================================
+       6. EXPERIENCE & EDUCATION — INTERACTIVE VERTICAL TIMELINE + MODAL
+       ===================================================================== */
+    .timeline-container {
+      position: relative;
+      max-width: 960px;
+      margin: 0 auto;
+      padding-left: 220px;
+    }
+
+    /* Continuous Vertical Spine */
+    .timeline-container::before {
+      content: '';
+      position: absolute;
+      left: 184px;
+      top: 12px;
+      bottom: 12px;
+      width: 4px;
+      background: linear-gradient(180deg, var(--color-berry) 0%, var(--color-charcoal) 100%);
+      border-radius: 99px;
+    }
+
+    .timeline-entry {
+      position: relative;
+      margin-bottom: 36px;
+    }
+
+    .timeline-entry:last-child {
+      margin-bottom: 0;
+    }
+
+    /* Left Year Ribbon Pill */
+    .timeline-year-pill {
+      position: absolute;
+      left: -220px;
+      top: 18px;
+      width: 152px;
+      background-color: var(--color-berry);
+      color: var(--color-white);
+      font-size: 12.5px;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      padding: 10px 14px;
+      border-radius: 10px 0 0 10px;
+      text-align: right;
+      box-shadow: 0 8px 18px -4px rgba(203, 53, 118, 0.32);
+    }
+
+    /* Circular Icon Thumbnail Node on Spine */
+    .timeline-node-badge {
+      position: absolute;
+      left: -62px;
+      top: 10px;
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      background-color: var(--color-charcoal);
+      border: 4px solid var(--color-white);
+      box-shadow: 0 0 0 3px var(--color-berry), 0 10px 20px rgba(0, 0, 0, 0.16);
+      color: var(--color-white);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      z-index: 2;
+      transition: background-color 0.25s ease, transform 0.25s ease;
+    }
+
+    .timeline-entry:hover .timeline-node-badge {
+      background-color: var(--color-hover-teal);
+      transform: scale(1.06);
+    }
+
+    /* Compact Interactive Snapshot Card */
+    .timeline-snapshot-card {
+      background-color: var(--color-card-surface);
+      border-radius: 20px;
+      padding: 28px 32px;
+      box-shadow: var(--shadow-3d-card);
+      border: 1px solid #E6E7EC;
+      cursor: pointer;
+      transition: transform 0.28s ease, box-shadow 0.28s ease, border-color 0.28s ease;
+    }
+
+    .timeline-snapshot-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-3d-card-hover);
+      border-color: var(--color-hover-teal);
+    }
+
+    .snapshot-top-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 6px;
+    }
+
+    .snapshot-org {
+      font-size: 13px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--color-berry);
+    }
+
+    .snapshot-location {
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--color-muted-text);
+    }
+
+    .snapshot-role-title {
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--color-charcoal);
+      margin-bottom: 10px;
+      line-height: 1.28;
+    }
+
+    .snapshot-summary {
+      font-size: 14.5px;
+      color: var(--color-body-text);
+      line-height: 1.65;
+      margin-bottom: 16px;
+    }
+
+    .snapshot-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--color-berry);
+      transition: color 0.2s ease, transform 0.2s ease;
+    }
+
+    .timeline-snapshot-card:hover .snapshot-cta {
+      color: var(--color-hover-teal);
+    }
+
+    /* Education & Competency Split Band */
+    .edu-comp-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 44px;
+      align-items: start;
+    }
+
+    .edu-card {
+      background-color: var(--color-white);
+      border-radius: 22px;
+      padding: 36px;
+      box-shadow: var(--shadow-3d-card);
+      border-left: 6px solid var(--color-berry);
+    }
+
+    .competency-card {
+      background-color: var(--color-white);
+      border-radius: 22px;
+      padding: 36px;
+      box-shadow: var(--shadow-3d-card);
+      text-align: center;
+    }
+
+    .ring-visual-wrap {
+      width: 190px;
+      height: 190px;
+      margin: 12px auto 24px;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .ring-center-label {
+      position: absolute;
+      text-align: center;
+    }
+
+    .ring-center-num {
+      display: block;
+      font-size: 28px;
+      font-weight: 800;
+      color: var(--color-charcoal);
+      line-height: 1.1;
+    }
+
+    .ring-center-sub {
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--color-muted-text);
+    }
+
+    .comp-legend {
+      list-style: none;
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--color-charcoal);
+    }
+
+    .comp-legend li {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 8px;
+      border-bottom: 1px solid #ECECF0;
+    }
+
+    .legend-dot {
+      display: inline-block;
+      width: 11px;
+      height: 11px;
+      border-radius: 3px;
+      margin-right: 10px;
+    }
+
+    .cert-group-heading {
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--color-charcoal);
+      margin-top: 36px;
+      margin-bottom: 18px;
+      padding-bottom: 8px;
+      border-bottom: 2px solid var(--color-sand-border);
+    }
+
+    .cert-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+    }
+
+    .cert-card {
+      background-color: var(--color-card-surface);
+      border-radius: 18px;
+      padding: 26px;
+      box-shadow: var(--shadow-3d-card);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .cert-meta {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--color-berry);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    .cert-title {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--color-charcoal);
+      margin-top: 4px;
+      margin-bottom: 8px;
+    }
+
+    .cert-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--color-berry);
+      border-bottom: 1.5px solid var(--color-berry);
+      padding-bottom: 2px;
+      width: fit-content;
+    }
+
+    .cert-link:hover {
+      color: var(--color-hover-teal);
+      border-color: var(--color-hover-teal);
+    }
+
+    /* =====================================================================
+       7. USE CASES & PROJECTS — EXACT PROTOTYPE DESIGN SYSTEM
+       ===================================================================== */
+    .filter-pills-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 40px;
+    }
+
+    .filter-pill {
+      padding: 10px 20px;
+      border-radius: 99px;
+      font-size: 13.5px;
+      font-weight: 600;
+      background-color: var(--color-card-surface);
+      color: var(--color-charcoal);
+      border: 1.5px solid #E1E2E8;
+      transition: all 0.22s ease;
+    }
+
+    .filter-pill:hover {
+      background-color: var(--color-hover-teal);
+      border-color: var(--color-hover-teal);
+      color: var(--color-white);
+    }
+
+    .filter-pill.active {
+      background-color: var(--color-berry);
+      border-color: var(--color-berry);
+      color: var(--color-white);
+      box-shadow: 0 8px 18px -4px rgba(203, 53, 118, 0.32);
+    }
+
+    .cases-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: var(--grid-gap);
+    }
+
+    .case-outer-beige {
+      background-color: var(--color-beige-frame);
+      border-radius: 26px;
+      padding: 16px;
+      box-shadow: 0 22px 44px -14px rgba(45, 42, 34, 0.14);
+      display: flex;
+    }
+
+    .case-outer-beige.hidden-case {
+      display: none;
+    }
+
+    .case-floating-card {
+      background-color: var(--color-card-surface);
+      border-radius: 20px;
+      padding: 36px;
+      box-shadow: var(--shadow-3d-card);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 22px;
+      width: 100%;
+      transition: transform 0.32s ease, box-shadow 0.32s ease;
+    }
+
+    .case-floating-card:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow-3d-card-hover);
+    }
+
+    .case-snapshot-box {
+      background-color: var(--color-white);
+      border-radius: 14px;
+      padding: 18px 20px;
+      border: 1px solid #E5E6EC;
+      font-size: 13.5px;
+      line-height: 1.6;
+    }
+
+    .case-snapshot-box p + p {
+      margin-top: 8px;
+    }
+
+    /* 3-Column Sand-Taupe Numbered Artifact Cards (Matches Contact Prototype) */
+    .context-cards-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 28px;
+    }
+
+    .context-route-card {
+      background-color: var(--color-white);
+      border-radius: 18px;
+      padding: 28px 30px;
+      box-shadow: 0 16px 32px -10px rgba(45, 42, 34, 0.12);
+      border: 1px solid rgba(210, 201, 176, 0.6);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+      text-align: left;
+      cursor: pointer;
+      transition: background-color 0.25s ease, color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+    }
+
+    .context-route-card:hover {
+      background-color: var(--color-hover-teal);
+      border-color: var(--color-hover-teal);
+      color: var(--color-white);
+      transform: translateY(-5px);
+      box-shadow: 0 24px 44px -10px rgba(48, 213, 200, 0.38);
+    }
+
+    .context-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+    }
+
+    .context-card-num {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      color: var(--color-berry);
+      transition: color 0.25s ease;
+    }
+
+    .context-card-arrow {
+      font-size: 14px;
+      color: var(--color-charcoal);
+      transition: color 0.25s ease, transform 0.25s ease;
+    }
+
+    .context-route-card:hover .context-card-num,
+    .context-route-card:hover .context-card-arrow {
+      color: var(--color-white);
+    }
+
+    .context-route-card:hover .context-card-arrow {
+      transform: translateX(4px);
+    }
+
+    .context-card-heading {
+      font-size: 19px;
+      font-weight: 700;
+      color: var(--color-charcoal);
+      margin-bottom: 6px;
+      transition: color 0.25s ease;
+    }
+
+    .context-card-desc {
+      font-size: 13.5px;
+      color: var(--color-body-text);
+      line-height: 1.6;
+      transition: color 0.25s ease;
+    }
+
+    .context-route-card:hover .context-card-heading,
+    .context-route-card:hover .context-card-desc {
+      color: var(--color-white);
+    }
+
+    /* =====================================================================
+       8. CONTACT PAGE (EXACT PROTOTYPE STRUCTURE)
+       ===================================================================== */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 0.92fr 1.08fr;
+      gap: 40px;
+      align-items: stretch;
+    }
+
+    .contact-left-col {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 32px;
+    }
+
+    .workspace-card-wrapper { position: relative; }
+
+    .workspace-beige-frame {
+      background-color: var(--color-beige-frame);
+      border-radius: 24px;
+      padding: 14px;
+      box-shadow: var(--shadow-3d-card);
+    }
+
+    .workspace-image-crop {
+      border-radius: 16px;
+      overflow: hidden;
+      height: 300px;
+      background-color: #E7E2D5;
+    }
+
+    .workspace-image-crop img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .floating-human-note {
+      position: absolute;
+      bottom: -18px;
+      right: -16px;
+      width: 275px;
+      background-color: var(--color-white);
+      border-radius: 16px;
+      border-left: 6px solid var(--color-berry);
+      padding: 16px 20px;
+      box-shadow: var(--shadow-3d-note);
+      z-index: 10;
+    }
+
+    .contact-details-card {
+      background-color: var(--color-card-surface);
+      border-radius: 24px;
+      padding: 36px;
+      box-shadow: var(--shadow-3d-card);
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .channel-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin: 18px 0 22px;
+    }
+
+    .channel-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      background-color: var(--color-white);
+      padding: 13px 16px;
+      border-radius: 12px;
+      border: 1px solid #E6E7EC;
+      transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+
+    a.channel-row:hover {
+      border-color: var(--color-hover-teal);
+      transform: translateX(3px);
+    }
+
+    .channel-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--color-muted-text);
+    }
+
+    .channel-label i { color: var(--color-berry); }
+
+    .channel-value {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--color-charcoal);
+    }
+
+    .form-outer-beige {
+      background-color: var(--color-beige-frame);
+      border-radius: 28px;
+      padding: 28px;
+      box-shadow: 0 24px 48px -14px rgba(45, 42, 34, 0.16);
+    }
+
+    .form-floating-card {
+      background-color: var(--color-card-surface);
+      border-radius: 24px;
+      padding: 44px 40px;
+      box-shadow: var(--shadow-3d-card);
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .enquiry-form {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      margin-top: 22px;
+    }
+
+    .form-row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .field-label {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--color-charcoal);
+    }
+
+    .field-control {
+      width: 100%;
+      background-color: var(--color-white);
+      border: 1.5px solid #E2E4EA;
+      border-radius: 12px;
+      padding: 13px 16px;
+      font-family: inherit;
+      font-size: 14px;
+      color: var(--color-charcoal);
+    }
+
+    .field-control:focus {
+      outline: none;
+      border-color: var(--color-berry);
+      box-shadow: 0 0 0 4px rgba(203, 53, 118, 0.12);
+    }
+
+    textarea.field-control {
+      resize: vertical;
+      min-height: 136px;
+    }
+
+    .form-success-banner {
+      display: none;
+      margin-top: 18px;
+      padding: 16px 18px;
+      border-radius: 12px;
+      background-color: var(--color-white);
+      border-left: 5px solid var(--color-hover-teal);
+      font-size: 13.5px;
+      color: var(--color-charcoal);
+    }
+
+    .form-success-banner.visible { display: block; }
+
+    /* =====================================================================
+       9. SHARED 4-COLUMN FOOTER (#2B2D32)
+       ===================================================================== */
+    .site-footer {
+      background-color: var(--color-footer-bg);
+      color: #E2E4E9;
+      padding-top: 68px;
+      padding-bottom: 28px;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.35fr 0.85fr 0.95fr 1.15fr;
+      gap: 36px;
+      align-items: start;
+      padding-bottom: 48px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .footer-brand-col {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+    }
+
+    .footer-brand-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+    }
+
+    .footer-badge {
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      background-color: var(--color-charcoal);
+      border: 2px solid var(--color-berry);
+      color: var(--color-white);
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 23px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: -12px;
+    }
+
+    .footer-brand-divider {
+      width: 1.5px;
+      height: 36px;
+      background-color: var(--color-berry);
+      opacity: 0.75;
+      margin-top: 2px;
+    }
+
+    .footer-brand-name {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      color: var(--color-white);
+      line-height: 1.15;
+      text-transform: uppercase;
+    }
+
+    .footer-brand-role {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--color-berry);
+      margin-top: 4px;
+    }
+
+    .footer-slogan {
+      font-size: 13.5px;
+      color: #C7CBD3;
+      line-height: 1.65;
+      margin-top: 18px;
+      max-width: 290px;
+    }
+
+    .footer-col-title {
+      font-size: 12.5px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--color-white);
+      line-height: 1.2;
+      margin-bottom: 18px;
+    }
+
+    .footer-links {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      font-size: 14px;
+      color: #D2D5DC;
+    }
+
+    .footer-links a,
+    .footer-links button {
+      color: #D2D5DC;
+      text-align: left;
+      font-size: 14px;
+      transition: color 0.2s ease;
+    }
+
+    .footer-links a:hover,
+    .footer-links button:hover { color: var(--color-hover-teal); }
+
+    .footer-social-row {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-top: 20px;
+    }
+
+    .footer-social-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 10px 20px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      color: var(--color-white);
+      font-size: 13.5px;
+      font-weight: 600;
+      transition: background-color 0.22s ease, border-color 0.22s ease, color 0.22s ease, transform 0.22s ease;
+    }
+
+    .footer-social-btn:hover {
+      background-color: var(--color-hover-teal);
+      border-color: var(--color-hover-teal);
+      color: var(--color-white);
+      transform: translateY(-2px);
+    }
+
+    .footer-bottom {
+      padding-top: 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      font-size: 12.5px;
+      color: #AEB3BD;
+    }
+
+    .footer-copyright-block { line-height: 1.5; }
+    .footer-copyright-block p + p { margin-top: 4px; color: #9399A5; }
+
+    .footer-terms-link {
+      color: #D2D5DC;
+      font-weight: 500;
+      border-bottom: 1px solid transparent;
+      transition: color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .footer-terms-link:hover {
+      color: var(--color-hover-teal);
+      border-color: var(--color-hover-teal);
+    }
+
+    /* =====================================================================
+       10. SMART BACK TO TOP & POP-UP ROLE / CASE MODAL DIALOG
+       ===================================================================== */
+    .back-to-top {
+      position: fixed;
+      right: 28px;
+      bottom: 28px;
+      z-index: 50;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 20px;
+      border-radius: 10px;
+      background-color: var(--color-charcoal-deep);
+      color: var(--color-white);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      font-size: 13.5px;
+      font-weight: 600;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.24);
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(12px);
+      transition: opacity 0.25s ease, visibility 0.25s ease, transform 0.25s ease, background-color 0.2s ease;
+    }
+
+    .back-to-top.visible {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+
+    .back-to-top:hover {
+      background-color: var(--color-hover-teal);
+      border-color: var(--color-hover-teal);
+      color: var(--color-white);
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background-color: rgba(34, 36, 40, 0.72);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      z-index: 100;
+    }
+
+    .modal-backdrop.open { display: flex; }
+
+    .modal-card {
+      background-color: var(--color-white);
+      border-radius: 24px;
+      max-width: 680px;
+      width: 100%;
+      max-height: 88vh;
+      overflow-y: auto;
+      padding: 40px;
+      box-shadow: 0 32px 64px -12px rgba(0, 0, 0, 0.4);
+      border-top: 6px solid var(--color-berry);
+    }
+
+    .modal-title {
+      font-size: 23px;
+      font-weight: 800;
+      color: var(--color-charcoal);
+      margin-bottom: 6px;
+      line-height: 1.25;
+    }
+
+    .modal-subtitle {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--color-berry);
+      margin-bottom: 18px;
+    }
+
+    .modal-body {
+      font-size: 14.5px;
+      color: var(--color-body-text);
+      line-height: 1.7;
+      margin-bottom: 26px;
+    }
+
+    .modal-body p + p { margin-top: 12px; }
+
+    .modal-body ul {
+      padding-left: 20px;
+      margin-top: 8px;
+    }
+
+    .modal-body li + li { margin-top: 6px; }
+
+    .modal-label {
+      display: block;
+      font-size: 11.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--color-berry);
+      margin-top: 16px;
+      margin-bottom: 4px;
+    }
+
+    .modal-highlight-box {
+      background-color: var(--color-card-surface);
+      border-radius: 14px;
+      padding: 16px 20px;
+      border-left: 4px solid var(--color-berry);
+      margin-top: 16px;
+      color: var(--color-charcoal);
+      font-size: 14px;
+    }
+
+    @media (max-width: 1024px) {
+      .hero-grid,
+      .approach-grid,
+      .resume-grid,
+      .about-split-hero,
+      .about-journey-split,
+      .pillars-grid,
+      .painting-showcase-grid,
+      .edu-comp-grid,
+      .cert-grid,
+      .cases-grid,
+      .context-cards-grid,
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .credibility-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 28px;
+      }
+
+      .credibility-item {
+        padding: 0;
+        border-right: none;
+      }
+
+      .proof-cards-grid { grid-template-columns: 1fr; }
+
+      .timeline-container {
+        padding-left: 56px;
+      }
+
+      .timeline-container::before {
+        left: 24px;
+      }
+
+      .timeline-year-pill {
+        position: static;
+        display: inline-block;
+        width: auto;
+        border-radius: 8px;
+        margin-bottom: 10px;
+        text-align: left;
+      }
+
+      .timeline-node-badge {
+        left: -52px;
+        width: 44px;
+        height: 44px;
+        font-size: 15px;
+      }
+
+      .footer-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (max-width: 680px) {
+      .header-inner {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .primary-nav {
+        flex-wrap: wrap;
+        gap: 16px;
+      }
+
+      .hero-content-card,
+      .form-floating-card,
+      .about-journey-card,
+      .case-floating-card {
+        padding: 28px 22px;
+      }
+
+      .hero-headline,
+      .page-headline { font-size: 32px; }
+
+      .credibility-grid,
+      .form-row-2,
+      .footer-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+<meta name="description" content="Colleen Thomas: Scrum coaching, technical project delivery, experience and continued learning.">
+<meta property="og:type" content="website"><meta property="og:title" content="Colleen Thomas | Portfolio"><meta property="og:description" content="Scrum coaching, technical project delivery, experience and continued learning."><meta property="og:image" content="https://colleen-thomas.digiberry.io/assets/og-share-card.jpg"><meta property="og:image:width" content="1264"><meta property="og:image:height" content="848"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://colleen-thomas.digiberry.io/assets/og-share-card.jpg">
+<link rel="canonical" href="https://colleen-thomas.digiberry.io/use-cases/"><meta property="og:url" content="https://colleen-thomas.digiberry.io/use-cases/"></head>
+<body>
+
+  <!-- =====================================================================
+       SHARED STICKY HEADER & EXACT 5-ITEM NAVIGATION ORDER
+       ===================================================================== -->
+  <header id="main-header" class="site-header">
+    <div class="container header-inner">
+      <a href="#home" onclick="navigateTo('home'); return false;" class="brand-lockup" aria-label="Colleen Thomas Portfolio Home">
+        <span class="brand-badge">CT</span>
+        <span class="brand-text-group">
+          <span class="brand-divider" aria-hidden="true"></span>
+          <span>
+            <span class="brand-name">Colleen Thomas</span>
+            <span class="brand-subtitle">Senior Scrum Master &amp; Coach</span>
+          </span>
+        </span>
+      </a>
+
+      <nav class="primary-nav" aria-label="Primary Navigation">
+        <a href="#home" data-nav="home" onclick="navigateTo('home'); return false;" class="nav-item active">Home</a>
+        <a href="#about" data-nav="about" onclick="navigateTo('about'); return false;" class="nav-item">About</a>
+        <a href="#experience-education" data-nav="experience-education" onclick="navigateTo('experience-education'); return false;" class="nav-item">Experience &amp; Education</a>
+        <a href="#use-cases-projects" data-nav="use-cases-projects" onclick="navigateTo('use-cases-projects'); return false;" class="nav-item">Use Cases &amp; Projects</a>
+        <a href="#contact" data-nav="contact" onclick="navigateTo('contact'); return false;" class="nav-item">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+
+    <!-- ===================================================================
+         VIEW 1: HOME
+         =================================================================== -->
+    <div id="view-home" class="page-view">
+      <!-- Hero Section -->
+      <section class="white-section">
+        <div class="container">
+          <div class="hero-grid">
+            <div class="hero-content-card">
+              <div>
+                <p class="hero-eyebrow">Scrum Master &bull; Agile Delivery &bull; Technical Project Management</p>
+                <h1 class="hero-headline">
+                  Clear work.<br />
+                  Calm teams.<br />
+                  Confident delivery.
+                </h1>
+                <p class="hero-body">
+                  I help software teams turn competing priorities, technical complexity and delivery pressure into visible work and practical next moves. Enough structure to move. Not enough bureaucracy to need its own project plan.
+                </p>
+
+                <div class="hero-actions">
+                  <button type="button" onclick="navigateTo('experience-education')" class="btn btn-primary">
+                    <span>View My Experience</span>
+                  </button>
+                  <button type="button" onclick="navigateTo('contact')" class="btn btn-secondary">
+                    <span>Start A Conversation</span>
+                  </button>
+                </div>
+              </div>
+
+              <div class="hero-availability">
+                <span class="availability-dot" aria-hidden="true"></span>
+                <span>Available for contract, freelance and permanent opportunities &bull; Cape Town &bull; UTC+2 &bull; EMEA compatible</span>
+              </div>
+            </div>
+
+            <div class="portrait-wrapper">
+              <div class="portrait-beige-frame">
+                <div class="portrait-inner-crop">
+                  <img
+                    src="/assets/portfolio/colleen-portrait-2026.jpg"
+                    alt="Colleen Thomas — Senior Scrum Master and Technical Project Manager"
+                  />
+                </div>
+              </div>
+
+              <div class="floating-quote-card" role="note">
+                <p class="quote-handwritten">
+                  &ldquo;Meetings are not progress. Useful decisions are.&rdquo;
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Credibility Sand Dividing Band -->
+      <section class="credibility-band" aria-label="Experience Highlights">
+        <div class="container">
+          <div class="credibility-grid">
+            <div class="credibility-item">
+              <h2 class="credibility-title">Multi-Team Delivery</h2>
+              <p class="credibility-desc">Leading and coaching concurrent agile engineering squads</p>
+            </div>
+            <div class="credibility-item">
+              <h2 class="credibility-title">Global Timezone Alignment</h2>
+              <p class="credibility-desc">Cross-regional collaboration across South Africa, EMEA, UK, and US</p>
+            </div>
+            <div class="credibility-item">
+              <h2 class="credibility-title">8+ Years Experience</h2>
+              <p class="credibility-desc">Software and delivery experience in FinTech and regulated environments</p>
+            </div>
+            <div class="credibility-item">
+              <h2 class="credibility-title">Pragmatic &amp; Human-First</h2>
+              <p class="credibility-desc">Calm, structured execution without unnecessary ceremony overhead</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- The Short Version Section -->
+      <section class="white-section" aria-label="The Short Version">
+        <div class="container">
+          <div class="approach-grid">
+            <div>
+              <span class="eyebrow-tag">The Short Version</span>
+              <h2 class="section-heading">
+                I make complex delivery easier to understand and easier to move.
+              </h2>
+            </div>
+
+            <div class="approach-copy">
+              <p>
+                My experience spans software, fintech, payments, utilities, iGaming, compliance and digital products. I work comfortably between stakeholders and engineering teams, turning intent into priorities, plans, decisions and delivery evidence.
+              </p>
+              <p class="approach-principle">
+                <strong>My working principle:</strong> if the process is heavier than the problem, we have probably invented a second problem.
+              </p>
+              <button type="button" onclick="navigateTo('about')" class="text-action-link">
+                <span>More About How I Work</span>
+                <i class="fa-solid fa-arrow-right" style="font-size: 12px;"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Dark Proof Cards Band -->
+      <section class="proof-section" aria-label="Portfolio Map">
+        <div class="container">
+          <span class="proof-eyebrow">Portfolio Map</span>
+          <h2 class="proof-heading">
+            The proof is organised.<br />
+            Miracles do happen.
+          </h2>
+          <p class="proof-subtext">
+            Each section separates professional work, sanitised evidence and demonstrations so the context stays honest.
+          </p>
+
+          <div class="proof-cards-grid">
+            <div onclick="navigateTo('use-cases-projects')" class="proof-image-card" role="button" tabindex="0">
+              <img
+                src="/assets/proof-photo-1.jpg"
+                alt="Agile sprint planning board with structured workflow notes"
+                class="proof-card-bg"
+              />
+              <div class="proof-card-resting-scrim"></div>
+              <div class="proof-card-hover-tint"></div>
+              <div class="proof-card-content">
+                <span class="proof-card-index">01 &bull; Delivery Evidence</span>
+                <h3 class="proof-card-title">Use Cases &amp; Projects</h3>
+                <p class="proof-card-desc">Real delivery situations, the judgement applied and what the work involved.</p>
+                <span class="proof-card-cta">
+                  <span>Explore Use Cases</span>
+                  <i class="fa-solid fa-arrow-right"></i>
+                </span>
+              </div>
+            </div>
+
+            <div onclick="navigateToSection('use-cases-projects', 'toolkits-band')" class="proof-image-card" role="button" tabindex="0">
+              <img
+                src="/assets/proof-photo-2.jpg"
+                alt="Cross-functional software engineering team collaborating"
+                class="proof-card-bg"
+              />
+              <div class="proof-card-resting-scrim"></div>
+              <div class="proof-card-hover-tint"></div>
+              <div class="proof-card-content">
+                <span class="proof-card-index">02 &bull; Working Toolkits</span>
+                <h3 class="proof-card-title">Projects &amp; Artifacts</h3>
+                <p class="proof-card-desc">Selected work samples, practical tools and clearly labelled demonstrations.</p>
+                <span class="proof-card-cta">
+                  <span>View Artifacts</span>
+                  <i class="fa-solid fa-arrow-right"></i>
+                </span>
+              </div>
+            </div>
+
+            <div onclick="navigateToSection('experience-education', 'certificates-section')" class="proof-image-card" role="button" tabindex="0">
+              <img
+                src="/assets/proof-photo-3.jpg"
+                alt="Agile coaching workshop and continuous learning session"
+                class="proof-card-bg"
+              />
+              <div class="proof-card-resting-scrim"></div>
+              <div class="proof-card-hover-tint"></div>
+              <div class="proof-card-content">
+                <span class="proof-card-index">03 &bull; Credentials</span>
+                <h3 class="proof-card-title">Education &amp; Learning</h3>
+                <p class="proof-card-desc">Credentials, technical context and the tools I use to move delivery forward.</p>
+                <span class="proof-card-cta">
+                  <span>View Credentials</span>
+                  <i class="fa-solid fa-arrow-right"></i>
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Resume Download Section ("Choose The Detail You Need") -->
+      <section id="resume-section" class="resume-section" aria-label="Resume Download Options">
+        <div class="container">
+          <div class="resume-grid">
+            <div class="resume-preview-frame">
+              <div class="resume-sheet">
+                <div class="resume-sheet-header">
+                  <img
+                    src="/assets/portfolio/colleen-portrait-2026.jpg"
+                    alt="Colleen Thomas Resume Thumbnail"
+                    class="resume-mini-avatar"
+                  />
+                  <div>
+                    <div class="resume-sheet-name">COLLEEN THOMAS</div>
+                    <div class="resume-sheet-role">Scrum Master &amp; Technical Project Manager</div>
+                  </div>
+                </div>
+
+                <div class="resume-sheet-cols">
+                  <div>
+                    <div class="resume-sheet-label">Contact &amp; Setup</div>
+                    <ul class="resume-sheet-list">
+                      <li>colleen@digiberry.io</li>
+                      <li>083-929-6777</li>
+                      <li>Cape Town (UTC+2)</li>
+                      <li>EMEA &amp; Global Remote</li>
+                    </ul>
+
+                    <div class="resume-sheet-label" style="margin-top: 12px;">Core Tools</div>
+                    <ul class="resume-sheet-list">
+                      <li>Jira &amp; Confluence</li>
+                      <li>GitHub &amp; CI/CD</li>
+                      <li>MS Project / Miro</li>
+                      <li>Scrum &amp; Kanban</li>
+                    </ul>
+                  </div>
+
+                  <div>
+                    <div class="resume-sheet-label">Professional Summary</div>
+                    <p style="margin-bottom: 10px;">
+                      Combines project planning, business analysis, stakeholder alignment and structured communication with practical Agile coaching across concurrent engineering squads.
+                    </p>
+                    <div class="resume-sheet-label">Core Capabilities</div>
+                    <p>
+                      Delivery recovery, release governance, API &amp; FinTech compliance, dependency mapping, and turning complex requirements into predictable sprint outcomes.
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="resume-details-col">
+              <span class="eyebrow-tag">Resume</span>
+              <h2 class="section-heading">Choose The Detail You Need</h2>
+              <p class="resume-desc">
+                Explore my full professional experience or choose a concise summary. Select a PDF or an editable Word copy.
+              </p>
+
+              <div class="resume-button-stack">
+                <button type="button" onclick="openResumeModal('full-pdf')" class="btn btn-primary">
+                  <i class="fa-solid fa-file-pdf"></i>
+                  <span>Download Full Resume (PDF)</span>
+                </button>
+
+                <button type="button" onclick="openResumeModal('full-word')" class="btn btn-secondary">
+                  <i class="fa-solid fa-file-word"></i>
+                  <span>Download Full Resume (Word)</span>
+                </button>
+
+                <button type="button" onclick="openResumeModal('summary-word')" class="btn btn-outline">
+                  <i class="fa-solid fa-file-lines"></i>
+                  <span>Download Summary (Word)</span>
+                </button>
+              </div>
+
+              <p class="resume-pdf-note">
+                Prefer a PDF summary?
+                <button type="button" onclick="openResumeModal('summary-pdf')">
+                  View Summary (PDF)
+                </button>
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ===================================================================
+         VIEW 2: ABOUT (CLEAN ALTERNATING EDITORIAL SECTIONS)
+         =================================================================== -->
+    <div id="view-about" class="page-view">
+
+      <!-- SECTION 1: Editorial Split Intro (White Band) -->
+      <section class="white-section">
+        <div class="container">
+          <div class="about-split-hero">
+            <div class="portrait-beige-frame">
+              <div class="portrait-inner-crop" style="min-height: 430px;">
+                <img
+                  src="/assets/portfolio/colleen-portrait-2026.jpg"
+                  alt="Colleen Thomas — Senior Scrum Master and Technical Project Manager"
+                />
+              </div>
+            </div>
+
+            <div>
+              <span class="eyebrow-tag">About Colleen Thomas</span>
+              <h1 class="page-headline">
+                Hi, I&rsquo;m Colleen Thomas &mdash; Senior Scrum Master, Agile Coach &amp; Technical Project Manager.
+              </h1>
+              <p class="hero-body">
+                Based in Cape Town (UTC+2) and collaborating across South Africa, EMEA, the UK, and the US, I partner with engineering teams and product leaders to turn complex, regulated, or shifting requirements into visible work and calm, predictable delivery.
+              </p>
+              <p class="hero-body">
+                Over 8+ years spanning software, fintech, payments, utilities, iGaming, compliance, and digital products, my focus has stayed consistent: give teams enough structure to move confidently without burying them in ceremony overhead.
+              </p>
+              <div class="hero-actions" style="margin-bottom: 0;">
+                <button type="button" onclick="navigateTo('experience-education')" class="btn btn-primary">
+                  <span>Explore Experience &amp; Education</span>
+                </button>
+                <button type="button" onclick="navigateTo('contact')" class="btn btn-secondary">
+                  <span>Start A Conversation</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 2: Colleen's Delivery Journey (Warm Sand-Taupe Band + Floating Card) -->
+      <section class="sand-band" aria-label="Colleen's Delivery Journey">
+        <div class="container">
+          <div class="about-journey-split">
+            <div class="workspace-beige-frame">
+              <div class="workspace-image-crop" style="height: 390px;">
+                <img
+                  src="/assets/contact-workspace.jpg"
+                  alt="Remote agile delivery workspace in Cape Town"
+                />
+              </div>
+            </div>
+
+            <div class="about-journey-card">
+              <span class="eyebrow-tag">Delivery Journey</span>
+              <h2 class="section-heading">Practical agility shaped by real production pressure.</h2>
+              <p class="card-copy">
+                My path into Agile delivery grew out of hands-on software project management, business analysis, and cross-functional coordination &mdash; where release accuracy, regulatory compliance, and customer trust were non-negotiable.
+              </p>
+              <p class="card-copy">
+                From prepaid utility billing systems and multi-currency Mastercard payment integrations to live gaming platforms and AI-native engineering cohorts, I have worked closely with developers, architects, QA, and business stakeholders to reconcile competing priorities.
+              </p>
+              <p class="card-copy">
+                <strong>Working principle:</strong> if the process is heavier than the problem, we have probably invented a second problem.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 3: Full-Width Statement Banner -->
+      <section class="about-banner-strip" aria-label="Leadership Statement">
+        <div class="container">
+          <span class="proof-eyebrow">Leadership Philosophy</span>
+          <h2 class="about-banner-headline">
+            Helping teams move with clarity, autonomy, and calm accountability at every stage of delivery.
+          </h2>
+        </div>
+      </section>
+
+      <!-- SECTION 4: How I Work & Core Principles (White Band, 3-Column 3D Cards) -->
+      <section class="white-section" aria-label="How I Work">
+        <div class="container">
+          <span class="eyebrow-tag">How I Work</span>
+          <h2 class="section-heading">Three practical habits I bring to every squad.</h2>
+          <p class="section-subtext">
+            Every team has its own maturity, technical debt, and stakeholder rhythm. I adapt practices to fit the actual delivery knot rather than forcing a rigid textbook checklist.
+          </p>
+
+          <div class="pillars-grid">
+            <div class="surface-card">
+              <span class="card-index">01 &bull; Visibility</span>
+              <h3 class="card-title">Turn Ambiguity Into Actionable Work</h3>
+              <p class="card-copy">
+                Translate shifting stakeholder goals, compliance rules, and cross-team dependencies into clear sprint backlogs, acceptance criteria, and shared ownership.
+              </p>
+            </div>
+
+            <div class="surface-card">
+              <span class="card-index">02 &bull; Flow</span>
+              <h3 class="card-title">Remove Delivery &amp; Handoff Friction</h3>
+              <p class="card-copy">
+                Surface blockers across product, QA, security, and platform teams early so engineers spend their energy building reliable software instead of chasing status.
+              </p>
+            </div>
+
+            <div class="surface-card">
+              <span class="card-index">03 &bull; Accountability</span>
+              <h3 class="card-title">Calm, Evidence-Led Governance</h3>
+              <p class="card-copy">
+                Provide honest risk visibility, clear trade-off options, and realistic release checkpoints so leaders and squads make confident decisions together.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 5: Beyond The Boardroom & Tooling Stack (Sand-Taupe Band) -->
+      <section class="sand-band" aria-label="Beyond The Boardroom">
+        <div class="container">
+          <div class="painting-showcase-grid">
+            <div>
+              <span class="eyebrow-tag">Beyond The Boardroom</span>
+              <h2 class="section-heading">Perspective from the easel &amp; daily delivery stack.</h2>
+              <p class="hero-body">
+                Outside software delivery, oil painting on canvas has long taught me restraint, pacing, and knowing when to pause and inspect the whole picture before adding another brushstroke.
+              </p>
+              <p class="hero-body">
+                A painting taught me: <em>step back. Overworking a canvas is like micromanaging a sprint &mdash; it just ruins it.</em> Letting teams own their craft within clear boundaries produces stronger, calmer outcomes.
+              </p>
+
+              <div class="tools-pill-row" aria-label="Core Delivery Tools">
+                <span class="tool-chip">Jira &amp; Confluence</span>
+                <span class="tool-chip">GitHub &amp; CI/CD</span>
+                <span class="tool-chip">Azure DevOps</span>
+                <span class="tool-chip">Miro &amp; FigJam</span>
+                <span class="tool-chip">MS Project</span>
+                <span class="tool-chip">Scrum &amp; Kanban</span>
+              </div>
+            </div>
+
+            <div class="painting-card-frame">
+              <img
+                src="/assets/portfolio/my-first-oil-painting-2013.jpg"
+                alt="Colleen Thomas first oil painting from 2013 on wooden easel"
+              />
+              <p class="painting-caption">
+                First Oil Painting (July 2013) &bull; Landscape study on canvas
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ===================================================================
+         VIEW 3: EXPERIENCE & EDUCATION (TIMELINE + ROLE POP-UP MODAL)
+         =================================================================== -->
+    <div id="view-experience-education" class="page-view">
+
+      <!-- Intro Band -->
+      <section class="page-intro-band">
+        <div class="container">
+          <span class="eyebrow-tag">Experience &amp; Education</span>
+          <h1 class="page-headline">Career delivery timeline &amp; verified learning.</h1>
+          <p class="page-subtitle" style="font-size:16px; max-width:680px;">
+            Select any role along the timeline to inspect full responsibilities, delivery context, and outcomes in a clean detail view.
+          </p>
+        </div>
+      </section>
+
+      <!-- Interactive Vertical Timeline Section (Generous 88px Spacing) -->
+      <section class="white-section" aria-label="Career Experience Timeline">
+        <div class="container">
+          <div class="timeline-container">
+
+            <!-- Role 1 -->
+            <div class="timeline-entry">
+              <span class="timeline-year-pill">Feb &ndash; Oct 2026</span>
+              <div class="timeline-node-badge" aria-hidden="true"><i class="fa-solid fa-users-gear"></i></div>
+              <div class="timeline-snapshot-card" onclick="openRoleModal('role-1')" role="button" tabindex="0">
+                <div class="snapshot-top-row">
+                  <span class="snapshot-org">Uptimecrew &bull; Contract</span>
+                  <span class="snapshot-location">Fully Remote</span>
+                </div>
+                <h2 class="snapshot-role-title">Scrum Coach &amp; AI-Native Capstone Trainer</h2>
+                <p class="snapshot-summary">
+                  Coached three engineering cohorts (~18&ndash;22 SWE1 engineers across four squads per cohort) transitioning into structured agile delivery supporting the Intuit client programme.
+                </p>
+                <span class="snapshot-cta">
+                  <span>Inspect Full Role Details</span>
+                  <i class="fa-solid fa-arrow-right"></i>
+                </span>
+              </div>
+            </div>
+
+            <!-- Role 2 -->
+            <div class="timeline-entry">
+              <span class="timeline-year-pill">Feb &ndash; Oct 2026</span>
+              <div class="timeline-node-badge" aria-hidden="true"><i class="fa-solid fa-diagram-project"></i></div>
+              <div class="timeline-snapshot-card" onclick="openRoleModal('role-2')" role="button" tabindex="0">
+                <div class="snapshot-top-row">
+                  <span class="snapshot-org">Smoothstack &bull; Generative AI Contract</span>
+                  <span class="snapshot-location">Fully Remote</span>
+                </div>
+                <h2 class="snapshot-role-title">Scrum Master</h2>
+                <p class="snapshot-summary">
+                  Concurrent programme planning, Jira/Confluence governance, and multi-timezone delivery coordination across eight-week AI-native Capstone roadmaps.
+                </p>
+                <span class="snapshot-cta">
+                  <span>Inspect Full Role Details</span>
+                  <i class="fa-solid fa-arrow-right"></i>
+                </span>
+              </div>
+            </div>
+
+            <!-- Role 3 -->
+            <div class="timeline-entry">
+              <span class="timeline-year-pill">Feb 2022 &ndash; Jan 2026</span>
+              <div class="timeline-node-badge" aria-hidden="true"><i class="fa-solid fa-compass-drafting"></i></div>
+              <div class="timeline-snapshot-card" onclick="openRoleModal('role-3')" role="button" tabindex="0">
+                <div class="snapshot-top-row">
+                  <span class="snapshot-org">DigiBerry &bull; Engagement-Based</span>
+                  <span class="snapshot-location">Remote</span>
+                </div>
+                <h2 class="snapshot-role-title">Independent Agile &amp; Technical Delivery Consultant</h2>
+                <p class="snapshot-summary">
+                  Supported businesses and digital initiatives across discovery, feasibility, MVP scoping, delayed-project recovery, and tailored Scrum/Kanban workflow setup.
+                </p>
+                <span class="snapshot-cta">
+                  <span>Inspect Full Role Details</span>
+                  <i class="fa-solid fa-arrow-right"></i>
+                </span>
+              </div>
+            </div>
+
+            <!-- Role 4 -->
+            <div class="timeline-entry">
+              <span class="timeline-year-pill">2019 &ndash; 2020</span>
+              <div class="timeline-node-badge" aria-hidden="true"><i class="fa-solid fa-shield-halved"></i></div>
+              <div class="timeline-snapshot-card" onclick="openRoleModal('role-4')" role="button" tabindex="0">
+                <div class="snapshot-top-row">
+                  <span class="snapshot-org">White Hat Gaming &bull; iGaming Platform</span>
+                  <span class="snapshot-location">Cape Town, UK &amp; Serbia</span>
+                </div>
+                <h2 class="snapshot-role-title">Scrum Master &amp; Senior Development Project Manager</h2>
+                <p class="snapshot-summary">
+                  Established Cape Town Agile delivery practices while coordinating live gaming platform enhancements, compliance/audit trails, and Oracle-to-PostgreSQL migration work.
+                </p>
+                <span class="snapshot-cta">
+                  <span>Inspect Full Role Details</span>
+                  <i class="fa-solid fa-arrow-right"></i>
+                </span>
+              </div>
+            </div>
+
+            <!-- Role 5 -->
+            <div class="timeline-entry">
+              <span class="timeline-year-pill">2019</span>
+              <div class="timeline-node-badge" aria-hidden="true"><i class="fa-solid fa-credit-card"></i></div>
+              <div class="timeline-snapshot-card" onclick="openRoleModal('role-5')" role="button" tabindex="0">
+                <div class="snapshot-top-row">
+                  <span class="snapshot-org">Afferent Software &bull; FinTech</span>
+                  <span class="snapshot-location">Cape Town</span>
+                </div>
+                <h2 class="snapshot-role-title">Software Development Project Manager &amp; Scrum Master</h2>
+                <p class="snapshot-summary">
+                  Managed delivery for the Travelex Mastercard multi-currency payment platform, coordinating dependencies across Mastercard, Postilion, and core financial processing layers.
+                </p>
+                <span class="snapshot-cta">
+                  <span>Inspect Full Role Details</span>
+                  <i class="fa-solid fa-arrow-right"></i>
+                </span>
+              </div>
+            </div>
+
+            <!-- Role 6 -->
+            <div class="timeline-entry">
+              <span class="timeline-year-pill">2017 &ndash; 2018</span>
+              <div class="timeline-node-badge" aria-hidden="true"><i class="fa-solid fa-bolt"></i></div>
+              <div class="timeline-snapshot-card" onclick="openRoleModal('role-6')" role="button" tabindex="0">
+                <div class="snapshot-top-row">
+                  <span class="snapshot-org">Syntell &bull; Utility Software</span>
+                  <span class="snapshot-location">Cape Town</span>
+                </div>
+                <h2 class="snapshot-role-title">PMO Project Manager &amp; Account Manager</h2>
+                <p class="snapshot-summary">
+                  Led software and legacy-data upgrades supporting prepaid water and electricity token generation, tariff accuracy, and controlled release governance.
+                </p>
+                <span class="snapshot-cta">
+                  <span>Inspect Full Role Details</span>
+                  <i class="fa-solid fa-arrow-right"></i>
+                </span>
+              </div>
+            </div>
+
+            <!-- Role 7 -->
+            <div class="timeline-entry">
+              <span class="timeline-year-pill">2015 &ndash; 2017</span>
+              <div class="timeline-node-badge" aria-hidden="true"><i class="fa-solid fa-layer-group"></i></div>
+              <div class="timeline-snapshot-card" onclick="openRoleModal('role-7')" role="button" tabindex="0">
+                <div class="snapshot-top-row">
+                  <span class="snapshot-org">redPanda Software &bull; Bespoke Software</span>
+                  <span class="snapshot-location">Cape Town (Office &amp; Remote)</span>
+                </div>
+                <h2 class="snapshot-role-title">Scrum Master, Project Manager &amp; Business Analyst</h2>
+                <p class="snapshot-summary">
+                  Coordinated concurrent bespoke software and legacy-upgrade workstreams across three enterprise clients during an organisational shift from Waterfall to Agile.
+                </p>
+                <span class="snapshot-cta">
+                  <span>Inspect Full Role Details</span>
+                  <i class="fa-solid fa-arrow-right"></i>
+                </span>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+      <!-- University Education & Competency Ring Sand-Taupe Band -->
+      <section id="education-section" class="sand-band" aria-label="University Education and Competencies">
+        <div class="container">
+          <span class="eyebrow-tag">Academic Foundation &amp; Focus Areas</span>
+          <h2 class="section-heading">University Education &amp; Core Delivery Mix</h2>
+          <p class="section-subtext">
+            Academic study in Communication Science paired with practical software delivery, Agile coaching, and stakeholder alignment.
+          </p>
+
+          <div class="edu-comp-grid">
+            <div class="edu-card">
+              <span class="card-index">University of South Africa (UNISA) &bull; Distance Learning</span>
+              <h3 class="card-title">Bachelor of Arts in Communication Science &mdash; Studies Paused</h3>
+              <p class="card-copy" style="margin-bottom: 14px;">
+                Completed modules: <strong>Business Management 101</strong>, <strong>Economics 1A</strong>, <strong>English Literacy</strong>, and <strong>C++ Programming Foundation</strong>.
+              </p>
+              <p class="card-copy">
+                I studied fully remotely through UNISA. I paused my degree to focus on family responsibilities while continuing to learn through increasingly demanding professional work. With my children now grown and the financial capacity to give my studies the attention they deserve, I am ready to return. The qualification is not yet complete; it remains an important personal goal.
+              </p>
+            </div>
+
+            <div class="competency-card">
+              <span class="card-index">Core Practice Distribution</span>
+              <div class="ring-visual-wrap">
+                <svg viewBox="0 0 180 180" width="180" height="180" aria-hidden="true">
+                  <circle cx="90" cy="90" r="72" fill="none" stroke="#ECECF0" stroke-width="14" />
+                  <circle cx="90" cy="90" r="72" fill="none" stroke="#cb3576" stroke-width="14" stroke-dasharray="395 452" stroke-linecap="round" transform="rotate(-90 90 90)" />
+                  <circle cx="90" cy="90" r="54" fill="none" stroke="#36383E" stroke-width="10" stroke-dasharray="285 340" stroke-linecap="round" transform="rotate(-90 90 90)" />
+                  <circle cx="90" cy="90" r="40" fill="none" stroke="#30D5C8" stroke-width="8" stroke-dasharray="205 252" stroke-linecap="round" transform="rotate(-90 90 90)" />
+                </svg>
+                <div class="ring-center-label">
+                  <span class="ring-center-num">8+ Yrs</span>
+                  <span class="ring-center-sub">Delivery</span>
+                </div>
+              </div>
+
+              <ul class="comp-legend">
+                <li>
+                  <span><span class="legend-dot" style="background:#cb3576;"></span>Scrum &amp; Agile Coaching</span>
+                  <span>Multi-Squad</span>
+                </li>
+                <li>
+                  <span><span class="legend-dot" style="background:#36383E;"></span>Technical Project Management</span>
+                  <span>End-to-End</span>
+                </li>
+                <li>
+                  <span><span class="legend-dot" style="background:#30D5C8;"></span>Business Analysis &amp; Governance</span>
+                  <span>FinTech / Ops</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Certificates & Continued Professional Learning -->
+      <section id="certificates-section" class="white-section" aria-label="Certificates and Continued Professional Learning">
+        <div class="container">
+          <span class="eyebrow-tag">Certificates &amp; Continued Professional Learning</span>
+          <h2 class="section-heading">Completed Courses, Specializations &amp; Practice Assessments</h2>
+          <p class="section-subtext">
+            Distinguishes completed preparation programmes and courses from independently assessed certifications. Preparation certificates do not confer Scrum.org PSM I or Scrum Alliance CSM credentials.
+          </p>
+
+          <h3 class="cert-group-heading">Group 1 &mdash; Agile, Scrum &amp; Coaching</h3>
+          <div class="cert-grid">
+            <article class="cert-card">
+              <div>
+                <span class="cert-meta">SkillUp / Coursera &bull; Completed Jul 19, 2026</span>
+                <h4 class="cert-title">Scrum Master (PSM I) Certification Preparation Specialization</h4>
+                <p class="card-copy">
+                  4-course specialization covering Scrum Master concepts, agile project initiation, risk navigation, stakeholder communication, leadership, and Scrum.org PSM I exam preparation. Preparation programme only; does not confer Scrum.org PSM I.
+                </p>
+              <p class="card-copy"><strong>Application &amp; Learning:</strong> Supports the facilitation, readiness planning and stakeholder communication I use in Scrum delivery. This is preparation, not the assessed PSM I credential. I have not yet been able to enrol for the professional assessment; I continue to document structured learning alongside practical experience.</p></div>
+              <a href="https://coursera.org/verify/specialization/LFGB2TBTJQ2J" target="_blank" rel="noopener noreferrer" class="cert-link">
+                <span>Verify Certificate (LFGB2TBTJQ2J)</span>
+                <i class="fa-solid fa-arrow-up-right-from-square"></i>
+              </a>
+            <a class="cert-link" href="/downloads/certificates/LFGB2TBTJQ2J.pdf" target="_blank" rel="noopener noreferrer"><span>View Certificate (PDF)</span><i class="fa-solid fa-file-pdf"></i></a></article>
+
+            <article class="cert-card">
+              <div>
+                <span class="cert-meta">IBM / Coursera &bull; Completed Jul 26, 2026</span>
+                <h4 class="cert-title">Introduction to Agile Development and Scrum</h4>
+                <p class="card-copy">
+                  Covers Agile foundations, iterative planning, user stories, backlog refinement, sprint execution, and progress measurement.
+                </p>
+              <p class="card-copy"><strong>Application &amp; Learning:</strong> Connects to my work helping engineers refine backlogs, clarify stories and maintain useful sprint routines.</p></div>
+              <a href="https://coursera.org/verify/OXSXI0FVRIHJ" target="_blank" rel="noopener noreferrer" class="cert-link">
+                <span>Verify Certificate (OXSXI0FVRIHJ)</span>
+                <i class="fa-solid fa-arrow-up-right-from-square"></i>
+              </a>
+            <a class="cert-link" href="/downloads/certificates/OXSXI0FVRIHJ.pdf" target="_blank" rel="noopener noreferrer"><span>View Certificate (PDF)</span><i class="fa-solid fa-file-pdf"></i></a></article>
+
+            <article class="cert-card">
+              <div>
+                <span class="cert-meta">Madecraft / Coursera &bull; Completed Jul 12, 2026</span>
+                <h4 class="cert-title">Coaching Agile Teams: How to Improve Agile Team Performance</h4>
+                <p class="card-copy">
+                  Covers coaching conversations, feedback, collaboration, workflow metrics, team reflection, and retrospective improvements.
+                </p>
+              <p class="card-copy"><strong>Application &amp; Learning:</strong> Supports coaching conversations, constructive feedback, blocker escalation and retrospective follow-through.</p></div>
+              <a href="https://coursera.org/verify/YYKE7U7VYWF1" target="_blank" rel="noopener noreferrer" class="cert-link">
+                <span>Verify Certificate (YYKE7U7VYWF1)</span>
+                <i class="fa-solid fa-arrow-up-right-from-square"></i>
+              </a>
+            <a class="cert-link" href="/downloads/certificates/YYKE7U7VYWF1.pdf" target="_blank" rel="noopener noreferrer"><span>View Certificate (PDF)</span><i class="fa-solid fa-file-pdf"></i></a></article>
+
+            <article class="cert-card">
+              <div>
+                <span class="cert-meta">SkillUp / Coursera &bull; Completed Jul 18, 2026</span>
+                <h4 class="cert-title">Working as a Scrum Master</h4>
+                <p class="card-copy">
+                  Focuses on practical Scrum Master facilitation, working agreements, team ownership, and purposeful delivery routines.
+                </p>
+              <p class="card-copy"><strong>Application &amp; Learning:</strong> Relates to my facilitation, working agreements and support for team ownership.</p></div>
+              <a href="https://coursera.org/verify/22A5HCAP164A" target="_blank" rel="noopener noreferrer" class="cert-link">
+                <span>Verify Certificate (22A5HCAP164A)</span>
+                <i class="fa-solid fa-arrow-up-right-from-square"></i>
+              </a>
+            <a class="cert-link" href="/downloads/certificates/22A5HCAP164A.pdf" target="_blank" rel="noopener noreferrer"><span>View Certificate (PDF)</span><i class="fa-solid fa-file-pdf"></i></a></article>
+
+            <article class="cert-card">
+              <div>
+                <span class="cert-meta">SkillUp / Coursera &bull; Completed Jul 19, 2026</span>
+                <h4 class="cert-title">Scrum Master Capstone</h4>
+                <p class="card-copy">
+                  Capstone learning activity applying Scrum concepts within a course setting (separate from Uptimecrew engineering Capstone coaching).
+                </p>
+              <p class="card-copy"><strong>Application &amp; Learning:</strong> Applies Scrum concepts in a course setting; separate from my professional engineering-cohort coaching work.</p></div>
+              <a href="https://coursera.org/verify/HVKAQBVH9AEK" target="_blank" rel="noopener noreferrer" class="cert-link">
+                <span>Verify Certificate (HVKAQBVH9AEK)</span>
+                <i class="fa-solid fa-arrow-up-right-from-square"></i>
+              </a>
+            <a class="cert-link" href="/downloads/certificates/HVKAQBVH9AEK.pdf" target="_blank" rel="noopener noreferrer"><span>View Certificate (PDF)</span><i class="fa-solid fa-file-pdf"></i></a></article>
+
+            <article class="cert-card">
+              <div>
+                <span class="cert-meta">SkillUp / Coursera &bull; Completed Jul 27, 2026</span>
+                <h4 class="cert-title">Practice Exam for Certified Scrum Master (CSM) Certification</h4>
+                <p class="card-copy">
+                  Practice assessment course supporting familiarity with Scrum concepts and exam readiness.
+                </p>
+              <p class="card-copy"><strong>Application &amp; Learning:</strong> Reinforces Scrum knowledge through practice assessment. This course does not confer the Scrum Alliance CSM credential.</p></div>
+              <a href="https://coursera.org/verify/9O81G7NXJP03" target="_blank" rel="noopener noreferrer" class="cert-link">
+                <span>Verify Certificate (9O81G7NXJP03)</span>
+                <i class="fa-solid fa-arrow-up-right-from-square"></i>
+              </a>
+            <a class="cert-link" href="/downloads/certificates/9O81G7NXJP03.pdf" target="_blank" rel="noopener noreferrer"><span>View Certificate (PDF)</span><i class="fa-solid fa-file-pdf"></i></a></article>
+          <article class="cert-card"><div><span class="cert-meta">SkillUp / Coursera &bull; Completed Jul 13, 2026</span><h4 class="cert-title">Introduction to Scrum Master Profession</h4><p class="card-copy">Introduces the Scrum Master profession and its role in supporting Scrum teams. Reinforces understanding of the role alongside my practical facilitation and team-coaching experience.</p></div><a href="https://coursera.org/verify/LQYRW100S7NK" target="_blank" rel="noopener noreferrer" class="cert-link"><span>Verify Certificate (LQYRW100S7NK)</span><i class="fa-solid fa-arrow-up-right-from-square"></i></a><a class="cert-link" href="/downloads/certificates/LQYRW100S7NK.pdf" target="_blank" rel="noopener noreferrer"><span>View Certificate (PDF)</span><i class="fa-solid fa-file-pdf"></i></a></article>
+</div>
+
+          
+<h3 class="cert-group-heading">Group 2 &mdash; Digital Commerce</h3>
+          <div class="cert-grid">
+            <article class="cert-card">
+              <div>
+                <span class="cert-meta">Adobe / Coursera &bull; Completed Jun 30, 2026</span>
+                <h4 class="cert-title">Adobe Ecommerce Foundation Specialization</h4>
+                <p class="card-copy">
+                  4-course specialization connecting e-commerce business needs, digital experiences, Adobe Commerce capabilities, and performance KPIs.
+                </p>
+              <p class="card-copy"><strong>Application &amp; Learning:</strong> Supports e-commerce requirements discovery and Product Owner conversations linking user needs to delivery priorities.</p></div>
+              <a href="https://coursera.org/verify/specialization/5O8FR5T15HY2" target="_blank" rel="noopener noreferrer" class="cert-link">
+                <span>Verify Certificate (5O8FR5T15HY2)</span>
+                <i class="fa-solid fa-arrow-up-right-from-square"></i>
+              </a>
+            <a class="cert-link" href="/downloads/certificates/5O8FR5T15HY2.pdf" target="_blank" rel="noopener noreferrer"><span>View Certificate (PDF)</span><i class="fa-solid fa-file-pdf"></i></a></article>
+
+            <article class="cert-card">
+              <div>
+                <span class="cert-meta">Adobe / Coursera &bull; Completed Jun 30, 2026</span>
+                <h4 class="cert-title">Course 1: Introduction to Digital Experience and Ecommerce</h4>
+                <p class="card-copy">
+                  Foundations of digital experience strategy, customer journeys, and e-commerce capabilities within Adobe DX.
+                </p>
+              </div>
+              <a href="https://coursera.org/verify/WM00TYERGWDA" target="_blank" rel="noopener noreferrer" class="cert-link">
+                <span>Verify Certificate (WM00TYERGWDA)</span>
+                <i class="fa-solid fa-arrow-up-right-from-square"></i>
+              </a>
+            <a class="cert-link" href="/downloads/certificates/WM00TYERGWDA.pdf" target="_blank" rel="noopener noreferrer"><span>View Certificate (PDF)</span><i class="fa-solid fa-file-pdf"></i></a></article>
+
+            <article class="cert-card">
+              <div>
+                <span class="cert-meta">Adobe / Coursera &bull; Completed Jun 30, 2026</span>
+                <h4 class="cert-title">Course 2: Introduction to Adobe Commerce</h4>
+                <p class="card-copy">
+                  Overview of Adobe Commerce core architecture, merchandising, and commerce workflows supporting requirement-to-platform mapping.
+                </p>
+              </div>
+              <a href="https://coursera.org/verify/I8C2SJPJQ8LG" target="_blank" rel="noopener noreferrer" class="cert-link">
+                <span>Verify Certificate (I8C2SJPJQ8LG)</span>
+                <i class="fa-solid fa-arrow-up-right-from-square"></i>
+              </a>
+            <a class="cert-link" href="/downloads/certificates/I8C2SJPJQ8LG.pdf" target="_blank" rel="noopener noreferrer"><span>View Certificate (PDF)</span><i class="fa-solid fa-file-pdf"></i></a></article>
+
+            <article class="cert-card"><div><span class="cert-meta">Adobe / Coursera &bull; Completed Jun 30, 2026</span><h4 class="cert-title">Course 3: Technology Concepts Powering Adobe Commerce</h4><p class="card-copy">Introduces technology concepts behind Adobe Commerce. Supports my continued learning about the relationship between e-commerce business requirements and platform capabilities.</p></div><a href="https://coursera.org/verify/LDQ9FGR2C52D" target="_blank" rel="noopener noreferrer" class="cert-link"><span>Verify Certificate (LDQ9FGR2C52D)</span><i class="fa-solid fa-arrow-up-right-from-square"></i></a><a class="cert-link" href="/downloads/certificates/LDQ9FGR2C52D.pdf" target="_blank" rel="noopener noreferrer"><span>View Certificate (PDF)</span><i class="fa-solid fa-file-pdf"></i></a></article>
+<article class="cert-card">
+              <div>
+                <span class="cert-meta">Adobe / Coursera &bull; Completed Jun 30, 2026</span>
+                <h4 class="cert-title">Course 4: Adobe Commerce Best Practice, Case Study, Careers</h4>
+                <p class="card-copy">
+                  Examines implementation best practices, case study trade-offs, and digital commerce delivery roles.
+                </p>
+              </div>
+              <a href="https://coursera.org/verify/XWP04RL6FT4T" target="_blank" rel="noopener noreferrer" class="cert-link">
+                <span>Verify Certificate (XWP04RL6FT4T)</span>
+                <i class="fa-solid fa-arrow-up-right-from-square"></i>
+              </a>
+            <a class="cert-link" href="/downloads/certificates/XWP04RL6FT4T.pdf" target="_blank" rel="noopener noreferrer"><span>View Certificate (PDF)</span><i class="fa-solid fa-file-pdf"></i></a></article>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ===================================================================
+         VIEW 4: USE CASES & PROJECTS (EXACT PROTOTYPE DESIGN SYSTEM)
+         =================================================================== -->
+    <div id="view-use-cases-projects" class="page-view active-view">
+
+      <!-- Page Intro Band (88px Rhythm Matching Contact Prototype) -->
+      <section class="page-intro-band">
+        <div class="container">
+          <span class="eyebrow-tag">Use Cases &amp; Projects &bull; Phase 1</span>
+          <h1 class="page-headline" style="max-width:740px;">
+            Real delivery knots, untangled with evidence.
+          </h1>
+          <p class="page-subtitle" style="font-size:16px; max-width:680px;">
+            Sanitised delivery scenarios and working artifacts from Phase 1 scope (UC-01, UC-04, UC-06, PR-01, PR-02, PR-04). Confidential client details are protected.
+          </p>
+        </div>
+      </section>
+
+      <!-- Main 2-Column Beige-Framed 3D Floating Cards Section -->
+      <section class="white-section">
+        <div class="container">
+          <div class="filter-pills-bar" role="tablist" aria-label="Filter Use Cases and Projects">
+            <button type="button" class="filter-pill active" onclick="filterCases('all', this)">All Items (6)</button>
+            <button type="button" class="filter-pill" onclick="filterCases('use-case', this)">Delivery Use Cases (3)</button>
+            <button type="button" class="filter-pill" onclick="filterCases('project', this)">Projects &amp; Artifacts (3)</button>
+          </div>
+
+          <div class="cases-grid">
+            <!-- UC-01 -->
+            <div class="case-outer-beige" data-category="use-case">
+              <article class="case-floating-card">
+                <div>
+                  <span class="card-index">UC-01 &bull; FinTech &amp; Payments</span>
+                  <h2 class="card-title">Payment API &amp; Compliance Delivery Alignment</h2>
+                  <p class="card-copy" style="margin-bottom:16px;">
+                    Aligned engineering, product, and compliance stakeholders around multi-party payment integration milestones and release readiness gates.
+                  </p>
+                  <div class="case-snapshot-box">
+                    <p><strong>Situation:</strong> Cross-system payment dependencies and strict regulatory edge cases risked late rework.</p>
+                    <p><strong>Action:</strong> Mapped external dependencies early and embedded compliance checks into sprint acceptance criteria.</p>
+                  </div>
+                </div>
+                <div>
+                  <button type="button" onclick="openCaseModal('UC-01')" class="btn btn-primary">
+                    <span>Inspect Full Use Case</span>
+                    <i class="fa-solid fa-arrow-right"></i>
+                  </button>
+                </div>
+              </article>
+            </div>
+
+            <!-- UC-04 -->
+            <div class="case-outer-beige" data-category="use-case">
+              <article class="case-floating-card">
+                <div>
+                  <span class="card-index">UC-04 &bull; Multi-Squad Agile</span>
+                  <h2 class="card-title">Unblocking Cross-Squad Dependencies &amp; Cadence</h2>
+                  <p class="card-copy" style="margin-bottom:16px;">
+                    Introduced focused cross-team syncs, visible dependency boards, and clear escalation paths across distributed engineering squads.
+                  </p>
+                  <div class="case-snapshot-box">
+                    <p><strong>Situation:</strong> Concurrent squads across time zones experienced handoff delays and unclear ownership.</p>
+                    <p><strong>Action:</strong> Established lightweight weekly dependency triage without adding heavy ceremony overhead.</p>
+                  </div>
+                </div>
+                <div>
+                  <button type="button" onclick="openCaseModal('UC-04')" class="btn btn-primary">
+                    <span>Inspect Full Use Case</span>
+                    <i class="fa-solid fa-arrow-right"></i>
+                  </button>
+                </div>
+              </article>
+            </div>
+
+            <!-- UC-06 -->
+            <div class="case-outer-beige" data-category="use-case">
+              <article class="case-floating-card">
+                <div>
+                  <span class="card-index">UC-06 &bull; Platform &amp; Data Continuity</span>
+                  <h2 class="card-title">Controlled Cutover &amp; Data Protection Readiness</h2>
+                  <p class="card-copy" style="margin-bottom:16px;">
+                    Structured phased cutover checks, rollback verification, and audit-trail sign-offs so live platform changes moved safely.
+                  </p>
+                  <div class="case-snapshot-box">
+                    <p><strong>Situation:</strong> Live operational platform required database and back-office upgrades without service disruption.</p>
+                    <p><strong>Action:</strong> Coordinated staged readiness gates, backup checks, and clear release accountability.</p>
+                  </div>
+                </div>
+                <div>
+                  <button type="button" onclick="openCaseModal('UC-06')" class="btn btn-primary">
+                    <span>Inspect Full Use Case</span>
+                    <i class="fa-solid fa-arrow-right"></i>
+                  </button>
+                </div>
+              </article>
+            </div>
+
+            <!-- PR-01 -->
+            <div class="case-outer-beige" data-category="project">
+              <article class="case-floating-card">
+                <div>
+                  <span class="card-index">PR-01 &bull; Delivery Framework</span>
+                  <h2 class="card-title">RAID &amp; Dependency Tracking System</h2>
+                  <p class="card-copy" style="margin-bottom:16px;">
+                    Action-oriented Risk, Assumption, Issue, and Dependency framework tying every item to an owner, target date, and decision path.
+                  </p>
+                  <div class="case-snapshot-box">
+                    <p><strong>Purpose:</strong> Replace passive status spreadsheets with visible decision triggers and mitigation ownership.</p>
+                    <p><strong>Format:</strong> Reusable Jira / Confluence &amp; structured governance template.</p>
+                  </div>
+                </div>
+                <div>
+                  <button type="button" onclick="openCaseModal('PR-01')" class="btn btn-primary">
+                    <span>Inspect Artifact Notes</span>
+                    <i class="fa-solid fa-arrow-right"></i>
+                  </button>
+                </div>
+              </article>
+            </div>
+
+            <!-- PR-02 -->
+            <div class="case-outer-beige" data-category="project">
+              <article class="case-floating-card">
+                <div>
+                  <span class="card-index">PR-02 &bull; Release Governance</span>
+                  <h2 class="card-title">Release Readiness &amp; Rollback Checklist</h2>
+                  <p class="card-copy" style="margin-bottom:16px;">
+                    Practical pre-release verification across QA sign-off, compliance, documentation, and rollback readiness to keep launches calm.
+                  </p>
+                  <div class="case-snapshot-box">
+                    <p><strong>Purpose:</strong> Prevent last-minute deployment surprises across engineering, QA, and operations.</p>
+                    <p><strong>Format:</strong> Repeatable go/no-go release gate checklist.</p>
+                  </div>
+                </div>
+                <div>
+                  <button type="button" onclick="openCaseModal('PR-02')" class="btn btn-primary">
+                    <span>Inspect Artifact Notes</span>
+                    <i class="fa-solid fa-arrow-right"></i>
+                  </button>
+                </div>
+              </article>
+            </div>
+
+            <!-- PR-04 -->
+            <div class="case-outer-beige" data-category="project">
+              <article class="case-floating-card">
+                <div>
+                  <span class="card-index">PR-04 &bull; Digital &amp; Web Build</span>
+                  <h2 class="card-title">Portfolio Architecture, UI Prototypes &amp; Workflows</h2>
+                  <p class="card-copy" style="margin-bottom:16px;">
+                    End-to-end product scoping, design-system tokens, interactive HTML prototypes, and structured UAT feedback loops.
+                  </p>
+                  <div class="case-snapshot-box">
+                    <p><strong>Purpose:</strong> Demonstrate structured product definition, visual consistency, and iterative delivery.</p>
+                    <p><strong>Format:</strong> Interactive multi-page HTML/CSS/JS prototype &amp; specification pack.</p>
+                  </div>
+                </div>
+                <div style="display:flex; flex-wrap:wrap; gap:12px;">
+                  <button type="button" onclick="openCaseModal('PR-04')" class="btn btn-primary">
+                    <span>Inspect Build Notes</span>
+                  </button>
+                  <button type="button" onclick="navigateTo('contact')" class="btn btn-secondary">
+                    <span>Discuss A Build</span>
+                  </button>
+                </div>
+              </article>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Warm Sand-Taupe Dividing Band (Exact 3-Column Card Layout from Contact Prototype) -->
+      <section id="toolkits-band" class="sand-band" aria-label="Working Toolkits and Next Steps">
+        <div class="container">
+          <div style="max-width:680px; margin-bottom:36px;">
+            <span class="eyebrow-tag">Working Toolkits &amp; Context</span>
+            <h2 class="section-heading">Honest boundaries &amp; sanitised evidence.</h2>
+            <p class="section-subtext" style="margin-bottom:0;">
+              Every item distinguishes real delivery work, practical templates, and demonstrations while protecting confidential client material.
+            </p>
+          </div>
+
+          <div class="context-cards-grid">
+            <button type="button" onclick="openCaseModal('PR-01')" class="context-route-card">
+              <div class="context-card-top">
+                <span class="context-card-num">01 &bull; GOVERNANCE</span>
+                <i class="fa-solid fa-arrow-right context-card-arrow"></i>
+              </div>
+              <div>
+                <h3 class="context-card-heading">RAID &amp; Dependency Log</h3>
+                <p class="context-card-desc">
+                  Structured risk and cross-team dependency tracking built for weekly stakeholder decisions.
+                </p>
+              </div>
+            </button>
+
+            <button type="button" onclick="openCaseModal('PR-02')" class="context-route-card">
+              <div class="context-card-top">
+                <span class="context-card-num">02 &bull; RELEASE CONTROL</span>
+                <i class="fa-solid fa-arrow-right context-card-arrow"></i>
+              </div>
+              <div>
+                <h3 class="context-card-heading">Release Readiness Gate</h3>
+                <p class="context-card-desc">
+                  Pre-deployment verification covering QA, compliance checks, and tested rollback paths.
+                </p>
+              </div>
+            </button>
+
+            <button type="button" onclick="navigateTo('contact')" class="context-route-card">
+              <div class="context-card-top">
+                <span class="context-card-num">03 &bull; WALKTHROUGH</span>
+                <i class="fa-solid fa-arrow-right context-card-arrow"></i>
+              </div>
+              <div>
+                <h3 class="context-card-heading">Request A Walkthrough</h3>
+                <p class="context-card-desc">
+                  Discuss how these delivery frameworks apply to your team, role, or current bottleneck.
+                </p>
+              </div>
+            </button>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ===================================================================
+         VIEW 5: CONTACT (EXACT PROTOTYPE STRUCTURE)
+         =================================================================== -->
+    <div id="view-contact" class="page-view">
+      <section class="page-intro-band">
+        <div class="container">
+          <span class="eyebrow-tag">Contact</span>
+          <h1 class="page-headline" style="max-width:720px;">
+            Bring the role, project or delivery knot.
+          </h1>
+          <p class="page-subtitle" style="font-size:16px; max-width:640px;">
+            A polished brief is welcome. A sensible explanation of what is stuck also works.
+          </p>
+        </div>
+      </section>
+
+      <section id="contact-main" class="white-section">
+        <div class="container">
+          <div class="contact-grid">
+            <div class="contact-left-col">
+              <div class="workspace-card-wrapper">
+                <div class="workspace-beige-frame">
+                  <div class="workspace-image-crop">
+                    <img
+                      src="/assets/contact-workspace.jpg"
+                      alt="Warm daylight remote home office workspace in Cape Town"
+                    />
+                  </div>
+                </div>
+
+                <div class="floating-human-note" role="note">
+                  <p class="quote-handwritten">
+                    &ldquo;The inbox is monitored by a human. Radical, I know.&rdquo;
+                  </p>
+                </div>
+              </div>
+
+              <div class="contact-details-card">
+                <div>
+                  <h2 class="card-title">Contact Details</h2>
+                  <div class="channel-list">
+                    <a href="https://wa.me/27839296777" target="_blank" rel="noopener noreferrer" class="channel-row">
+                      <span class="channel-label">
+                        <i class="fa-brands fa-whatsapp"></i>
+                        <span>WhatsApp / Phone</span>
+                      </span>
+                      <span class="channel-value">083-929-6777</span>
+                    </a>
+
+                    <a href="mailto:colleen@digiberry.io" class="channel-row">
+                      <span class="channel-label">
+                        <i class="fa-solid fa-envelope"></i>
+                        <span>Email</span>
+                      </span>
+                      <span class="channel-value">colleen@digiberry.io</span>
+                    </a>
+
+                    <div class="channel-row">
+                      <span class="channel-label">
+                        <i class="fa-solid fa-location-dot"></i>
+                        <span>Location</span>
+                      </span>
+                      <span class="channel-value">Cape Town, South Africa &middot; UTC+2</span>
+                    </div>
+                  </div>
+
+                  <p class="card-copy" style="font-size:13.5px; padding-top:14px; border-top:1px solid #E1E3E8; margin-bottom:20px;">
+                    Open to freelance, contract and permanent Scrum Master, Agile Delivery and Technical Project Management opportunities in EMEA compatible hours.
+                  </p>
+                </div>
+
+                <div style="display:grid; grid-template-columns:1fr 1fr; gap:14px;">
+                  <a href="https://www.linkedin.com/in/colleenpthomas/" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
+                    <i class="fa-brands fa-linkedin"></i>
+                    <span>LinkedIn Profile</span>
+                  </a>
+                  <a href="https://github.com/collberryza" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
+                    <i class="fa-brands fa-github"></i>
+                    <span>GitHub Account</span>
+                  </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="form-outer-beige">
+              <div class="form-floating-card">
+                <div>
+                  <h2 class="section-heading" style="font-size:28px;">Send An Enquiry</h2>
+                  <p class="card-copy" style="font-size:14px;">
+                    Share a few details about your team, role, or delivery challenge and I will respond directly.
+                  </p>
+
+                  <form id="contact-enquiry-form" class="enquiry-form" action="https://formsubmit.co/ajax/colleen@digiberry.io" method="post" onsubmit="handleEnquirySubmit(event)">
+                    <div class="form-row-2">
+                      <div class="field-group">
+                        <label for="first-name" class="field-label">Name</label>
+                        <input id="first-name" name="name" autocomplete="given-name" type="text" required placeholder="First name" class="field-control" />
+                      </div>
+
+                      <div class="field-group">
+                        <label for="last-name" class="field-label">Surname</label>
+                        <input id="last-name" name="surname" autocomplete="family-name" type="text" required placeholder="Last name" class="field-control" />
+                      </div>
+                    </div>
+
+                    <div class="field-group">
+                      <label for="email-address" class="field-label">Email Address</label>
+                      <input id="email-address" name="email" autocomplete="email" type="email" required placeholder="you@company.com" class="field-control" />
+                    </div>
+
+                    <div class="field-group">
+                      <label for="contact-reason" class="field-label">Reason For Contact</label>
+                      <select id="contact-reason" name="reason" required class="field-control">
+                        <option value="" disabled selected>Choose One</option>
+                        <option value="Senior Scrum Master Role">Senior Scrum Master Role</option>
+                        <option value="Technical Project Manager Role">Technical Project Manager Role</option>
+                        <option value="Delivery Recovery / Consulting">Delivery Recovery / Consulting</option>
+                        <option value="General Enquiry">General Enquiry</option>
+                      </select>
+                    </div>
+
+                    <div class="field-group">
+                      <label for="message-details" class="field-label">Tell Me A Little More</label>
+                      <textarea id="message-details" name="message" required placeholder="Outline the role scope, project context, or what currently feels stuck..." class="field-control"></textarea>
+                    </div>
+
+                    <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:14px; padding-top:6px;">
+                      <button type="button" onclick="navigateTo('home')" class="btn btn-secondary">
+                        <i class="fa-solid fa-arrow-left"></i>
+                        <span>Back To Home</span>
+                      </button>
+
+                      <button type="submit" class="btn btn-primary">
+                        <span>Send Enquiry</span>
+                        <i class="fa-solid fa-paper-plane"></i>
+                      </button>
+                    </div>
+                  </form>
+
+                  <div id="enquiry-confirmation" class="form-success-banner" role="status" aria-live="polite"></div>
+                </div>
+
+                <p style="margin-top:18px; font-size:12.5px; color:var(--color-muted-text);">
+                  Your message is delivered directly to <strong>colleen@digiberry.io</strong> through FormSubmit. No external email application is required.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Warm Sand-Taupe Dividing Band ("Prefer Context First?") -->
+      <section class="sand-band" aria-label="Prefer Context First">
+        <div class="container">
+          <div style="max-width:680px; margin-bottom:36px;">
+            <span class="eyebrow-tag">Prefer Context First?</span>
+            <h2 class="section-heading">Explore before you email.</h2>
+            <p class="section-subtext" style="margin-bottom:0;">
+              Review my delivery track record, case studies, or practical toolkits first, then come back with the useful questions.
+            </p>
+          </div>
+
+          <div class="context-cards-grid">
+            <button type="button" onclick="navigateTo('experience-education')" class="context-route-card">
+              <div class="context-card-top">
+                <span class="context-card-num">01 &bull; TRACK RECORD</span>
+                <i class="fa-solid fa-arrow-right context-card-arrow"></i>
+              </div>
+              <div>
+                <h3 class="context-card-heading">View Experience</h3>
+                <p class="context-card-desc">
+                  Interactive delivery timeline, education, and cross-regional agile leadership.
+                </p>
+              </div>
+            </button>
+
+            <button type="button" onclick="navigateTo('use-cases-projects')" class="context-route-card">
+              <div class="context-card-top">
+                <span class="context-card-num">02 &bull; DELIVERY EVIDENCE</span>
+                <i class="fa-solid fa-arrow-right context-card-arrow"></i>
+              </div>
+              <div>
+                <h3 class="context-card-heading">Explore Use Cases</h3>
+                <p class="context-card-desc">
+                  Real delivery situations, stakeholder alignment decisions, and engineering outcomes.
+                </p>
+              </div>
+            </button>
+
+            <button type="button" onclick="navigateToSection('use-cases-projects', 'toolkits-band')" class="context-route-card">
+              <div class="context-card-top">
+                <span class="context-card-num">03 &bull; WORKING TOOLKITS</span>
+                <i class="fa-solid fa-arrow-right context-card-arrow"></i>
+              </div>
+              <div>
+                <h3 class="context-card-heading">Inspect Project Artifacts</h3>
+                <p class="context-card-desc">
+                  Sanitised RAID logs, sprint readiness templates, and practical demonstrations.
+                </p>
+              </div>
+            </button>
+          </div>
+        </div>
+      </section>
+    </div>
+
+  </main>
+
+  <!-- =====================================================================
+       SHARED 4-COLUMN FOOTER (#2B2D32)
+       ===================================================================== -->
+  <footer id="footer-contact" class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand-col">
+          <div class="footer-brand-row">
+            <span class="footer-badge">CT</span>
+            <span class="footer-brand-divider" aria-hidden="true"></span>
+            <div>
+              <div class="footer-brand-name">Colleen Thomas</div>
+              <div class="footer-brand-role">Senior Scrum Master &amp; Coach</div>
+            </div>
+          </div>
+          <p class="footer-slogan">
+            My professional portfolio for delivery experience, evidence and learning.
+          </p>
+        </div>
+
+        <div>
+          <h3 class="footer-col-title">Portfolio</h3>
+          <ul class="footer-links">
+            <li><a href="#home" onclick="navigateTo('home'); return false;">Home</a></li>
+            <li><a href="#about" onclick="navigateTo('about'); return false;">About</a></li>
+            <li><a href="#experience-education" onclick="navigateTo('experience-education'); return false;">Experience &amp; Education</a></li>
+            <li><a href="#use-cases-projects" onclick="navigateTo('use-cases-projects'); return false;">Use Cases &amp; Projects</a></li>
+            <li><a href="#contact" onclick="navigateTo('contact'); return false;">Contact</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="footer-col-title">R&eacute;sum&eacute; Options</h3>
+          <ul class="footer-links">
+            <li><button type="button" onclick="openResumeModal('full-pdf')">View Full Resume (PDF)</button></li>
+            <li><button type="button" onclick="openResumeModal('summary-pdf')">View Summary (PDF)</button></li>
+            <li><a href="#certificates-section" onclick="navigateToSection('experience-education', 'certificates-section'); return false;">Education &amp; Certificates</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="footer-col-title">Contact</h3>
+          <ul class="footer-links">
+            <li><a href="https://wa.me/27839296777" target="_blank" rel="noopener noreferrer">083 929 6777</a></li>
+            <li><a href="mailto:colleen@digiberry.io">colleen@digiberry.io</a></li>
+            <li>Cape Town, South Africa &bull; UTC+2</li>
+          </ul>
+
+          <div class="footer-social-row">
+            <a href="https://www.linkedin.com/in/colleenpthomas/" target="_blank" rel="noopener noreferrer" class="footer-social-btn">
+              <i class="fa-brands fa-linkedin"></i>
+              <span>LinkedIn</span>
+            </a>
+            <a href="https://github.com/collberryza" target="_blank" rel="noopener noreferrer" class="footer-social-btn">
+              <i class="fa-brands fa-github"></i>
+              <span>GitHub</span>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <div class="footer-copyright-block">
+          <p>&copy; 2026 Colleen Thomas. All rights reserved.</p>
+          <p>For professional review. Examples are sanitised; confidential client material is not published. Unlisted does not mean password-protected.</p>
+        </div>
+
+        <button type="button" onclick="openTermsModal()" class="footer-terms-link">
+          Terms &amp; Conditions
+        </button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =====================================================================
+       SMART SCROLL-AWARE BACK TO TOP BUTTON
+       ===================================================================== -->
+  <button id="back-to-top-btn" type="button" class="back-to-top" aria-label="Back To Top">
+    <i class="fa-solid fa-arrow-up"></i>
+    <span>Back To Top</span>
+  </button>
+
+  <!-- =====================================================================
+       MODAL DIALOG FOR ROLE DETAILS, CASE STUDIES, RESUME & TERMS
+       ===================================================================== -->
+  <div id="portfolio-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-heading">
+    <div class="modal-card">
+      <h3 id="modal-heading" class="modal-title">Details</h3>
+      <div id="modal-subheading" class="modal-subtitle"></div>
+      <div id="modal-content" class="modal-body"></div>
+      <div style="display: flex; justify-content: flex-end; gap: 12px;">
+        <button type="button" onclick="closeModal()" class="btn btn-primary">
+          <span>Close Window</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script src="/integration.js" defer></script>
+  <script>
+    const backToTopBtn = document.getElementById('back-to-top-btn');
+    const modalEl = document.getElementById('portfolio-modal');
+    const modalTitleEl = document.getElementById('modal-heading');
+    const modalSubEl = document.getElementById('modal-subheading');
+    const modalBodyEl = document.getElementById('modal-content');
+
+    function navigateTo(viewName) {
+      try {
+        document.querySelectorAll('.page-view').forEach((view) => view.classList.remove('active-view'));
+        const target = document.getElementById('view-' + viewName);
+        if (target) target.classList.add('active-view');
+
+        document.querySelectorAll('.nav-item[data-nav]').forEach((nav) => {
+          if (nav.getAttribute('data-nav') === viewName) {
+            nav.classList.add('active');
+          } else {
+            nav.classList.remove('active');
+          }
+        });
+
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      } catch (err) {
+        console.error('View navigation error:', err);
+      }
+    }
+
+    function navigateToSection(viewName, sectionId) {
+      navigateTo(viewName);
+      setTimeout(() => {
+        const el = document.getElementById(sectionId);
+        if (el) el.scrollIntoView({ behavior: 'smooth' });
+      }, 60);
+    }
+
+    function updateBackToTopVisibility() {
+      if (!backToTopBtn) return;
+      if (window.scrollY > 220) {
+        backToTopBtn.classList.add('visible');
+      } else {
+        backToTopBtn.classList.remove('visible');
+      }
+    }
+
+    window.addEventListener('scroll', updateBackToTopVisibility, { passive: true });
+    window.addEventListener('DOMContentLoaded', updateBackToTopVisibility);
+
+    if (backToTopBtn) {
+      backToTopBtn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+    }
+
+    function filterCases(category, btnEl) {
+      document.querySelectorAll('.filter-pill').forEach((pill) => pill.classList.remove('active'));
+      if (btnEl) btnEl.classList.add('active');
+
+      document.querySelectorAll('.case-outer-beige').forEach((card) => {
+        if (category === 'all' || card.getAttribute('data-category') === category) {
+          card.classList.remove('hidden-case');
+        } else {
+          card.classList.add('hidden-case');
+        }
+      });
+    }
+
+    /* Approved Chronological Role Data for Interactive Timeline Pop-Up Modal */
+    const roleDetailsData = {
+      'role-1': {
+        title: 'Uptimecrew — Scrum Coach & AI-Native Capstone Trainer',
+        subtitle: 'February–October 2026 • Contract • Fully Remote',
+        summary: 'Supported early-career software engineers moving from technical learning into structured, collaborative project delivery across a simulated delivery programme supporting the Intuit client programme.',
+        scope: 'Coached three cohorts (~18–22 SWE1 engineers each across four teams per cohort) across four sprints on expense tracking, tax-document organisation, real-time tax calculations, and multi-state compliance with Generative AI and RAG requirements.',
+        bullets: [
+          'Coached sprint planning, daily stand-ups, backlog refinement, reviews, demonstrations, and retrospectives, plus Agile/SDLC workshops.',
+          'Helped translate requirements into user stories, acceptance criteria, estimates, manageable tasks, and clear Jira visibility.',
+          'Coached rotating facilitators, supported communication and early escalation, provided structured feedback, and prepared teams for demonstrations.'
+        ],
+        strengthened: 'Coaching multiple teams at different stages of development, connecting learning to practical delivery, and building team independence.'
+      },
+      'role-2': {
+        title: 'Smoothstack — Scrum Master',
+        subtitle: 'February–October 2026 • Generative AI Contract • Fully Remote',
+        summary: 'Concurrent with the Uptimecrew engagement; focused on planning, administration, and delivery structure supporting AI-native Capstone programmes across time zones.',
+        scope: 'Multi-cohort programme planning, milestone tracking, and cross-functional engineering alignment across distributed time zones.',
+        bullets: [
+          'Planned eight-week cohort roadmaps with milestones, four sprints, learning objectives, and demonstration checkpoints.',
+          'Maintained Jira and Confluence records, readiness documentation, reporting, follow-ups, and consolidated feedback.',
+          'Connected backend, frontend, integration, testing, deployment, and AI activities; tracked reviews, merges, test data, environments, code freezes, and risks.'
+        ],
+        strengthened: 'Coordinating operational programme detail while keeping delivery expectations understandable and achievable.'
+      },
+      'role-3': {
+        title: 'DigiBerry — Independent Agile & Technical Delivery Consultant',
+        subtitle: 'February 2022–January 2026 • Remote • Engagement-Based',
+        summary: 'Supported businesses and digital initiatives turning ideas, delivery problems, or operational requirements into organised work across discovery, feasibility, MVP setup, delivery recovery, and implementation coordination.',
+        scope: 'End-to-end discovery, BRS definition, delivery recovery, Jira/Confluence workflow architecture, and digital product coordination.',
+        bullets: [
+          'Clarified problems, users, constraints, cost/resource/timeline feasibility, BRS, user journeys, wireframes, UX/UI plans, and MVP vs. proposed scope distinctions.',
+          'Supported delayed projects via scope clarification, prioritisation, and recovery planning; set up Jira, Confluence, and tailored Scrum/Kanban workflows.',
+          'Supported e-commerce Product Owner backlogs, web usability/technical-debt reviews, responsive HTML improvements, AI onboarding/annotation workflows, and compliance/operational process improvements.'
+        ],
+        strengthened: 'Working across discovery, planning, and delivery with clear boundaries around needs, feasibility, and agreed scope.'
+      },
+      'role-4': {
+        title: 'White Hat Gaming — Scrum Master & Senior Development Project Manager',
+        subtitle: '2019–2020 • Cape Town • South Africa, UK & Serbia',
+        summary: 'Supported establishing a Cape Town Agile development function while coordinating improvements to a live gaming platform and legacy back-office systems alongside operational continuity.',
+        scope: 'Cross-regional Agile squad leadership across South Africa, UK, and Serbia in a live, regulated 24/7 operational environment.',
+        bullets: [
+          'Reconciled cross-department requirements and secured alignment across player profiles, privacy, security, risk administration, alerts, reporting, and audit trails.',
+          'Supported integrations, secure data handling, backups, and Oracle-to-PostgreSQL migration coordination across distributed stakeholders.',
+          'Improved defect vs. new-functionality triage and authored technical, change, and release documentation.'
+        ],
+        strengthened: 'Leading delivery in live operational environments where change must balance continuity, dependencies, and risk.'
+      },
+      'role-5': {
+        title: 'Afferent Software — Software Development Project Manager & Scrum Master',
+        subtitle: '2019 • Cape Town • Financial-Platform Delivery',
+        summary: 'Managed delivery supporting the Travelex Mastercard multi-currency payment platform, including booking exchange rates ahead of future international use.',
+        scope: 'Financial-platform integration delivery across payment gateways, card processing, and multi-currency exchange capabilities.',
+        bullets: [
+          'Coordinated technical and business stakeholders around capability requirements and interconnected financial-processing components.',
+          'Maintained alignment across Mastercard, Postilion, and related processing layers, clarifying links between business expectations and technical dependencies.'
+        ],
+        strengthened: 'Coordinating delivery where financial-platform integrations and requirement clarity are central.'
+      },
+      'role-6': {
+        title: 'Syntell — PMO Project Manager & Account Manager',
+        subtitle: '2017–2018 • Cape Town • Utility Software',
+        summary: 'Managed software and legacy-data upgrades supporting prepaid utility purchases, converting till-point cash transactions into water or electricity units and tokens.',
+        scope: 'High-accuracy prepaid utility vending, tariff logic, legacy data migration, and controlled release governance.',
+        bullets: [
+          'Coordinated requirements, stakeholder communication, and defect resolution across tariff calculations, token generation, meter functionality, and billing accuracy.',
+          'Introduced more iterative planning and visible progress alongside existing Waterfall and Kanban practices, with controlled release governance.'
+        ],
+        strengthened: 'Connecting operational needs, customer impact, and controlled software delivery where accuracy matters.'
+      },
+      'role-7': {
+        title: 'redPanda Software — Scrum Master, Project Manager & Business Analyst',
+        subtitle: 'January 2015–2017 • Cape Town • Office & Remote Developers',
+        summary: 'Coordinated bespoke software, customisation, and legacy-upgrade work across three clients with concurrent projects, balancing client priorities, capacity, and commercial models during a transition toward Agile.',
+        scope: 'Multi-client bespoke software delivery, Agile ceremonies, business analysis, Product Owner support, and budget management.',
+        bullets: [
+          'Gathered business requirements, translated work for delivery teams, managed stakeholder risks/decisions, and balanced two workstreams within one team.',
+          'Managed budgets across retainer, pay-as-you-go, and estimated projects while coordinating developers, an architect, a BA, and two QA colleagues.',
+          'Facilitated Agile ceremonies, coaching, resource planning, release management, and Waterfall-to-Agile practice shifts.'
+        ],
+        strengthened: 'Foundational software delivery across business needs, technical collaboration, scope, capacity, and budget trade-offs.'
+      }
+    };
+
+    function openRoleModal(roleId) {
+      const role = roleDetailsData[roleId];
+      if (!role || !modalEl || !modalTitleEl || !modalBodyEl) return;
+      modalTitleEl.textContent = role.title;
+      if (modalSubEl) modalSubEl.textContent = role.subtitle;
+
+      const bulletsHtml = role.bullets.map((b) => `<li>${b}</li>`).join('');
+      modalBodyEl.innerHTML = `
+        <p>${role.summary}</p>
+        <span class="modal-label">Delivery Context &amp; Scope</span>
+        <p>${role.scope}</p>
+        <span class="modal-label">Key Responsibilities &amp; Execution</span>
+        <ul>${bulletsHtml}</ul>
+        <div class="modal-highlight-box">
+          <strong>What this experience strengthened:</strong> ${role.strengthened}
+        </div>
+      `;
+      modalEl.classList.add('open');
+    }
+
+    const caseStudyNotes = {
+      'UC-01': {
+        title: 'UC-01 — Payment API & Compliance Delivery Alignment',
+        subtitle: 'FinTech & Payments • Sanitised Use Case',
+        context: 'Multi-party payment integration work involving engineering, product, and compliance stakeholders under fixed partner milestones.',
+        judgement: 'Mapped external dependencies early, built compliance checks into sprint acceptance criteria, and tracked readiness weekly.',
+        outcome: 'Predictable incremental integration progress with clear auditability and fewer late-stage rework loops.'
+      },
+      'UC-04': {
+        title: 'UC-04 — Unblocking Cross-Squad Dependencies & Cadence',
+        subtitle: 'Multi-Squad Agile • Sanitised Use Case',
+        context: 'Concurrent squads collaborating across time zones with handoff friction and unclear cross-team ownership.',
+        judgement: 'Introduced lightweight dependency syncs, transparent board visibility, and clear escalation paths.',
+        outcome: 'Faster blocker resolution and steadier sprint flow without adding ceremony overhead.'
+      },
+      'UC-06': {
+        title: 'UC-06 — Controlled Cutover & Data Protection Readiness',
+        subtitle: 'Platform & Data Continuity • Sanitised Use Case',
+        context: 'Platform and data workflow changes requiring operational continuity and data protection controls.',
+        judgement: 'Defined staged cutover checkpoints, verified rollback steps, and tracked sign-offs transparently.',
+        outcome: 'Calm, structured cutover execution with clear accountability.'
+      },
+      'PR-01': {
+        title: 'PR-01 — RAID & Dependency Tracking System',
+        subtitle: 'Delivery Governance Toolkit • Working Artifact',
+        context: 'Deliveries often stall when risks and dependencies sit in scattered notes without clear owners.',
+        judgement: 'Structured risks, assumptions, issues, and dependencies around owners, decision deadlines, and mitigation actions.',
+        outcome: 'Actionable visibility that supports timely trade-off decisions.'
+      },
+      'PR-02': {
+        title: 'PR-02 — Release Readiness & Rollback Checklist',
+        subtitle: 'Release Control Toolkit • Working Artifact',
+        context: 'Releases benefit from shared verification across testing, documentation, compliance, and rollback steps.',
+        judgement: 'Standardised pre-release checks so readiness is confirmed visibly before deployment.',
+        outcome: 'Lower release stress and clearer operational handovers.'
+      },
+      'PR-04': {
+        title: 'PR-04 — Portfolio Architecture, UI Prototypes & Workflows',
+        subtitle: 'Digital & Web Build • Working Artifact',
+        context: 'Building a recruiter-ready portfolio with consistent visual tokens, clear scope boundaries, and interactive prototypes.',
+        judgement: 'Applied unified spacing, 3D surface cards, Title Case CTAs, and iterative prototype review.',
+        outcome: 'Cohesive multi-page presentation ready for review and backend integration.'
+      }
+    };
+
+    function openCaseModal(code) {
+      const item = caseStudyNotes[code];
+      if (!item || !modalEl || !modalTitleEl || !modalBodyEl) return;
+      modalTitleEl.textContent = item.title;
+      if (modalSubEl) modalSubEl.textContent = item.subtitle;
+      modalBodyEl.innerHTML = `
+        <span class="modal-label">Context</span>
+        <p>${item.context}</p>
+        <span class="modal-label">Delivery Judgement</span>
+        <p>${item.judgement}</p>
+        <div class="modal-highlight-box">
+          <strong>Outcome:</strong> ${item.outcome}
+        </div>
+      `;
+      modalEl.classList.add('open');
+    }
+
+    function openResumeModal(type) {
+      if (!modalEl || !modalTitleEl || !modalBodyEl) return;
+      const labels = {
+        'full-pdf': {
+          title: 'Download Full Resume (PDF)',
+          subtitle: 'Comprehensive Career & Delivery Record',
+          path: '/downloads/colleen-thomas-full-resume.pdf',
+          desc: 'Includes full chronological experience, Scrum coaching & technical PM scope, education, and verified learning credentials.'
+        },
+        'full-word': {
+          title: 'Download Full Resume (Word)',
+          subtitle: 'Editable Recruiter Copy',
+          path: '/downloads/colleen-thomas-full-resume.docx',
+          desc: 'Editable Word version of Colleen Thomas’s full resume for recruiter formatting or review.'
+        },
+        'summary-word': {
+          title: 'Download Summary (Word)',
+          subtitle: 'Concise Editable Overview',
+          path: '/downloads/colleen-thomas-summary.docx',
+          desc: 'Concise editable summary highlighting core Scrum Master, Agile delivery, and technical PM strengths.'
+        },
+        'summary-pdf': {
+          title: 'View Summary (PDF)',
+          subtitle: 'Quick-Scan Executive Overview',
+          path: '/downloads/colleen-thomas-summary.pdf',
+          desc: 'Quick-scan overview of delivery track record, domains, and remote EMEA availability.'
+        }
+      };
+
+      const selected = labels[type] || labels['full-pdf'];
+      modalTitleEl.textContent = selected.title;
+      if (modalSubEl) modalSubEl.textContent = selected.subtitle;
+      modalBodyEl.innerHTML = `
+        <p>${selected.desc}</p>
+        <span class="modal-label">Asset / File Reference</span>
+        <p><strong>${selected.path}</strong></p>
+        <div class="modal-highlight-box">
+          Direct contact: <strong>colleen@digiberry.io</strong> &bull; <strong>083-929-6777</strong>
+        </div>
+      `;
+      modalEl.classList.add('open');
+    }
+
+    function openTermsModal() {
+      if (!modalEl || !modalTitleEl || !modalBodyEl) return;
+      modalTitleEl.textContent = 'Terms & Conditions — Private Portfolio';
+      if (modalSubEl) modalSubEl.textContent = 'Confidentiality & Professional Review Notice';
+      modalBodyEl.innerHTML = `
+        <p><strong>1. Purpose &amp; Unlisted Access:</strong> This portfolio is shared privately for recruitment, consulting, and professional evaluation purposes. All project case studies and delivery artifacts have been sanitised to protect employer and client confidentiality.</p>
+        <p><strong>2. Intellectual Property:</strong> All original written frameworks, templates, visual designs, and personal credentials remain the intellectual property of Colleen Thomas unless otherwise attributed.</p>
+        <p><strong>3. No Unauthorized Redistribution:</strong> Please do not index, scrape, or publicly redistribute this private link or downloaded resume documents without prior consent.</p>
+      `;
+      modalEl.classList.add('open');
+    }
+
+    function closeModal() {
+      if (modalEl) modalEl.classList.remove('open');
+    }
+
+    if (modalEl) {
+      modalEl.addEventListener('click', (e) => {
+        if (e.target === modalEl) closeModal();
+      });
+    }
+
+    function handleEnquirySubmit(event) {
+      event.preventDefault();
+      try {
+        const data = new FormData(event.target);
+        const firstName = (data.get('firstName') || '').toString().trim();
+        const email = (data.get('email') || '').toString().trim();
+        const reason = (data.get('reason') || '').toString().trim();
+        const banner = document.getElementById('enquiry-confirmation');
+
+        if (banner) {
+          banner.innerHTML = `
+            <strong>Thank you, ${firstName}.</strong> Your <em>${reason}</em> enquiry (${email}) is staged for <strong>colleen@digiberry.io</strong>. For urgent coordination, WhatsApp <strong>083-929-6777</strong>.
+          `;
+          banner.classList.add('visible');
+        }
+        event.target.reset();
+      } catch (err) {
+        console.error('Error submitting enquiry:', err);
+      }
+    }
+  </script>
+</body>
+</html>

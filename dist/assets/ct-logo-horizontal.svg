@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 180" role="img" aria-labelledby="title desc">
+  <title id="title">Colleen Thomas</title><desc id="desc">CT monogram with Scrum Master and Project Manager title</desc>
+  <defs><linearGradient id="bronze" x1="0" x2="1"><stop stop-color="#c39a72"/><stop offset="1" stop-color="#6d4f3f"/></linearGradient></defs>
+  <g fill="none" stroke="url(#bronze)" stroke-width="18" stroke-linecap="round"><path d="M118 42a58 58 0 1 0 0 96"/><path d="M109 47h82M150 47v94"/></g>
+  <text x="222" y="96" fill="#352b27" font-family="Poppins,Arial,sans-serif" font-size="60" font-weight="700">Colleen Thomas</text>
+  <text x="226" y="135" fill="#9d8067" font-family="Poppins,Arial,sans-serif" font-size="18" font-weight="600" letter-spacing="5">SCRUM MASTER  •  PROJECT MANAGER</text>
+</svg>

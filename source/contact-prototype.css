@@ -1,0 +1,1038 @@
+
+    /* =====================================================================
+       DESIGN TOKENS & GLOBAL RESET (BRAND CONSISTENT WITH HOME PAGE)
+       ===================================================================== */
+    :root {
+      --color-berry: #cb3576;
+      --color-hover-teal: #30D5C8;
+      --color-charcoal: #36383E;
+      --color-charcoal-soft: #43464E;
+      --color-footer-bg: #2B2D31;
+      --color-body-text: #525660;
+      --color-muted-text: #6E7380;
+      --color-card-surface: #F4F4F6;
+      --color-beige-frame: #D6CFAF;
+      --color-sand-band: #EAE4D3;
+      --color-sand-border: #D2C9B0;
+      --color-white: #FFFFFF;
+
+      /* Unified Spacing Rhythm */
+      --section-padding-y: 88px;
+      --container-max-width: 1180px;
+      --container-padding-x: 32px;
+      --grid-gap: 40px;
+
+      /* Pronounced 3D Floating Card Shadow */
+      --shadow-3d-card:
+        0 28px 55px -12px rgba(34, 36, 42, 0.16),
+        0 12px 24px -8px rgba(34, 36, 42, 0.08);
+      --shadow-3d-card-hover:
+        0 36px 64px -12px rgba(34, 36, 42, 0.22),
+        0 16px 32px -8px rgba(34, 36, 42, 0.12);
+      --shadow-3d-note:
+        0 22px 42px -8px rgba(0, 0, 0, 0.24),
+        0 8px 16px -4px rgba(0, 0, 0, 0.10);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Poppins', -apple-system, BlinkMacSystemFont, sans-serif;
+      color: var(--color-body-text);
+      background-color: var(--color-white);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border: none;
+      background: none;
+    }
+
+    .cp-container {
+      max-width: var(--container-max-width);
+      margin: 0 auto;
+      padding: 0 var(--container-padding-x);
+    }
+
+    /* =====================================================================
+       1. COMPACT STICKY HEADER NAVIGATION
+       ===================================================================== */
+    .cp-site-header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background-color: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid #ECEAE4;
+      padding: 16px 0;
+    }
+
+    .cp-header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .cp-brand-lockup {
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .cp-brand-badge {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background-color: var(--color-charcoal);
+      border: 2px solid var(--color-berry);
+      color: var(--color-white);
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 20px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 6px 14px rgba(54, 56, 62, 0.16);
+    }
+
+    .cp-brand-text-group {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .cp-brand-divider {
+      width: 1.5px;
+      height: 32px;
+      background-color: var(--color-berry);
+      opacity: 0.7;
+    }
+
+    .cp-brand-name {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      color: var(--color-charcoal);
+      line-height: 1.2;
+      text-transform: uppercase;
+      display: block;
+    }
+
+    .cp-brand-subtitle {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--color-berry);
+      line-height: 1.3;
+      margin-top: 2px;
+      display: block;
+    }
+
+    .cp-primary-nav {
+      display: flex;
+      align-items: center;
+      gap: 32px;
+    }
+
+    .cp-nav-item {
+      font-size: 15px;
+      font-weight: 500;
+      color: var(--color-charcoal);
+      padding: 6px 2px;
+      position: relative;
+      transition: color 0.2s ease;
+    }
+
+    .cp-nav-item:hover {
+      color: var(--color-hover-teal);
+    }
+
+    .cp-nav-item.active {
+      color: var(--color-berry);
+      font-weight: 600;
+    }
+
+    .cp-nav-item.active::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -2px;
+      height: 2.5px;
+      background-color: var(--color-berry);
+      border-radius: 99px;
+    }
+
+    /* =====================================================================
+       2. PAGE HERO INTRO BAND (88px VERTICAL RHYTHM)
+       ===================================================================== */
+    .contact-intro-band {
+      background-color: var(--color-white);
+      padding-top: var(--section-padding-y);
+      padding-bottom: 48px;
+      border-bottom: 1px solid #EFECE4;
+    }
+
+    .eyebrow-tag {
+      display: inline-block;
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--color-berry);
+      margin-bottom: 14px;
+    }
+
+    .page-title {
+      font-size: 44px;
+      font-weight: 800;
+      color: var(--color-charcoal);
+      line-height: 1.14;
+      letter-spacing: -0.02em;
+      max-width: 720px;
+      margin-bottom: 16px;
+    }
+
+    .page-subtitle {
+      font-size: 16px;
+      color: var(--color-body-text);
+      line-height: 1.7;
+      max-width: 640px;
+    }
+
+    /* =====================================================================
+       3. MAIN 2-COLUMN CONTACT SECTION (EQUAL-HEIGHT TOP & BOTTOM ALIGNED)
+       ===================================================================== */
+    .contact-main-section {
+      background-color: var(--color-white);
+      padding: var(--section-padding-y) 0;
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 0.92fr 1.08fr;
+      gap: var(--grid-gap);
+      align-items: stretch;
+    }
+
+    /* Left Column: Remote Workspace Photo Card + Contact Details Card */
+    .contact-left-col {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 32px;
+    }
+
+    .workspace-card-wrapper {
+      position: relative;
+    }
+
+    .workspace-beige-frame {
+      background-color: var(--color-beige-frame);
+      border-radius: 24px;
+      padding: 14px;
+      box-shadow: var(--shadow-3d-card);
+      transition: transform 0.35s ease, box-shadow 0.35s ease;
+    }
+
+    .workspace-beige-frame:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-3d-card-hover);
+    }
+
+    .workspace-image-crop {
+      border-radius: 16px;
+      overflow: hidden;
+      height: 310px;
+      background-color: #E7E2D5;
+    }
+
+    .workspace-image-crop img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+    }
+
+    /* Floating Handwritten Business-Card Style Note Overlapping Bottom-Right */
+    .floating-human-note {
+      position: absolute;
+      bottom: -18px;
+      right: -16px;
+      width: 275px;
+      background-color: var(--color-white);
+      border-radius: 16px;
+      border-left: 6px solid var(--color-berry);
+      padding: 16px 20px;
+      box-shadow: var(--shadow-3d-note);
+      z-index: 10;
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
+    }
+
+    .floating-human-note:hover {
+      transform: translateY(-5px) rotate(-0.6deg);
+      box-shadow: 0 28px 50px -8px rgba(0, 0, 0, 0.3);
+    }
+
+    .handwritten-text {
+      font-family: 'Caveat', cursive;
+      font-size: 24px;
+      font-weight: 700;
+      line-height: 1.22;
+      color: var(--color-charcoal);
+    }
+
+    /* Direct Contact Details Card */
+    .contact-details-card {
+      background-color: var(--color-card-surface);
+      border-radius: 24px;
+      padding: 36px;
+      box-shadow: var(--shadow-3d-card);
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.35s ease, box-shadow 0.35s ease;
+    }
+
+    .contact-details-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-3d-card-hover);
+    }
+
+    .details-heading {
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--color-charcoal);
+      margin-bottom: 18px;
+    }
+
+    .channel-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+
+    .channel-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      background-color: var(--color-white);
+      padding: 13px 16px;
+      border-radius: 12px;
+      border: 1px solid #E6E7EC;
+      transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+
+    a.channel-row:hover {
+      border-color: var(--color-hover-teal);
+      transform: translateX(3px);
+    }
+
+    .channel-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--color-muted-text);
+    }
+
+    .channel-label i {
+      color: var(--color-berry);
+      width: 16px;
+      text-align: center;
+    }
+
+    .channel-value {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--color-charcoal);
+      transition: color 0.2s ease;
+    }
+
+    a.channel-row:hover .channel-value {
+      color: var(--color-berry);
+    }
+
+    .availability-copy {
+      font-size: 13.5px;
+      color: var(--color-body-text);
+      line-height: 1.65;
+      padding-top: 16px;
+      border-top: 1px solid #E1E3E8;
+      margin-bottom: 22px;
+    }
+
+    .profile-buttons-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    /* Unified Title-Case Buttons with Crisp #30D5C8 Hover & White Text */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 14px 24px;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+      transition: background-color 0.22s ease, color 0.22s ease, border-color 0.22s ease, transform 0.22s ease, box-shadow 0.22s ease;
+    }
+
+    .btn-primary {
+      background-color: var(--color-berry);
+      color: var(--color-white);
+      box-shadow: 0 8px 18px -4px rgba(203, 53, 118, 0.35);
+    }
+
+    .btn-primary:hover {
+      background-color: var(--color-hover-teal);
+      color: var(--color-white);
+      transform: translateY(-2px);
+      box-shadow: 0 12px 24px -4px rgba(48, 213, 200, 0.42);
+    }
+
+    .btn-secondary {
+      background-color: var(--color-charcoal);
+      color: var(--color-white);
+      box-shadow: 0 8px 18px -4px rgba(54, 56, 62, 0.24);
+    }
+
+    .btn-secondary:hover {
+      background-color: var(--color-hover-teal);
+      color: var(--color-white);
+      transform: translateY(-2px);
+      box-shadow: 0 12px 24px -4px rgba(48, 213, 200, 0.42);
+    }
+
+    /* Right Column: Warm Beige Outer Frame + 3D Floating Off-White Contact Form Card */
+    .form-outer-beige {
+      background-color: var(--color-beige-frame);
+      border-radius: 28px;
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      box-shadow: 0 24px 48px -14px rgba(45, 42, 34, 0.16);
+    }
+
+    .form-floating-card {
+      background-color: var(--color-card-surface);
+      border-radius: 24px;
+      padding: 44px 40px;
+      box-shadow: var(--shadow-3d-card);
+      position: relative;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
+    }
+
+    /* Grounded ambient floor shadow under the floating form card */
+    .form-floating-card::after {
+      content: '';
+      position: absolute;
+      bottom: -15px;
+      left: 8%;
+      right: 8%;
+      height: 18px;
+      background: radial-gradient(ellipse at center, rgba(34, 36, 42, 0.24) 0%, rgba(34, 36, 42, 0) 75%);
+      border-radius: 50%;
+      pointer-events: none;
+    }
+
+    .form-floating-card:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow-3d-card-hover);
+    }
+
+    .form-title {
+      font-size: 28px;
+      font-weight: 800;
+      color: var(--color-charcoal);
+      line-height: 1.2;
+      margin-bottom: 10px;
+    }
+
+    .form-intro {
+      font-size: 14px;
+      color: var(--color-body-text);
+      line-height: 1.65;
+      margin-bottom: 28px;
+    }
+
+    .enquiry-form {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .form-row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .field-label {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--color-charcoal);
+    }
+
+    .input-wrap {
+      position: relative;
+    }
+
+    .field-control {
+      width: 100%;
+      background-color: var(--color-white);
+      border: 1.5px solid #E2E4EA;
+      border-radius: 12px;
+      padding: 13px 16px;
+      font-family: inherit;
+      font-size: 14px;
+      color: var(--color-charcoal);
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .field-control::placeholder {
+      color: #9398A4;
+    }
+
+    .field-control:focus {
+      outline: none;
+      border-color: var(--color-berry);
+      box-shadow: 0 0 0 4px rgba(203, 53, 118, 0.12);
+    }
+
+    .field-control.has-icon {
+      padding-right: 40px;
+    }
+
+    .field-icon {
+      position: absolute;
+      right: 15px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--color-muted-text);
+      font-size: 13px;
+      pointer-events: none;
+    }
+
+    select.field-control {
+      appearance: none;
+      cursor: pointer;
+    }
+
+    textarea.field-control {
+      resize: vertical;
+      min-height: 138px;
+    }
+
+    .form-actions-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding-top: 8px;
+    }
+
+    .form-delivery-note {
+      margin-top: 18px;
+      font-size: 12.5px;
+      color: var(--color-muted-text);
+      line-height: 1.55;
+    }
+
+    .form-success-banner {
+      display: none;
+      margin-top: 20px;
+      padding: 18px 20px;
+      border-radius: 14px;
+      background-color: var(--color-white);
+      border-left: 5px solid var(--color-hover-teal);
+      box-shadow: 0 10px 24px rgba(34, 36, 42, 0.08);
+    }
+
+    .form-success-banner.visible {
+      display: block;
+    }
+
+    .form-success-title {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--color-charcoal);
+      margin-bottom: 4px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .form-success-title i {
+      color: var(--color-hover-teal);
+    }
+
+    .form-success-desc {
+      font-size: 13px;
+      color: var(--color-body-text);
+      line-height: 1.55;
+    }
+
+    /* =====================================================================
+       4. WARM SAND-TAUPE DIVIDING BAND ("PREFER CONTEXT FIRST?")
+       ===================================================================== */
+    .context-band {
+      background-color: var(--color-sand-band);
+      border-top: 1px solid var(--color-sand-border);
+      border-bottom: 1px solid var(--color-sand-border);
+      padding: 72px 0;
+    }
+
+    .context-header {
+      max-width: 680px;
+      margin-bottom: 36px;
+    }
+
+    .context-title {
+      font-size: 32px;
+      font-weight: 800;
+      color: var(--color-charcoal);
+      line-height: 1.2;
+      margin-bottom: 10px;
+    }
+
+    .context-subtext {
+      font-size: 15px;
+      color: var(--color-body-text);
+    }
+
+    .context-cards-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 28px;
+    }
+
+    .context-route-card {
+      background-color: var(--color-white);
+      border-radius: 18px;
+      padding: 28px 30px;
+      box-shadow: 0 16px 32px -10px rgba(45, 42, 34, 0.12);
+      border: 1px solid rgba(210, 201, 176, 0.6);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+      transition: background-color 0.25s ease, color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+    }
+
+    .context-route-card:hover {
+      background-color: var(--color-hover-teal);
+      border-color: var(--color-hover-teal);
+      color: var(--color-white);
+      transform: translateY(-5px);
+      box-shadow: 0 24px 44px -10px rgba(48, 213, 200, 0.38);
+    }
+
+    .context-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .context-card-num {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      color: var(--color-berry);
+      transition: color 0.25s ease;
+    }
+
+    .context-card-arrow {
+      font-size: 14px;
+      color: var(--color-charcoal);
+      transition: color 0.25s ease, transform 0.25s ease;
+    }
+
+    .context-route-card:hover .context-card-num,
+    .context-route-card:hover .context-card-arrow {
+      color: var(--color-white);
+    }
+
+    .context-route-card:hover .context-card-arrow {
+      transform: translateX(4px);
+    }
+
+    .context-card-heading {
+      font-size: 19px;
+      font-weight: 700;
+      color: var(--color-charcoal);
+      margin-bottom: 6px;
+      transition: color 0.25s ease;
+    }
+
+    .context-card-desc {
+      font-size: 13.5px;
+      color: var(--color-body-text);
+      line-height: 1.6;
+      transition: color 0.25s ease;
+    }
+
+    .context-route-card:hover .context-card-heading,
+    .context-route-card:hover .context-card-desc {
+      color: var(--color-white);
+    }
+
+    /* =====================================================================
+       5. ALIGNED 4-COLUMN CHARCOAL FOOTER
+       ===================================================================== */
+    .cp-site-footer {
+      background-color: var(--color-footer-bg);
+      color: #E2E4E9;
+      padding-top: 68px;
+      padding-bottom: 28px;
+    }
+
+    .cp-footer-grid {
+      display: grid;
+      grid-template-columns: 1.35fr 0.85fr 0.95fr 1.15fr;
+      gap: 36px;
+      align-items: start;
+      padding-bottom: 48px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .cp-footer-brand-col {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+    }
+
+    .cp-footer-brand-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+    }
+
+    .cp-footer-badge {
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      background-color: var(--color-charcoal);
+      border: 2px solid var(--color-berry);
+      color: var(--color-white);
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 23px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: -12px; /* Lifts circular badge slightly so top of COLLEEN THOMAS aligns flush with column headings */
+    }
+
+    .cp-footer-brand-divider {
+      width: 1.5px;
+      height: 36px;
+      background-color: var(--color-berry);
+      opacity: 0.75;
+      margin-top: 2px;
+    }
+
+    .cp-footer-brand-name {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      color: var(--color-white);
+      line-height: 1.15;
+      text-transform: uppercase;
+    }
+
+    .cp-footer-brand-role {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--color-berry);
+      margin-top: 4px;
+    }
+
+    .cp-footer-slogan {
+      font-size: 13.5px;
+      color: #C7CBD3;
+      line-height: 1.65;
+      margin-top: 18px;
+      max-width: 290px;
+    }
+
+    .cp-footer-col-title {
+      font-size: 12.5px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--color-white);
+      line-height: 1.2;
+      margin-bottom: 18px;
+    }
+
+    .cp-footer-links {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      font-size: 14px;
+      color: #D2D5DC;
+    }
+
+    .cp-footer-links a,
+    .cp-footer-links button {
+      color: #D2D5DC;
+      text-align: left;
+      font-size: 14px;
+      transition: color 0.2s ease;
+    }
+
+    .cp-footer-links a:hover,
+    .cp-footer-links button:hover {
+      color: var(--color-hover-teal);
+    }
+
+    .cp-footer-social-row {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-top: 20px;
+    }
+
+    .cp-footer-social-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 10px 20px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      color: var(--color-white);
+      font-size: 13.5px;
+      font-weight: 600;
+      transition: background-color 0.22s ease, border-color 0.22s ease, color 0.22s ease, transform 0.22s ease;
+    }
+
+    .cp-footer-social-btn:hover {
+      background-color: var(--color-hover-teal);
+      border-color: var(--color-hover-teal);
+      color: var(--color-white);
+      transform: translateY(-2px);
+    }
+
+    .cp-footer-bottom {
+      padding-top: 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      font-size: 12.5px;
+      color: #AEB3BD;
+    }
+
+    .cp-footer-copyright-block {
+      line-height: 1.5;
+    }
+
+    .cp-footer-copyright-block p + p {
+      margin-top: 4px;
+      color: #9399A5;
+    }
+
+    .cp-footer-terms-link {
+      color: #D2D5DC;
+      font-weight: 500;
+      border-bottom: 1px solid transparent;
+      transition: color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .cp-footer-terms-link:hover {
+      color: var(--color-hover-teal);
+      border-color: var(--color-hover-teal);
+    }
+
+    /* =====================================================================
+       6. SMART SCROLL-AWARE "BACK TO TOP" BUTTON
+       ===================================================================== */
+    .back-to-top {
+      position: fixed;
+      right: 28px;
+      bottom: 28px;
+      z-index: 50;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 20px;
+      border-radius: 10px;
+      background-color: var(--color-footer-bg);
+      color: var(--color-white);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      font-size: 13.5px;
+      font-weight: 600;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.24);
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(12px);
+      transition: opacity 0.25s ease, visibility 0.25s ease, transform 0.25s ease, background-color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .back-to-top.visible {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+
+    .back-to-top:hover {
+      background-color: var(--color-hover-teal);
+      border-color: var(--color-hover-teal);
+      color: var(--color-white);
+      transform: translateY(-2px);
+    }
+
+    /* =====================================================================
+       7. MODAL DIALOG FOR TERMS & ROUTE PREVIEWS
+       ===================================================================== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background-color: rgba(34, 36, 40, 0.65);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      z-index: 100;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-card {
+      background-color: var(--color-white);
+      border-radius: 22px;
+      max-width: 540px;
+      width: 100%;
+      padding: 36px;
+      box-shadow: 0 32px 64px -12px rgba(0, 0, 0, 0.35);
+      border-top: 5px solid var(--color-berry);
+    }
+
+    .modal-title {
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--color-charcoal);
+      margin-bottom: 12px;
+    }
+
+    .modal-body {
+      font-size: 14.5px;
+      color: var(--color-body-text);
+      line-height: 1.7;
+      margin-bottom: 24px;
+    }
+
+    .modal-body p + p {
+      margin-top: 12px;
+    }
+
+    /* =====================================================================
+       RESPONSIVE BREAKPOINTS
+       ===================================================================== */
+    @media (max-width: 1024px) {
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .floating-human-note {
+        right: 16px;
+        bottom: -14px;
+      }
+
+      .context-cards-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .cp-footer-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 680px) {
+      .cp-header-inner {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .cp-primary-nav {
+        flex-wrap: wrap;
+        gap: 18px;
+      }
+
+      .page-title {
+        font-size: 32px;
+      }
+
+      .form-outer-beige {
+        padding: 18px;
+      }
+
+      .form-floating-card {
+        padding: 28px 22px;
+      }
+
+      .form-row-2,
+      .profile-buttons-row,
+      .cp-footer-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .form-actions-bar {
+        flex-direction: column-reverse;
+        align-items: stretch;
+      }
+    }
+  
+.cp-footer-brand-role {color:#FFFFFF;}

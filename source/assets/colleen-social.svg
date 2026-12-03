@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" role="img" aria-labelledby="title desc">
+  <title id="title">Colleen Thomas professional portfolio</title><desc id="desc">Light neutral social card with CT monogram and professional role</desc>
+  <defs><linearGradient id="bronze" x1="0" x2="1"><stop stop-color="#c39a72"/><stop offset="1" stop-color="#6d4f3f"/></linearGradient></defs>
+  <rect width="1200" height="630" fill="#fffdf9"/><circle cx="1080" cy="70" r="190" fill="#f1f6f4"/><circle cx="105" cy="575" r="210" fill="#fff2f5"/><path d="M95 94H1105" stroke="#b8895c" stroke-width="8"/>
+  <g transform="translate(92 165)" fill="none" stroke="url(#bronze)" stroke-width="24" stroke-linecap="round"><path d="M150 0a105 105 0 1 0 0 190"/><path d="M130 15h170M215 15v185"/></g>
+  <text x="440" y="300" fill="#352b27" font-family="Poppins,Arial,sans-serif" font-size="82" font-weight="700">Colleen Thomas</text>
+  <text x="446" y="366" fill="#9d8067" font-family="Poppins,Arial,sans-serif" font-size="28" font-weight="600" letter-spacing="4">SCRUM MASTER  •  AGILE DELIVERY</text>
+  <text x="446" y="416" fill="#9d8067" font-family="Poppins,Arial,sans-serif" font-size="28" font-weight="600" letter-spacing="4">TECHNICAL PROJECT MANAGEMENT</text>
+  <text x="446" y="510" fill="#352b27" font-family="DM Sans,Arial,sans-serif" font-size="28">Clear priorities. Stronger routines. Visible delivery.</text>
+</svg>
