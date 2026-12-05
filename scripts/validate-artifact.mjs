@@ -14,8 +14,8 @@ const home = await readFile(resolve(dist, 'index.html'), 'utf8');
 assert.match(home, /noindex, nofollow/);
 assert.match(home, /Colleen Thomas/);
 assert.doesNotMatch(home, /video-placeholder|Introduction video reserved/);
-assert.match(home, /ct-badge\.jpg/);
-assert.match(home, /ct-badge\.jpg/);
+assert.match(home, /colleen-portrait-2026\.jpg/);
+assert.match(home, /colleen-portrait-2026\.jpg/);
 
 const htmlFiles = ['index.html','about/index.html','experience/index.html','use-cases/index.html','projects/index.html','certifications/index.html','contact/index.html','404.html'];
 for (const file of htmlFiles) {
@@ -38,7 +38,7 @@ const experience = await readFile(resolve(dist, 'experience/index.html'), 'utf8'
 assert.match(experience, /Smoothstack/);
 assert.match(experience, /Uptimecrew/);
 assert.match(experience, /redPanda/);
-assert.match(experience, /id="education"/);
+assert.match(experience, /id="education-section"/);
 assert.doesNotMatch(experience, /25%|40%/);
 const contact = await readFile(resolve(dist, 'contact/index.html'), 'utf8');
 assert.match(contact, /formsubmit\.co\/ajax\/colleen@digiberry\.io/);

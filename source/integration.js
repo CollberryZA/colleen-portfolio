@@ -1,87 +1,121 @@
-// Production connections for the approved Gemini UI. No design-token overrides.
-const portfolioRoutes = {home:'/', about:'/about/', 'experience-education':'/experience/', 'use-cases-projects':'/use-cases/', contact:'/contact/'};
-const legacySections = {education:'education-section', certificates:'certificates-section',projects:'toolkits-band'};
-function showPortfolioView(viewName, scroll=true) {
-  if (!portfolioRoutes[viewName]) viewName='home';
-  document.querySelectorAll('.page-view').forEach(el=>el.classList.toggle('active-view',el.id==='view-'+viewName));
-  document.querySelectorAll('[data-nav]').forEach(el=>{
-    const active=el.dataset.nav===viewName;
-    el.classList.toggle('active',active);
-    if(active)el.setAttribute('aria-current','page');else el.removeAttribute('aria-current');
+﻿(function () {
+  const PLACEHOLDERS = {
+    'General Enquiry':
+      "Share what's on your mind—whether it's a quick question, collaboration idea, or feedback.",
+    'Request 15min Intro timeslot':
+      "Drop your timezone, a couple of windows that suit you, and what you'd like to cover in 15 minutes.",
+    'Role Engagement':
+      "Tell me a bit about the team, product domain, and timeline—and feel free to share a link to the role spec."
+  };
+
+  const DEFAULT_PLACEHOLDER =
+    "Share a brief note on what brings you here—whether you're exploring a delivery leadership role, booking a quick intro chat, or starting a general conversation.";
+
+  function syncPlaceholder() {
+    const select = document.getElementById('contact-reason');
+    const textarea = document.getElementById('message-details');
+    if (!select || !textarea) return;
+
+    textarea.placeholder = PLACEHOLDERS[select.value] || DEFAULT_PLACEHOLDER;
+  }
+
+  function getStatusContainer(form) {
+    let statusEl = form.querySelector('.form-status-message');
+    if (!statusEl) {
+      statusEl = document.createElement('div');
+      statusEl.className = 'form-status-message';
+      statusEl.setAttribute('role', 'status');
+      statusEl.setAttribute('aria-live', 'polite');
+      statusEl.style.marginTop = '12px';
+      statusEl.style.fontSize = '0.95rem';
+      form.appendChild(statusEl);
+    }
+    return statusEl;
+  }
+
+  function setStatus(form, message, isError) {
+    const statusEl = getStatusContainer(form);
+    statusEl.textContent = message;
+    statusEl.style.color = isError ? '#c21e26' : '#1f5132';
+  }
+
+  window.handleEnquirySubmit = async function handleEnquirySubmit(event) {
+    event.preventDefault();
+    const form = event.target;
+    const submitBtn = form.querySelector('button[type="submit"]');
+    const originalBtnHtml = submitBtn ? submitBtn.innerHTML : '';
+
+    const firstName = (form.querySelector('#first-name')?.value || '').trim();
+    const lastName = (form.querySelector('#last-name')?.value || '').trim();
+    const fullName = [firstName, lastName].filter(Boolean).join(' ');
+
+    const formData = new FormData(form);
+    if (fullName) {
+      formData.set('name', fullName);
+    }
+    formData.set('_subject', `Portfolio Enquiry: ${formData.get('reason') || 'General'} — ${fullName || 'Visitor'}`);
+    formData.set('_template', 'table');
+    formData.set('_captcha', 'false');
+
+    if (submitBtn) {
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Sending...';
+    }
+    setStatus(form, 'Sending your message...', false);
+
+    try {
+      const response = await fetch(form.action, {
+        method: form.method || 'POST',
+        body: formData,
+        headers: {
+          Accept: 'application/json'
+        }
+      });
+
+      const rawText = await response.text();
+      let data = null;
+      try {
+        data = JSON.parse(rawText);
+      } catch (_) {
+        data = null;
+      }
+
+      const isSuccess =
+        response.ok &&
+        (data?.success === true ||
+          String(data?.success).toLowerCase() === 'true' ||
+          /sent|submitted|success/i.test(rawText));
+
+      if (!isSuccess) {
+        throw new Error(data?.message || 'Unable to confirm delivery.');
+      }
+
+      setStatus(
+        form,
+        'Thank you—your enquiry has been sent. Check your inbox shortly for a confirmation and next steps.',
+        false
+      );
+      form.reset();
+      syncPlaceholder();
+    } catch (err) {
+      setStatus(
+        form,
+        `Delivery could not be confirmed (${err.message || 'network issue'}). You can also email colleen@digiberry.io directly.`,
+        true
+      );
+    } finally {
+      if (submitBtn) {
+        submitBtn.disabled = false;
+        submitBtn.innerHTML = originalBtnHtml;
+      }
+    }
+  };
+
+  document.addEventListener('DOMContentLoaded', () => {
+    const select = document.getElementById('contact-reason');
+    if (select) {
+      select.addEventListener('change', syncPlaceholder);
+    }
+    syncPlaceholder();
   });
-  if(scroll) window.scrollTo({top:0,behavior:'instant'});
-}
-window.navigateTo = function(viewName){
-  if(!portfolioRoutes[viewName])return;
-  history.pushState({viewName},'',portfolioRoutes[viewName]);
-  showPortfolioView(viewName);
-};
-window.navigateToSection = function(viewName,sectionId){
-  window.navigateTo(viewName);
-  history.replaceState({viewName},'',portfolioRoutes[viewName]+'#'+sectionId);
-  document.getElementById(sectionId)?.scrollIntoView({behavior:'smooth'});
-};
-function restoreRoute(){
-  const view=Object.keys(portfolioRoutes).find(key=>portfolioRoutes[key]===location.pathname)||'home';
-  showPortfolioView(view,false);
-  const hash=decodeURIComponent(location.hash.slice(1));
-  if(hash)document.getElementById(legacySections[hash]||hash)?.scrollIntoView();
-}
-window.addEventListener('popstate',restoreRoute);
-document.querySelectorAll('a[onclick]').forEach(a=>{
- const m=a.getAttribute('onclick').match(/navigateTo\('([^']+)'\)/);
- if(m && portfolioRoutes[m[1]])a.href=portfolioRoutes[m[1]];
- const section=a.getAttribute('onclick').match(/navigateToSection\('([^']+)',\s*'([^']+)'\)/);
- if(section)a.href=portfolioRoutes[section[1]]+'#'+section[2];
- a.addEventListener('click',event=>{if(event.ctrlKey||event.metaKey||event.shiftKey){event.stopImmediatePropagation();}},true);
-});
-window.openResumeModal = function(type){
- const paths={'full-pdf':'/downloads/colleen-thomas-full-resume.pdf','full-word':'/downloads/colleen-thomas-full-resume.docx','summary-word':'/downloads/colleen-thomas-summary.docx','summary-pdf':'/downloads/colleen-thomas-summary.pdf'};
- const path=paths[type];if(!path)return;
- const a=document.createElement('a');a.href=path;
- if(path.endsWith('.pdf')){a.target='_blank';a.rel='noopener';}else a.download=path.split('/').pop();
- a.click();
-};
-window.handleEnquirySubmit = async function(event){
- event.preventDefault();
- const form=event.target;
- if(!form.reportValidity())return;
- const button=form.querySelector('[type="submit"]');
- if(button.disabled)return;
- const banner=document.getElementById('enquiry-confirmation');
- const original=button.innerHTML;
- button.disabled=true;button.textContent='Sending…';
- banner.textContent='Sending your enquiry…';banner.classList.add('visible');
- const data=Object.fromEntries(new FormData(form));
- data._subject='New portfolio enquiry';data._template='table';data._url='https://colleen-thomas.digiberry.io/contact/';
- try{
-  const response=await fetch(form.action,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(data),signal:AbortSignal.timeout(20000)});
-  const result=await response.json();
-  if(!response.ok || !(result.success===true || result.success==='true'))throw new Error('Form service did not confirm acceptance');
-  banner.textContent='Thank you. Your enquiry has been accepted for delivery to colleen@digiberry.io.';
-  form.reset();
- }catch(error){
-  banner.textContent='Delivery could not be confirmed. Your message has been kept here. Please email colleen@digiberry.io directly if needed.';
- }finally{button.disabled=false;button.innerHTML=original;}
-};
-// Keep existing modal geometry while providing keyboard operation and focus return.
-let modalTrigger=null;
-const modal=document.getElementById('portfolio-modal');
-for(const name of ['openRoleModal','openCaseModal','openTermsModal']){
- const original=window[name];
- window[name]=function(...args){modalTrigger=document.activeElement;original(...args);modal.querySelector('button')?.focus();};
-}
-const previousClose=window.closeModal;
-window.closeModal=function(){previousClose();modalTrigger?.focus();};
-document.querySelectorAll('[role="button"][tabindex="0"]').forEach(el=>el.addEventListener('keydown',event=>{if(event.key==='Enter'||event.key===' '){event.preventDefault();el.click();}}));
-document.addEventListener('keydown',event=>{
- if(!modal?.classList.contains('open'))return;
- if(event.key==='Escape'){event.preventDefault();window.closeModal();}
- if(event.key==='Tab'){
-  const nodes=[...modal.querySelectorAll('button,a[href],input,select,textarea,[tabindex="0"]')].filter(el=>el.getClientRects().length);
-  const first=nodes[0],last=nodes.at(-1);
-  if(event.shiftKey&&document.activeElement===first){event.preventDefault();last?.focus();}
-  else if(!event.shiftKey&&document.activeElement===last){event.preventDefault();first?.focus();}
- }
-});
-restoreRoute();
+})();
