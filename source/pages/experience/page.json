@@ -1,0 +1,11 @@
+{
+  "slug": "experience",
+  "path": "/experience/",
+  "output": "experience/index.html",
+  "activeNav": "experience",
+  "title": "Experience & Education — Colleen Thomas | Portfolio",
+  "description": "Career delivery timeline, university education, competency mix, and verified Agile/Scrum learning credentials for Colleen Thomas.",
+  "ogType": "profile",
+  "styles": ["/styles/pages/experience.css"],
+  "scripts": ["/scripts/pages/experience.js"]
+}

@@ -1,0 +1,11 @@
+{
+  "slug": "use-cases",
+  "path": "/use-cases/",
+  "output": "use-cases/index.html",
+  "activeNav": "use-cases",
+  "title": "Use Cases & Projects — Colleen Thomas | Senior Scrum Master & Coach",
+  "description": "Explore selected delivery scenarios, practical problem-solving, and sanitised evidence from Colleen Thomas.",
+  "ogType": "profile",
+  "styles": ["/styles/utilities.css", "/styles/pages/use-cases.css"],
+  "scripts": ["/scripts/pages/use-cases.js"]
+}

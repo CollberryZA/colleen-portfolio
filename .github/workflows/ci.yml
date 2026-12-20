@@ -1,0 +1,59 @@
+name: Portfolio CI
+
+on:
+  pull_request:
+    branches:
+      - main
+      - staging
+      - feature/**
+    paths:
+      - 'source/**'
+      - 'scripts/**'
+      - 'package.json'
+      - '.nvmrc'
+      - '.github/workflows/ci.yml'
+  push:
+    branches:
+      - main
+      - staging
+      - 'feature/**'
+    paths:
+      - 'source/**'
+      - 'scripts/**'
+      - 'package.json'
+      - '.nvmrc'
+      - '.github/workflows/ci.yml'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: portfolio-ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build-and-validate:
+    name: Build and validate static portfolio
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+
+      - name: Build and validate artifact
+        run: npm run build:validate
+
+      - name: Upload generated artifact
+        if: success()
+        uses: actions/upload-artifact@v4
+        with:
+          name: portfolio-dist
+          path: dist/
+          if-no-files-found: error
+          retention-days: 7

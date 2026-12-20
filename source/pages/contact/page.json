@@ -1,0 +1,11 @@
+{
+  "slug": "contact",
+  "path": "/contact/",
+  "output": "contact/index.html",
+  "activeNav": "contact",
+  "title": "Contact — Colleen Thomas | Portfolio",
+  "description": "Contact Colleen Thomas about Scrum Master, Agile delivery, technical project management, freelance, contract or permanent opportunities.",
+  "ogType": "profile",
+  "styles": ["/styles/pages/contact.css"],
+  "scripts": ["/scripts/pages/contact.js"]
+}

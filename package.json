@@ -4,6 +4,8 @@
   "type": "module",
   "scripts": {
     "build": "node scripts/build-site.mjs",
-    "validate": "node scripts/validate-artifact.mjs"
+    "validate": "node scripts/validate-artifact.mjs",
+    "build:validate": "npm run build && npm run validate",
+    "build:staging": "node scripts/build-site.mjs --staging && node scripts/validate-artifact.mjs --staging"
   }
 }

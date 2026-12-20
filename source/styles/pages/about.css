@@ -1,0 +1,262 @@
+/* About Page Styles (Extracted from about_v2.html, zero Tailwind CDN) */
+.ct-beige-frame {
+  background-color: var(--color-beige-frame);
+  padding: 12px;
+  border-radius: var(--radius-card-lg);
+  box-shadow: var(--shadow-3d-card);
+}
+
+.ct-beige-frame-inner {
+  border-radius: var(--radius-frame-inner);
+  overflow: hidden;
+  background-color: #26282D;
+}
+
+.ct-quote-card {
+  width: 280px;
+  max-width: calc(100% - 24px);
+  background-color: var(--color-white);
+  border-radius: 16px;
+  border-left: 6px solid var(--color-berry);
+  padding: 16px 20px;
+  box-shadow: 0 20px 40px -10px rgba(34, 36, 42, 0.24);
+}
+
+.ct-quote-text {
+  font-family: var(--font-script);
+  font-size: 25px;
+  font-weight: 700;
+  line-height: 1.22;
+  letter-spacing: 0.01em;
+  color: var(--color-charcoal);
+  margin: 0;
+}
+
+@media (min-width: 1024px) {
+  .ct-hero-grid {
+    align-items: stretch;
+  }
+  .ct-hero-text-col {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+}
+
+.ct-video-shell {
+  border-radius: var(--radius-card-lg);
+  overflow: hidden;
+  background-color: var(--color-charcoal-deep);
+  box-shadow: var(--shadow-3d-card);
+  border: 4px solid var(--color-white);
+}
+
+/* Interactive 6-Step Process Flow */
+.ct-flow-stage {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 2048 / 1015;
+  border-radius: var(--radius-card-lg);
+  overflow: hidden;
+  background-color: #F7F5F5;
+  border: 1px solid #E5E1E3;
+  box-shadow: var(--shadow-soft-card);
+}
+
+.ct-flow-base-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  user-select: none;
+  pointer-events: none;
+}
+
+.ct-flow-sprite-layer {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.18s ease;
+}
+
+.ct-flow-sprite-layer.is-visible {
+  opacity: 1;
+}
+
+.ct-flow-sprite-img {
+  position: absolute;
+  width: 204.5%;
+  max-width: none;
+  height: 306%;
+  top: 0;
+  left: 0;
+  transition: transform 0.18s ease;
+  user-select: none;
+}
+
+.ct-flow-hotspot {
+  position: absolute;
+  background: transparent;
+  border: 2px solid transparent;
+  border-radius: 14px;
+  cursor: pointer;
+  padding: 0;
+  z-index: 10;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+}
+
+.ct-flow-hotspot:hover,
+.ct-flow-hotspot:focus-visible {
+  border-color: var(--color-hover-teal);
+  background-color: rgba(48, 213, 200, 0.08);
+  box-shadow: 0 0 0 3px rgba(48, 213, 200, 0.24);
+  outline: none;
+}
+
+.ct-flow-hotspot[aria-pressed="true"] {
+  border-color: transparent;
+  background-color: transparent;
+  box-shadow: none;
+}
+
+.ct-flow-hotspot[aria-pressed="true"]:focus-visible {
+  border-color: var(--color-hover-teal);
+  box-shadow: 0 0 0 3px rgba(48, 213, 200, 0.35);
+}
+
+.ct-flow-popover {
+  position: absolute;
+  z-index: 30;
+  width: 410px;
+  max-width: calc(100% - 24px);
+  background-color: var(--color-white);
+  border-radius: 18px;
+  border-left: 5px solid var(--color-berry);
+  border-top: 1px solid #ECECEF;
+  border-right: 1px solid #ECECEF;
+  border-bottom: 1px solid #ECECEF;
+  box-shadow: 0 24px 48px -12px rgba(45, 42, 34, 0.24), 0 8px 20px -6px rgba(45, 42, 34, 0.10);
+  padding: 22px 24px;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.ct-flow-popover.hidden {
+  display: none;
+}
+
+@media (max-width: 767px) {
+  .ct-flow-popover {
+    position: relative;
+    top: auto !important;
+    left: auto !important;
+    right: auto !important;
+    bottom: auto !important;
+    transform: none !important;
+    width: 100%;
+    max-width: 100%;
+    margin-top: 16px;
+  }
+}
+
+.ct-popover-close {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  border: 1px solid #E5E7EB;
+  background-color: #F9FAFB;
+  color: var(--color-charcoal);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.ct-popover-close:hover,
+.ct-popover-close:focus-visible {
+  background-color: var(--color-hover-teal);
+  border-color: var(--color-hover-teal);
+  color: var(--color-white);
+  outline: none;
+}
+
+/* Five Stage Selector Buttons */
+.ct-stage-btn {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  width: 100%;
+  padding: 12px 16px;
+  border-radius: var(--radius-btn);
+  font-family: var(--font-sans);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.3;
+  text-align: left;
+  background-color: var(--color-white);
+  color: var(--color-charcoal);
+  border: 2px solid #DCDCE2;
+  box-shadow: 0 6px 14px -8px rgba(45, 42, 34, 0.16);
+  cursor: pointer;
+  transition: transform 0.2s ease, background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.ct-stage-btn:hover {
+  transform: translateY(-2px);
+  background-color: var(--color-hover-teal);
+  border-color: var(--color-hover-teal);
+  color: var(--color-white);
+  box-shadow: 0 12px 22px -10px rgba(48, 213, 200, 0.45);
+}
+
+.ct-stage-btn.is-selected,
+.ct-stage-btn[aria-pressed="true"] {
+  background-color: var(--color-berry);
+  border-color: var(--color-berry);
+  color: var(--color-white);
+  transform: translateY(-1px);
+  box-shadow: 0 12px 22px -8px rgba(203, 53, 118, 0.42);
+}
+
+.ct-stage-btn.is-selected:hover,
+.ct-stage-btn[aria-pressed="true"]:hover {
+  background-color: var(--color-hover-teal);
+  border-color: var(--color-hover-teal);
+  color: var(--color-white);
+}
+
+/* Charcoal Band, Pills & Sandbox */
+.ct-charcoal-band {
+  background-color: var(--color-charcoal);
+  color: var(--color-white);
+}
+
+.ct-tool-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 7px 14px;
+  border-radius: 9999px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--color-white);
+  background-color: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  transition: border-color 0.2s ease, color 0.2s ease;
+}
+
+.ct-tool-pill:hover {
+  border-color: var(--color-hover-teal);
+  color: var(--color-hover-teal);
+}
+
+.ct-sandbox-card {
+  background-color: var(--color-card-surface);
+  border: 1px solid #E2E4E9;
+  border-left: 5px solid var(--color-berry);
+  border-radius: var(--radius-card-lg);
+  box-shadow: var(--shadow-soft-card);
+}
