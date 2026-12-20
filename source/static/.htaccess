@@ -1,5 +1,14 @@
 Options -Indexes
 RewriteEngine On
+DirectoryIndex index.html
+
+# Explicit deny for accidental internal-path exposure
+RewriteRule ^(source|scripts|docs|archive|package\.json)(/|$) - [F,L]
+
+# Staging and production must expose only this static artifact
+<FilesMatch "(^\.|package\.json$|composer\.json$|composer\.lock$|README|^source$|^scripts$|^docs$|^archive$)">
+  Require all denied
+</FilesMatch>
 
 # Force HTTPS on Hostinger
 RewriteCond %{HTTPS} !=on

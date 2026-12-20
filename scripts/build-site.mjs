@@ -1,50 +1,152 @@
-import { cp, mkdir, readFile, rm, writeFile } from 'node:fs/promises';
-import { dirname, resolve } from 'node:path';
+import { cp, mkdir, readFile, readdir, rm, writeFile } from 'node:fs/promises';
+import { dirname, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { renderPage } from '../source/layout.mjs';
-import { pages } from '../source/pages.mjs';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
+const source = resolve(root, 'source');
 const dist = resolve(root, 'dist');
-await rm(dist, { recursive: true, force: true });
-await mkdir(resolve(dist, '.openai'), { recursive: true });
+const staging = process.argv.includes('--staging');
+const siteUrl = (
+  process.env.SITE_URL ||
+  (staging ? 'https://staging-colleen-thomas.digiberry.io' : 'https://colleen-thomas.digiberry.io')
+).replace(/\/$/, '');
 
-for (const page of pages) {
-  const output = resolve(dist, page.output);
-  await mkdir(dirname(output), { recursive: true });
-  await writeFile(output, renderPage(page));
+await rm(dist, { recursive: true, force: true });
+await mkdir(dist, { recursive: true });
+
+const [
+  headTemplate,
+  headerTemplate,
+  footerTemplate,
+  modalTemplate,
+  backToTopTemplate
+] = await Promise.all([
+  readFile(resolve(source, 'components/head.html'), 'utf8'),
+  readFile(resolve(source, 'components/header.html'), 'utf8'),
+  readFile(resolve(source, 'components/footer.html'), 'utf8'),
+  readFile(resolve(source, 'components/modal.html'), 'utf8'),
+  readFile(resolve(source, 'components/back-to-top.html'), 'utf8')
+]);
+
+const pagesDir = resolve(source, 'pages');
+const pageDirs = (await readdir(pagesDir, { withFileTypes: true }))
+  .filter((entry) => entry.isDirectory())
+  .map((entry) => entry.name)
+  .sort();
+
+if (pageDirs.length !== 7) {
+  throw new Error(`Expected 7 page directories, found ${pageDirs.length}: ${pageDirs.join(', ')}`);
 }
 
-await cp(resolve(root, 'source/styles.css'), resolve(dist, 'styles.css'));
-await cp(resolve(root, 'source/site.js'), resolve(dist, 'site.js'));
-await cp(resolve(root, '.openai/hosting.json'), resolve(dist, '.openai/hosting.json'));
-await mkdir(resolve(dist, 'assets/certificates'), { recursive: true });
-await mkdir(resolve(dist, 'assets/portfolio'), { recursive: true });
-await mkdir(resolve(dist, 'downloads'), { recursive: true });
+const navItems = [
+  { key: 'home', label: 'Home', href: '/' },
+  { key: 'about', label: 'About', href: '/about/' },
+  { key: 'experience', label: 'Exp & Edu', href: '/experience/' },
+  { key: 'use-cases', label: 'Use Cases', href: '/use-cases/' },
+  { key: 'contact', label: 'Contact', href: '/contact/' }
+];
 
-const assets = ['ct-favicon.svg', 'ct-favicon.png', 'ct-logo-horizontal.svg', 'ct-logo-stacked.svg', 'colleen-portfolio-share.jpg'];
-for (const asset of assets) await cp(resolve(root, 'source/assets', asset), resolve(dist, 'assets', asset));
-await cp(resolve(root, 'source/assets/portfolio'), resolve(dist, 'assets/portfolio'), { recursive: true });
-await cp(resolve(root, 'source/assets/certificates'), resolve(dist, 'assets/certificates'), { recursive: true });
-await cp(resolve(root, 'source/downloads'), resolve(dist, 'downloads'), { recursive: true });
+function replaceTokens(template, values) {
+  return Object.entries(values).reduce(
+    (text, [key, value]) => text.replaceAll(`{{${key}}}`, value),
+    template
+  );
+}
 
-await writeFile(resolve(dist, 'robots.txt'), 'User-agent: *\nDisallow: /\n');
-await writeFile(resolve(dist, '404.html'), renderPage({
-  title: 'Page not found', description: 'The requested portfolio page could not be found.', path: '/404.html', active: '',
-  content: '<section class="page-hero section"><p class="eyebrow">404</p><h1>This page has wandered off the backlog.</h1><p class="lead">The useful next move is back to the portfolio home page.</p><a class="button primary" href="/">Return Home</a></section>'
-}));
+function renderNav(activeNav) {
+  const desktopNav = navItems.map((item) => {
+    const active = item.key === activeNav ? ' is-active' : '';
+    const aria = item.key === activeNav ? ' aria-current="page"' : '';
+    return `<a class="ct-nav-link${active}" href="${item.href}"${aria}>${item.label}</a>`;
+  }).join('\n');
+  const mobileNav = navItems.map((item) => {
+    const active = item.key === activeNav ? ' is-active' : '';
+    const aria = item.key === activeNav ? ' aria-current="page"' : '';
+    return `<a class="ct-nav-link${active}" href="${item.href}"${aria}>${item.label}</a>`;
+  }).join('\n');
+  return { desktopNav, mobileNav };
+}
 
-const generated = pages.length + 1;
-console.log(`Built ${generated} pages in ${dist}`);
-for (const asset of ['ct-badge.jpg','ct-vertical.jpg','ct-horizontal.jpg','ct-footer.jpg']) await cp(resolve(root, 'source/assets', asset), resolve(dist, 'assets', asset));
+let generatedPages = 0;
+const allowedOutputs = new Set();
 
-for(const asset of ['ct-header-cropped.svg','ct-footer-cropped.svg','ct-favicon-uat.svg','case-study-visual.svg','project-visual.svg','learning-visual.svg','resume-preview.png']) await cp(resolve(root,'source/assets',asset),resolve(dist,'assets',asset));
+for (const pageDir of pageDirs) {
+  const dir = resolve(pagesDir, pageDir);
+  const page = JSON.parse(await readFile(resolve(dir, 'page.json'), 'utf8'));
+  const content = await readFile(resolve(dir, 'index.html'), 'utf8');
+  for (const required of ['slug', 'path', 'output', 'title', 'description']) {
+    if (!page[required]) throw new Error(`source/pages/${pageDir}/page.json is missing "${required}"`);
+  }
+  if (!Object.hasOwn(page, 'activeNav') || typeof page.activeNav !== 'string') {
+    throw new Error(`source/pages/${pageDir}/page.json is missing string "activeNav"`);
+  }
+  if (!page.path.startsWith('/')) throw new Error(`${page.slug}: page path must start with "/"`);
+  if (!page.output) throw new Error(`${page.slug}: output path is missing`);
+  const output = resolve(dist, page.output);
+  if (output === dist || !output.startsWith(`${dist}${sep}`)) {
+    throw new Error(`${page.slug}: output escapes dist/`);
+  }
+  if (allowedOutputs.has(output)) throw new Error(`Duplicate output path: ${page.output}`);
+  allowedOutputs.add(output);
+  const canonicalUrl = page.path === '/'
+    ? `${siteUrl}/`
+    : `${siteUrl}${page.path}`;
+  const pageStyles = (page.styles || [])
+    .map((href) => `<link rel="stylesheet" href="${href}" />`)
+    .join('\n');
+  const pageScripts = (page.scripts || [])
+    .map((src) => `<script src="${src}" defer></script>`)
+    .join('\n');
+  const nav = renderNav(page.activeNav);
 
+  const head = replaceTokens(headTemplate, {
+    title: page.title,
+    description: page.description,
+    canonicalUrl,
+    siteUrl,
+    ogType: page.ogType || 'website',
+    pageStyles
+  });
+  const header = replaceTokens(headerTemplate, nav);
+  const footer = replaceTokens(footerTemplate, {});
+  const modal = replaceTokens(modalTemplate, {});
+  const backToTop = replaceTokens(backToTopTemplate, {});
+  const html = `<!doctype html>
+<html lang="en">
+<head>
+${head}
+</head>
+<body>
+${header}
+${content}
+${footer}
+${modal}
+${backToTop}
+<script src="/scripts/shell.js" defer></script>
+${pageScripts}
+</body>
+</html>
+`;
 
-for(const asset of ["og-share-card.jpg","proof-photo-1.jpg","proof-photo-2.jpg","proof-photo-3.jpg"]) await cp(resolve(root,"source/assets",asset),resolve(dist,"assets",asset));
-for(const css of ["prototype.css","refinements.css"]) await cp(resolve(root,"source",css),resolve(dist,css));
+  await mkdir(dirname(output), { recursive: true });
+  const rendered = replaceTokens(html, { canonicalUrl, siteUrl });
+  if (/\{\{[^}]*\}\}/.test(rendered)) {
+    const markers = [...rendered.matchAll(/\{\{([^}]+)\}\}/g)].map((match) => match[1]);
+    const openIndex = rendered.indexOf('{{');
+    const closeIndex = rendered.indexOf('}}');
+    const context = rendered.substring(Math.max(0, (openIndex >= 0 ? openIndex : closeIndex) - 40), (openIndex >= 0 ? openIndex : closeIndex) + 80);
+    throw new Error(`${page.slug}: unresolved template markers remain after assembly: ${markers.join(', ') || '[unnamed]'} — context: ${context}`);
+  }
+  await writeFile(output, rendered);
+  generatedPages += 1;
+}
 
-for(const css of ["contact-prototype.css","approved-shell.css"]) await cp(resolve(root,"source",css),resolve(dist,css));
-await cp(resolve(root,"source/assets/contact-workspace.jpg"),resolve(dist,"assets/contact-workspace.jpg"));
+await cp(resolve(source, 'assets'), resolve(dist, 'assets'), { recursive: true });
+await cp(resolve(source, 'downloads'), resolve(dist, 'downloads'), { recursive: true });
+await cp(resolve(source, 'styles'), resolve(dist, 'styles'), { recursive: true });
+await cp(resolve(source, 'tokens'), resolve(dist, 'tokens'), { recursive: true });
+await cp(resolve(source, 'scripts'), resolve(dist, 'scripts'), { recursive: true });
+await cp(resolve(source, 'static/.htaccess'), resolve(dist, '.htaccess'));
+await cp(resolve(source, 'static/robots.txt'), resolve(dist, 'robots.txt'));
 
-await import('./build-consolidated.mjs');
+console.log(`Built ${generatedPages} modular pages in ${dist}`);
