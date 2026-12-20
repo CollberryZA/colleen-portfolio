@@ -1,0 +1,11 @@
+{
+  "slug": "about",
+  "path": "/about/",
+  "output": "about/index.html",
+  "activeNav": "about",
+  "title": "About — Colleen Thomas | Scrum Master, Technical PM & Business Analyst",
+  "description": "Meet Colleen Thomas and learn how she approaches Scrum, Agile delivery, technical project management, and distributed teamwork.",
+  "ogType": "profile",
+  "styles": ["/styles/utilities.css", "/styles/pages/about.css"],
+  "scripts": ["/scripts/pages/about.js"]
+}

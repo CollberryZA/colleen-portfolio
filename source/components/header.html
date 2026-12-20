@@ -1,0 +1,34 @@
+  <a class="skip-link" href="#main">Skip To Content</a>
+  <header id="siteHeader" class="ct-header">
+    <div class="ct-container ct-header-inner">
+      <a href="/" class="ct-brand-lockup" aria-label="Colleen Thomas Portfolio Home">
+        <span class="ct-logo-badge-header">
+          <span class="ct-logo-monogram">CT</span>
+        </span>
+        <span class="ct-header-rule" aria-hidden="true"></span>
+        <span class="ct-brand-text">
+          <span class="ct-logo-wordmark">Colleen Thomas</span>
+          <span class="ct-brand-subtitle">Senior Scrum Master &amp; Coach</span>
+        </span>
+      </a>
+
+      <nav class="ct-primary-nav" aria-label="Primary Navigation">
+        {{desktopNav}}
+      </nav>
+
+      <button
+        id="mobileMenuBtn"
+        type="button"
+        class="ct-mobile-toggle"
+        aria-label="Toggle navigation menu"
+        aria-expanded="false"
+        aria-controls="mobileNavMenu"
+      >
+        <i class="fa-solid fa-bars" aria-hidden="true"></i>
+      </button>
+    </div>
+
+    <nav id="mobileNavMenu" class="ct-mobile-menu hidden" aria-label="Mobile Navigation">
+      {{mobileNav}}
+    </nav>
+  </header>

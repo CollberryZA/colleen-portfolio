@@ -1,0 +1,32 @@
+/* Terms & 404 Page Styles */
+.terms-content {
+  max-width: 900px;
+}
+
+.terms-content h2 {
+  font-size: 24px;
+  font-weight: 700;
+  margin: 32px 0 10px 0;
+  color: var(--color-charcoal);
+}
+
+.terms-content h2:first-child {
+  margin-top: 0;
+}
+
+.terms-content p {
+  margin: 0 0 14px 0;
+  color: var(--color-body-text);
+  line-height: 1.72;
+}
+
+.terms-inline-link {
+  color: var(--color-berry);
+  font-weight: 600;
+  border-bottom: 1.5px solid var(--color-berry);
+}
+
+.terms-inline-link:hover {
+  color: var(--color-hover-teal);
+  border-color: var(--color-hover-teal);
+}

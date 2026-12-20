@@ -1,0 +1,11 @@
+{
+  "slug": "terms",
+  "path": "/terms/",
+  "output": "terms/index.html",
+  "activeNav": "",
+  "title": "Terms & Conditions — Colleen Thomas | Portfolio",
+  "description": "Portfolio use, confidentiality and contact privacy information for Colleen Thomas.",
+  "ogType": "website",
+  "styles": ["/styles/pages/terms.css"],
+  "scripts": []
+}

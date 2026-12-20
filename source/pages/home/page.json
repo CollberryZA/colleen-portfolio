@@ -1,0 +1,11 @@
+{
+  "slug": "home",
+  "path": "/",
+  "output": "index.html",
+  "activeNav": "home",
+  "title": "Colleen Thomas | Scrum Master & Technical Project Manager",
+  "description": "Colleen Thomas is a Cape Town Scrum Master, Agile delivery lead and technical project manager who brings clarity to complex software delivery.",
+  "ogType": "profile",
+  "styles": ["/styles/pages/home.css"],
+  "scripts": []
+}

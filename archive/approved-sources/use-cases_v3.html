@@ -1,0 +1,1303 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow, noarchive" />
+  <title>Use Cases &amp; Projects — Colleen Thomas | Senior Scrum Master &amp; Coach</title>
+
+  <!-- Approved Brand Fonts: Poppins, Playfair Display, Caveat -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Playfair+Display:wght@600;700&family=Poppins:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <style>
+    /* ==========================================================================
+       01. BRAND DESIGN TOKENS (Colleen Thomas Portfolio Design System)
+       ========================================================================== */
+    :root {
+      --color-berry: #CB3576;
+      --color-berry-dark: #A9285F;
+      --color-hover-teal: #30D5C8;
+      --color-charcoal: #36383E;
+      --color-footer-charcoal: #2B2D31;
+      --color-charcoal-deep: #2C2E33;
+      --color-body-text: #4F535E;
+      --color-muted-text: #6B707B;
+      --color-card-surface: #F4F4F6;
+      --color-beige-frame: #D6CFAF;
+      --color-sand-band: #EAE4D3;
+      --color-sand-border: #D2C9B0;
+      --color-sand-divider: #C4B99B;
+      --color-white: #FFFFFF;
+
+      --container-max: 1180px;
+      --container-px: 32px;
+      --section-py: 80px;
+      --radius-card-lg: 22px;
+      --radius-frame-inner: 14px;
+      --radius-btn: 10px;
+
+      --shadow-soft-card: 0 14px 32px -12px rgba(45, 42, 34, 0.12);
+      --shadow-hover-card: 0 22px 44px -14px rgba(45, 42, 34, 0.2);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      font-size: 16px;
+      overflow-x: hidden;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Poppins', Arial, sans-serif;
+      font-size: 15.5px;
+      line-height: 1.72;
+      color: var(--color-body-text);
+      background-color: var(--color-white);
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, h4 {
+      font-family: 'Poppins', Arial, sans-serif;
+      color: var(--color-charcoal);
+    }
+
+    .ct-container {
+      width: 100%;
+      max-width: var(--container-max);
+      margin-left: auto;
+      margin-right: auto;
+      padding-left: 20px;
+      padding-right: 20px;
+    }
+
+    @media (min-width: 640px) {
+      .ct-container {
+        padding-left: var(--container-px);
+        padding-right: var(--container-px);
+      }
+    }
+
+    .ct-section {
+      padding-top: 56px;
+      padding-bottom: 56px;
+    }
+
+    @media (min-width: 768px) {
+      .ct-section {
+        padding-top: var(--section-py);
+        padding-bottom: var(--section-py);
+      }
+    }
+
+    /* ==========================================================================
+       02. SHARED HEADER
+       ========================================================================== */
+    .ct-header {
+      background-color: var(--color-white);
+      border-bottom: 1px solid #ECECEF;
+      position: sticky;
+      top: 0;
+      z-index: 40;
+    }
+
+    .ct-logo-badge-header {
+      width: 48px;
+      height: 48px;
+      border-radius: 9999px;
+      background-color: var(--color-charcoal);
+      border: 2px solid var(--color-berry);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .ct-logo-monogram {
+      font-family: 'Playfair Display', Georgia, 'Times New Roman', serif;
+      font-weight: 700;
+      color: var(--color-white);
+      line-height: 1;
+      user-select: none;
+    }
+
+    .ct-logo-wordmark {
+      font-family: 'Playfair Display', Georgia, 'Times New Roman', serif;
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      line-height: 1.15;
+    }
+
+    .ct-header-rule {
+      width: 1.5px;
+      height: 32px;
+      background-color: var(--color-berry);
+      flex-shrink: 0;
+    }
+
+    .ct-nav-link {
+      font-family: 'Poppins', sans-serif;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--color-charcoal);
+      text-decoration: none;
+      padding-bottom: 4px;
+      border-bottom: 2px solid transparent;
+      transition: color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .ct-nav-link:hover {
+      color: var(--color-hover-teal);
+      border-bottom-color: var(--color-hover-teal);
+    }
+
+    .ct-nav-link.is-active {
+      color: var(--color-berry);
+      font-weight: 600;
+      border-bottom-color: var(--color-berry);
+    }
+
+    .ct-nav-link.is-active:hover {
+      color: var(--color-hover-teal);
+      border-bottom-color: var(--color-hover-teal);
+    }
+
+    .ct-nav-cta {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 10px 20px;
+      border-radius: var(--radius-btn);
+      background-color: var(--color-berry);
+      border: 2px solid var(--color-berry);
+      color: var(--color-white);
+      font-family: 'Poppins', sans-serif;
+      font-size: 14px;
+      font-weight: 600;
+      line-height: 1.2;
+      text-decoration: none;
+      box-shadow: 0 8px 16px -6px rgba(203, 53, 118, 0.42);
+      transition: transform 0.2s ease, background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+    }
+
+    .ct-nav-cta:hover {
+      transform: translateY(-2px);
+      background-color: var(--color-hover-teal);
+      border-color: var(--color-hover-teal);
+      color: var(--color-white);
+    }
+
+    /* ==========================================================================
+       03. TYPOGRAPHY & BUTTONS
+       ========================================================================== */
+    .ct-eyebrow {
+      display: block;
+      font-family: 'Poppins', sans-serif;
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--color-berry);
+      line-height: 1.4;
+      margin-bottom: 10px;
+    }
+
+    .ct-hero-h1 {
+      font-family: 'Poppins', sans-serif;
+      font-size: 36px;
+      font-weight: 800;
+      line-height: 1.12;
+      letter-spacing: -0.02em;
+      color: var(--color-charcoal);
+      margin: 0 0 14px 0;
+    }
+
+    @media (min-width: 768px) {
+      .ct-hero-h1 {
+        font-size: 46px;
+      }
+    }
+
+    .ct-section-h2 {
+      font-family: 'Poppins', sans-serif;
+      font-size: 28px;
+      font-weight: 700;
+      line-height: 1.2;
+      letter-spacing: -0.015em;
+      color: var(--color-charcoal);
+      margin: 0 0 12px 0;
+    }
+
+    @media (min-width: 768px) {
+      .ct-section-h2 {
+        font-size: 34px;
+      }
+    }
+
+    .ct-signoff {
+      font-family: 'Caveat', cursive;
+      font-size: 24px;
+      font-weight: 700;
+      color: var(--color-charcoal);
+    }
+
+    .ct-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 18px;
+      border-radius: var(--radius-btn);
+      font-family: 'Poppins', sans-serif;
+      font-size: 13.5px;
+      font-weight: 600;
+      line-height: 1.2;
+      text-decoration: none;
+      cursor: pointer;
+      border: 2px solid transparent;
+      transition: transform 0.2s ease, background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+    }
+
+    .ct-btn:hover {
+      transform: translateY(-2px);
+      background-color: var(--color-hover-teal);
+      border-color: var(--color-hover-teal);
+      color: var(--color-white);
+    }
+
+    .ct-btn-primary {
+      background-color: var(--color-berry);
+      border-color: var(--color-berry);
+      color: var(--color-white);
+    }
+
+    .ct-btn-secondary {
+      background-color: var(--color-charcoal);
+      border-color: var(--color-charcoal);
+      color: var(--color-white);
+    }
+
+    /* ==========================================================================
+       04. COLLAPSED USE CASE CARDS (Clean, Compact, Entire Card Interactive)
+       ========================================================================== */
+    .ct-case-card-btn {
+      display: block;
+      width: 100%;
+      text-align: left;
+      background-color: var(--color-white);
+      border: 1px solid var(--color-beige-frame);
+      border-radius: var(--radius-card-lg);
+      padding: 24px 28px;
+      box-shadow: var(--shadow-soft-card);
+      cursor: pointer;
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .ct-case-card-btn:hover,
+    .ct-case-card-btn:focus-visible {
+      transform: translateY(-3px);
+      border-color: var(--color-berry);
+      box-shadow: var(--shadow-hover-card);
+      outline: none;
+    }
+
+    .ct-case-card-btn:hover .ct-expand-arrow,
+    .ct-case-card-btn:focus-visible .ct-expand-arrow {
+      color: var(--color-hover-teal);
+      transform: translateX(4px);
+    }
+
+    .ct-expand-arrow {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 40px;
+      height: 40px;
+      border-radius: 9999px;
+      background-color: var(--color-card-surface);
+      color: var(--color-berry);
+      font-size: 18px;
+      font-weight: 700;
+      flex-shrink: 0;
+      transition: transform 0.2s ease, color 0.2s ease;
+    }
+
+    /* ==========================================================================
+       05. EXPANDED CASE STUDY VIEW & PROJECT EVIDENCE
+       ========================================================================== */
+    .ct-detail-surface {
+      background-color: var(--color-card-surface);
+      border: 1px solid #E3E5EA;
+      border-top: 4px solid var(--color-berry);
+      border-radius: var(--radius-card-lg);
+      padding: 28px;
+      box-shadow: var(--shadow-soft-card);
+    }
+
+    @media (min-width: 768px) {
+      .ct-detail-surface {
+        padding: 40px;
+      }
+    }
+
+    .ct-detail-block {
+      background-color: var(--color-white);
+      border: 1px solid #E6E7EC;
+      border-radius: var(--radius-frame-inner);
+      padding: 22px 24px;
+    }
+
+    .ct-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 5px 13px;
+      border-radius: 9999px;
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--color-charcoal);
+      background-color: var(--color-card-surface);
+      border: 1px solid #D7D9DF;
+    }
+
+    .ct-evidence-card {
+      background-color: var(--color-white);
+      border: 1px solid var(--color-sand-border);
+      border-radius: var(--radius-frame-inner);
+      overflow: hidden;
+      box-shadow: 0 8px 20px -12px rgba(45, 42, 34, 0.14);
+    }
+
+    .ct-evidence-thumb {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background-color: var(--color-card-surface);
+      border-bottom: 1.5px dashed var(--color-sand-divider);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      text-align: center;
+    }
+
+    /* ==========================================================================
+       06. MORE WAYS TO EXPLORE MY WORK (Three Interactive Walkthrough Cards)
+       ========================================================================== */
+    .ct-sand-band {
+      background-color: var(--color-sand-band);
+      border-top: 1px solid var(--color-sand-border);
+      border-bottom: 1px solid var(--color-sand-border);
+    }
+
+    .ct-walkthrough-card {
+      width: 100%;
+      text-align: left;
+      background-color: var(--color-white);
+      border: 1px solid var(--color-sand-border);
+      border-top: 4px solid var(--color-berry);
+      border-radius: var(--radius-card-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow-soft-card);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .ct-walkthrough-card:hover,
+    .ct-walkthrough-card:focus-visible {
+      transform: translateY(-4px);
+      border-color: var(--color-hover-teal);
+      border-top-color: var(--color-hover-teal);
+      box-shadow: var(--shadow-hover-card);
+      outline: none;
+    }
+
+    .ct-walkthrough-thumb {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background-color: var(--color-charcoal);
+      color: var(--color-white);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 16px;
+      text-align: center;
+      border-bottom: 1px solid var(--color-sand-border);
+    }
+
+    .ct-play-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 14px;
+      border-radius: 9999px;
+      background-color: var(--color-berry);
+      color: var(--color-white);
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    /* ==========================================================================
+       07. SHARED FOOTER & BACK TO TOP
+       ========================================================================== */
+    .ct-footer {
+      background-color: var(--color-footer-charcoal);
+      color: #D2D5DC;
+      padding-top: 64px;
+      padding-bottom: 40px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .ct-logo-badge-footer {
+      width: 58px;
+      height: 58px;
+      border-radius: 9999px;
+      background-color: var(--color-charcoal-deep);
+      border: 2px solid var(--color-berry);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .ct-footer-heading {
+      font-family: 'Poppins', sans-serif;
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--color-beige-frame);
+      margin: 0 0 16px 0;
+    }
+
+    .ct-footer-link {
+      display: inline-block;
+      font-size: 14px;
+      color: #D2D5DC;
+      text-decoration: none;
+      margin-bottom: 10px;
+      transition: color 0.2s ease;
+    }
+
+    .ct-footer-link:hover {
+      color: var(--color-hover-teal);
+    }
+
+    .ct-social-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 16px;
+      border-radius: var(--radius-btn);
+      background-color: var(--color-charcoal-deep);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      color: var(--color-white);
+      font-size: 13.5px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+    }
+
+    .ct-social-btn:hover {
+      background-color: var(--color-hover-teal);
+      border-color: var(--color-hover-teal);
+      color: var(--color-white);
+      transform: translateY(-2px);
+    }
+
+    .ct-back-to-top {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 18px;
+      border-radius: var(--radius-btn);
+      background-color: var(--color-charcoal-deep);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      color: var(--color-white);
+      font-family: 'Poppins', sans-serif;
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+    }
+
+    .ct-back-to-top:hover {
+      background-color: var(--color-hover-teal);
+      border-color: var(--color-hover-teal);
+      color: var(--color-white);
+      transform: translateY(-2px);
+    }
+
+    .ct-floating-top {
+      position: fixed;
+      right: 24px;
+      bottom: 24px;
+      z-index: 45;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 11px 18px;
+      border-radius: var(--radius-btn);
+      background-color: var(--color-charcoal-deep);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      color: var(--color-white);
+      font-family: 'Poppins', sans-serif;
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 14px 28px -8px rgba(28, 30, 35, 0.38);
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(12px);
+      pointer-events: none;
+      transition: opacity 0.25s ease, transform 0.25s ease, visibility 0.25s ease, background-color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .ct-floating-top.is-visible {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+      pointer-events: auto;
+    }
+
+    .ct-floating-top:hover,
+    .ct-floating-top:focus-visible {
+      background-color: var(--color-hover-teal);
+      border-color: var(--color-hover-teal);
+      color: var(--color-white);
+      transform: translateY(-2px);
+      outline: none;
+    }
+  </style>
+</head>
+
+<body>
+  <!-- ========================================================================
+       3. SHARED HEADER
+       ======================================================================== -->
+  <header id="siteHeader" class="ct-header">
+    <div class="ct-container flex items-center justify-between h-20">
+      <a href="/" class="flex items-center gap-3.5 no-underline group" aria-label="Colleen Thomas Home">
+        <span class="ct-logo-badge-header">
+          <span class="ct-logo-monogram text-[21px]">CT</span>
+        </span>
+        <span class="ct-header-rule" aria-hidden="true"></span>
+        <span class="flex flex-col">
+          <span class="ct-logo-wordmark text-[#36383E] group-hover:text-[#30D5C8] transition-colors">
+            COLLEEN THOMAS
+          </span>
+          <span class="text-[11.5px] font-medium text-[#6B707B] tracking-wide">
+            Senior Scrum Master &amp; Coach
+          </span>
+        </span>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-7" aria-label="Primary Navigation">
+        <a href="/" class="ct-nav-link">Home</a>
+        <a href="/about/" class="ct-nav-link">About</a>
+        <a href="/experience/" class="ct-nav-link">Exp &amp; Edu</a>
+        <a href="/use-cases/" class="ct-nav-link is-active" aria-current="page">Use Cases</a>
+        <a href="/contact/" class="ct-nav-cta">Let's Connect <span aria-hidden="true">↗</span></a>
+      </nav>
+
+      <button
+        id="mobileMenuBtn"
+        type="button"
+        class="md:hidden inline-flex items-center justify-center p-2.5 rounded-lg text-[#36383E] hover:text-[#30D5C8] focus:outline-none"
+        aria-label="Toggle navigation menu"
+        aria-expanded="false"
+        aria-controls="mobileNavMenu"
+      >
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+        </svg>
+      </button>
+    </div>
+
+    <div id="mobileNavMenu" class="hidden md:hidden bg-white border-t border-[#ECECEF] px-5 py-4 space-y-3">
+      <a href="/" class="block ct-nav-link py-1">Home</a>
+      <a href="/about/" class="block ct-nav-link py-1">About</a>
+      <a href="/experience/" class="block ct-nav-link py-1">Exp &amp; Edu</a>
+      <a href="/use-cases/" class="block ct-nav-link is-active py-1" aria-current="page">Use Cases</a>
+      <a href="/contact/" class="ct-nav-cta w-full mt-2">Let's Connect <span aria-hidden="true">↗</span></a>
+    </div>
+  </header>
+
+  <main>
+    <!-- ======================================================================
+         4. PAGE INTRODUCTION (Compact, No Dev/JSON Controls)
+         ====================================================================== -->
+    <section id="useCasesTop" class="bg-white border-b border-[#ECECEF] py-12 md:py-16">
+      <div class="ct-container">
+        <div class="max-w-3xl">
+          <span class="ct-eyebrow">USE CASES &amp; PROJECTS</span>
+          <h1 class="ct-hero-h1">Work. Context. Evidence.</h1>
+          <p class="text-[16px] text-[#4F535E] m-0">
+            Explore selected delivery scenarios, practical problem-solving and the outcomes behind the work.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         5 & 6 & 7. COLLAPSED CARDS + EXPANDED CASE STUDY & EVIDENCE
+         ====================================================================== -->
+    <section class="ct-section bg-white" aria-label="Use Cases and Case Studies">
+      <div class="ct-container">
+        <!-- Collapsed Vertically Stacked View (3 Cards, Zero Filters) -->
+        <div id="collapsedCasesView" class="space-y-5"></div>
+
+        <!-- Expanded Dedicated Case Study View -->
+        <div id="expandedCaseView" class="hidden" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         8. MORE WAYS TO EXPLORE MY WORK (Three Interactive Walkthroughs)
+         ====================================================================== -->
+    <section class="ct-section ct-sand-band" aria-labelledby="exploreHeading">
+      <div class="ct-container">
+        <div class="max-w-2xl mb-10">
+          <span class="ct-eyebrow">PRACTICAL DEMONSTRATIONS</span>
+          <h2 id="exploreHeading" class="ct-section-h2">More Ways to Explore My Work</h2>
+          <p class="text-[15.5px] text-[#4F535E] m-0">
+            Explore practical demonstrations of the tools, techniques and working practices behind effective delivery.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-7">
+          <button type="button" class="ct-walkthrough-card" data-walkthrough="tooling" aria-label="Open Agile Tooling & Collaboration walkthrough">
+            <div class="ct-walkthrough-thumb">
+              <span class="text-[11px] uppercase tracking-[0.14em] text-[#D6CFAF] font-semibold">Loom Embed Slot</span>
+              <span class="ct-play-chip">▶ Preview Walkthrough</span>
+            </div>
+            <div class="p-6 flex-1 flex flex-col justify-between">
+              <div>
+                <span class="ct-eyebrow !mb-1">Agile Tooling &amp; Collaboration</span>
+                <h3 class="text-[18px] font-bold text-[#36383E] mb-2">Figma vs Miro Retrospective Comparison.</h3>
+                <p class="text-[14px] text-[#4F535E] m-0">
+                  Explore how different collaboration platforms support retrospective facilitation, team participation and actionable outcomes.
+                </p>
+              </div>
+              <span class="mt-5 inline-flex items-center gap-1.5 text-[13.5px] font-semibold text-[#CB3576]">
+                Watch Preview <span aria-hidden="true">→</span>
+              </span>
+            </div>
+          </button>
+
+          <button type="button" class="ct-walkthrough-card" data-walkthrough="visibility" aria-label="Open Delivery Visibility walkthrough">
+            <div class="ct-walkthrough-thumb">
+              <span class="text-[11px] uppercase tracking-[0.14em] text-[#D6CFAF] font-semibold">Loom Embed Slot</span>
+              <span class="ct-play-chip">▶ Preview Walkthrough</span>
+            </div>
+            <div class="p-6 flex-1 flex flex-col justify-between">
+              <div>
+                <span class="ct-eyebrow !mb-1">Delivery Visibility</span>
+                <h3 class="text-[18px] font-bold text-[#36383E] mb-2">Making Work Visible.</h3>
+                <p class="text-[14px] text-[#4F535E] m-0">
+                  A visual walkthrough of how Jira boards, dependencies, delivery reporting and stakeholder communication create transparency.
+                </p>
+              </div>
+              <span class="mt-5 inline-flex items-center gap-1.5 text-[13.5px] font-semibold text-[#CB3576]">
+                Watch Preview <span aria-hidden="true">→</span>
+              </span>
+            </div>
+          </button>
+
+          <button type="button" class="ct-walkthrough-card" data-walkthrough="practices" aria-label="Open Working Practices walkthrough">
+            <div class="ct-walkthrough-thumb">
+              <span class="text-[11px] uppercase tracking-[0.14em] text-[#D6CFAF] font-semibold">Loom Embed Slot</span>
+              <span class="ct-play-chip">▶ Preview Walkthrough</span>
+            </div>
+            <div class="p-6 flex-1 flex flex-col justify-between">
+              <div>
+                <span class="ct-eyebrow !mb-1">Working Practices</span>
+                <h3 class="text-[18px] font-bold text-[#36383E] mb-2">Behind the Delivery.</h3>
+                <p class="text-[14px] text-[#4F535E] m-0">
+                  Explore the practical activities, routines and facilitation techniques that support effective Agile delivery.
+                </p>
+              </div>
+              <span class="mt-5 inline-flex items-center gap-1.5 text-[13.5px] font-semibold text-[#CB3576]">
+                Watch Preview <span aria-hidden="true">→</span>
+              </span>
+            </div>
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ========================================================================
+       WALKTHROUGH / LOOM MODAL
+       ======================================================================== -->
+  <div
+    id="walkthroughModal"
+    class="fixed inset-0 z-50 hidden items-center justify-center bg-[#2B2D31]/75 backdrop-blur-sm p-4"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modalTitle"
+  >
+    <div class="bg-white rounded-[22px] max-w-2xl w-full p-6 sm:p-8 shadow-2xl border-t-4 border-[#CB3576]">
+      <div class="flex items-start justify-between gap-4 mb-4">
+        <div>
+          <span id="modalEyebrow" class="ct-eyebrow !mb-1">WALKTHROUGH</span>
+          <h3 id="modalTitle" class="text-[22px] font-bold text-[#36383E] m-0">Title</h3>
+        </div>
+        <button
+          id="closeModalBtn"
+          type="button"
+          class="w-9 h-9 rounded-lg border border-[#E2E4E9] bg-[#F4F4F6] text-[#36383E] hover:bg-[#30D5C8] hover:border-[#30D5C8] hover:text-white flex items-center justify-center font-bold transition-colors"
+          aria-label="Close walkthrough modal"
+        >
+          ×
+        </button>
+      </div>
+
+      <div class="aspect-video w-full rounded-[14px] bg-[#2B2D31] text-white border border-[#D2C9B0] flex flex-col items-center justify-center p-6 text-center mb-5">
+        <span class="text-[11px] uppercase tracking-[0.14em] text-[#D6CFAF] font-semibold mb-2">Reserved Loom Embed Slot</span>
+        <p id="modalSlotText" class="text-[14px] text-[#E5E7EB] max-w-md m-0"></p>
+      </div>
+
+      <p id="modalDescription" class="text-[15px] text-[#4F535E] mb-6"></p>
+
+      <div class="flex justify-end">
+        <button id="doneModalBtn" type="button" class="ct-btn ct-btn-primary">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       9. SHARED FOOTER (4 Columns, Synced Labels)
+       ======================================================================== -->
+  <footer class="ct-footer">
+    <div class="ct-container">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-10 pb-12 border-b border-white/10">
+        <div class="md:col-span-4 space-y-4">
+          <a href="/" class="inline-flex items-center gap-3.5 no-underline group" aria-label="Colleen Thomas Home">
+            <span class="ct-logo-badge-footer">
+              <span class="ct-logo-monogram text-[24px]">CT</span>
+            </span>
+            <span class="ct-header-rule !h-9" aria-hidden="true"></span>
+            <span class="flex flex-col">
+              <span class="ct-logo-wordmark text-white group-hover:text-[#30D5C8] transition-colors">
+                COLLEEN THOMAS
+              </span>
+              <span class="text-[11.5px] font-medium text-[#D6CFAF]">
+                Senior Scrum Master &amp; Coach
+              </span>
+            </span>
+          </a>
+          <p class="text-sm text-[#C5C9D2] leading-relaxed max-w-xs m-0">
+            My professional portfolio for delivery experience, evidence and learning.
+          </p>
+          <p class="ct-signoff !text-[#D6CFAF] m-0">Colleen Thomas</p>
+        </div>
+
+        <div class="md:col-span-2">
+          <h3 class="ct-footer-heading">PORTFOLIO</h3>
+          <ul class="list-none p-0 m-0">
+            <li><a href="/" class="ct-footer-link">Home</a></li>
+            <li><a href="/about/" class="ct-footer-link">About</a></li>
+            <li><a href="/experience/" class="ct-footer-link">Exp &amp; Edu</a></li>
+            <li><a href="/use-cases/" class="ct-footer-link">Use Cases</a></li>
+            <li><a href="/contact/" class="ct-footer-link">Let's Connect</a></li>
+          </ul>
+        </div>
+
+        <div class="md:col-span-3">
+          <h3 class="ct-footer-heading">RÉSUMÉ OPTIONS</h3>
+          <ul class="list-none p-0 m-0">
+            <li><a href="/downloads/colleen-thomas-full-resume.pdf" class="ct-footer-link">View Full Resume (PDF)</a></li>
+            <li><a href="/downloads/colleen-thomas-summary.pdf" class="ct-footer-link">View Summary (PDF)</a></li>
+            <li><a href="/experience/#education" class="ct-footer-link">Education &amp; Certificates</a></li>
+          </ul>
+        </div>
+
+        <div class="md:col-span-3">
+          <h3 class="ct-footer-heading">CONTACT</h3>
+          <div class="space-y-2 text-sm text-[#D2D5DC] mb-5">
+            <p class="m-0"><a href="https://wa.me/27839296777" target="_blank" rel="noopener noreferrer" class="ct-footer-link !mb-0">083-929-6777</a></p>
+            <p class="m-0"><a href="mailto:colleen@digiberry.io" class="ct-footer-link !mb-0">colleen@digiberry.io</a></p>
+            <p class="m-0 text-xs text-[#AEB3BE]">Cape Town, South Africa • UTC+2</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2.5">
+            <a href="https://www.linkedin.com/in/colleenpthomas/" target="_blank" rel="noopener noreferrer" class="ct-social-btn" aria-label="LinkedIn Profile">
+              <span>LinkedIn</span>
+            </a>
+            <a href="https://github.com/collberryza" target="_blank" rel="noopener noreferrer" class="ct-social-btn" aria-label="GitHub Profile">
+              <span>GitHub</span>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="pt-7 flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+        <div class="space-y-1 text-xs text-[#9FA5B2]">
+          <p class="m-0">© 2026 Colleen Thomas. All rights reserved.</p>
+          <p class="m-0">For professional review. Examples are sanitised; confidential client material is not published.</p>
+        </div>
+
+        <div class="flex items-center gap-6 self-end md:self-auto">
+          <a href="/terms/" class="ct-footer-link !mb-0 text-xs">Terms &amp; Conditions</a>
+          <button id="backToTopBtn" type="button" class="ct-back-to-top" aria-label="Back to top">
+            <span>↑</span>
+            <span>Back To Top</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Floating Back To Top Button -->
+  <button id="floatingBackToTopBtn" type="button" class="ct-floating-top" aria-label="Scroll back to top">
+    <span aria-hidden="true">↑</span>
+    <span>Back To Top</span>
+  </button>
+
+  <script>
+    const USE_CASES = [
+      {
+        id: "uc-01",
+        ref: "UC-01",
+        category: "FinTech & Payments",
+        title: "Payment API & Compliance Delivery Alignment",
+        summary: "Coordinating engineering, product and compliance stakeholders around payment integration and release readiness.",
+        date: "2026",
+        overview: "Prototype delivery scenario representing payment API integration and release-readiness coordination across multi-currency payment workflows and compliance checkpoints.",
+        challenge: "Aligning engineering, product, operations and compliance stakeholders around integration dependencies and release gates without creating late-stage bottlenecks.",
+        responsibilities: [
+          "Scrum Master facilitation",
+          "Delivery coordination",
+          "Business analysis",
+          "Stakeholder alignment",
+          "Dependency management",
+          "Release readiness"
+        ],
+        approach: [
+          "Backlog refinement",
+          "Sprint planning",
+          "Daily Scrum",
+          "Sprint reviews",
+          "Retrospectives",
+          "Stakeholder communication",
+          "Delivery reporting"
+        ],
+        decisionsAndDependencies: "Sequenced API integration milestones around external gateway readiness and compliance sign-off criteria prior to release.",
+        outcomesAndLessons: "Supports structured readiness reviews and clearer stakeholder alignment. Verified client metrics are not published in this prototype.",
+        skills: [
+          "Scrum",
+          "Jira",
+          "Confluence",
+          "Business Analysis",
+          "Release Management",
+          "Stakeholder Management",
+          "Dependency Management",
+          "Delivery Governance"
+        ],
+        evidence: [
+          {
+            category: "Jira Board Screenshot",
+            title: "Payment Integration Workflow Board",
+            description: "Placeholder for a sanitised Jira board showing workflow stages, blockers and release-readiness items.",
+            actionLabel: "Evidence Slot Ready"
+          },
+          {
+            category: "Confluence Documentation",
+            title: "Release Readiness & Compliance Checklist",
+            description: "Placeholder for sanitised Confluence documentation covering sign-off gates and dependency notes.",
+            actionLabel: "Evidence Slot Ready"
+          }
+        ]
+      },
+      {
+        id: "uc-02",
+        ref: "UC-02",
+        category: "Multi-Squad Agile",
+        title: "Unblocking Cross-Squad Dependencies & Cadence",
+        summary: "Creating visibility, ownership and predictable delivery across distributed engineering teams.",
+        date: "2026",
+        overview: "Prototype delivery scenario reflecting multi-squad Agile coaching and cadence alignment across distributed engineering teams operating across time zones.",
+        challenge: "Maintaining shared sprint visibility, clear ownership and timely escalation of cross-team dependencies across concurrent squads.",
+        responsibilities: [
+          "Scrum Master facilitation",
+          "Agile coaching",
+          "Delivery coordination",
+          "Dependency management",
+          "Risk and impediment management",
+          "Continuous improvement"
+        ],
+        approach: [
+          "Sprint planning",
+          "Backlog refinement",
+          "Daily Scrum",
+          "Sprint reviews",
+          "Retrospectives",
+          "Cross-team coordination",
+          "Jira workflow management",
+          "Delivery reporting"
+        ],
+        decisionsAndDependencies: "Standardised shared integration checkpoints and demo-readiness criteria ahead of cross-squad reviews.",
+        outcomesAndLessons: "Encourages repeatable ceremony habits and transparent blocker tracking. No unverified performance metrics are claimed.",
+        skills: [
+          "Scrum",
+          "Agile Coaching",
+          "Jira",
+          "Confluence",
+          "Dependency Management",
+          "Delivery Governance"
+        ],
+        evidence: [
+          {
+            category: "Jira Dependency Tracking",
+            title: "Cross-Squad Dependency & Sprint View",
+            description: "Placeholder for a sanitised Jira dependency or sprint report view.",
+            actionLabel: "Evidence Slot Ready"
+          },
+          {
+            category: "Project Planning Artefact",
+            title: "Cadence & Ceremony Operating Guide",
+            description: "Placeholder for a sanitised planning artefact or process diagram.",
+            actionLabel: "Evidence Slot Ready"
+          }
+        ]
+      },
+      {
+        id: "uc-03",
+        ref: "UC-03",
+        category: "Platform & Data Continuity",
+        title: "Controlled Cutover & Data Protection Readiness",
+        summary: "Coordinating operational readiness, data protection and controlled delivery transitions.",
+        date: "February–October 2026",
+        overview: "Prototype delivery scenario covering staged cutover planning, operational readiness and data-continuity checks during platform modernisation.",
+        challenge: "Balancing live operational continuity with staged migration tasks, UAT verification and rollback planning across distributed teams.",
+        responsibilities: [
+          "Delivery coordination",
+          "Stakeholder alignment",
+          "Backlog management",
+          "Risk and impediment management",
+          "Release readiness",
+          "Continuous improvement"
+        ],
+        approach: [
+          "Backlog refinement",
+          "Cross-team coordination",
+          "Jira workflow management",
+          "Stakeholder communication",
+          "Delivery reporting"
+        ],
+        decisionsAndDependencies: "Gated cutover windows behind verified backup checks, UAT sign-off and documented rollback triggers.",
+        outcomesAndLessons: "Highlights disciplined pre-cutover checks and calm stakeholder updates. Production metrics remain pending verification.",
+        skills: [
+          "Jira",
+          "Confluence",
+          "Release Management",
+          "Stakeholder Management",
+          "Dependency Management",
+          "Delivery Governance"
+        ],
+        evidence: [
+          {
+            category: "Confluence Documentation",
+            title: "Cutover Runbook & Data Checklists",
+            description: "Placeholder for a sanitised Confluence runbook and verification checklist.",
+            actionLabel: "Evidence Slot Ready"
+          },
+          {
+            category: "Process Diagram",
+            title: "Staged Cutover & Rollback Flow",
+            description: "Placeholder for a sanitised process diagram illustrating cutover gates.",
+            actionLabel: "Evidence Slot Ready"
+          }
+        ]
+      }
+    ];
+
+    const WALKTHROUGHS = {
+      tooling: {
+        eyebrow: "Agile Tooling & Collaboration",
+        title: "Figma vs Miro Retrospective Comparison.",
+        description: "Explore how different collaboration platforms support retrospective facilitation, team participation and actionable outcomes.",
+        slotText: "Replace with approved Loom embed URL after prototype sign-off."
+      },
+      visibility: {
+        eyebrow: "Delivery Visibility",
+        title: "Making Work Visible.",
+        description: "A visual walkthrough of how Jira boards, dependencies, delivery reporting and stakeholder communication create transparency.",
+        slotText: "Replace with approved Loom embed URL after prototype sign-off."
+      },
+      practices: {
+        eyebrow: "Working Practices",
+        title: "Behind the Delivery.",
+        description: "Explore the practical activities, routines and facilitation techniques that support effective Agile delivery.",
+        slotText: "Replace with approved Loom embed URL after prototype sign-off."
+      }
+    };
+
+    document.addEventListener("DOMContentLoaded", function () {
+      const mobileMenuBtn = document.getElementById("mobileMenuBtn");
+      const mobileNavMenu = document.getElementById("mobileNavMenu");
+      if (mobileMenuBtn && mobileNavMenu) {
+        mobileMenuBtn.addEventListener("click", function () {
+          const expanded = mobileMenuBtn.getAttribute("aria-expanded") === "true";
+          mobileMenuBtn.setAttribute("aria-expanded", String(!expanded));
+          mobileNavMenu.classList.toggle("hidden");
+        });
+      }
+
+      const collapsedView = document.getElementById("collapsedCasesView");
+      const expandedView = document.getElementById("expandedCaseView");
+      let lastTriggerEl = null;
+
+      function renderCollapsedCards() {
+        collapsedView.innerHTML = USE_CASES.map((uc) => `
+          <button
+            type="button"
+            class="ct-case-card-btn"
+            data-case-id="${uc.id}"
+            aria-label="Open ${uc.ref} ${uc.title}"
+          >
+            <div class="flex items-start sm:items-center justify-between gap-4">
+              <div class="space-y-1.5 min-w-0">
+                <div class="flex flex-wrap items-center gap-2.5 text-[12px]">
+                  <span class="font-bold text-[#CB3576]">${uc.ref}</span>
+                  <span class="text-[#D2C9B0]" aria-hidden="true">•</span>
+                  <span class="font-semibold text-[#6B707B]">${uc.category}</span>
+                  <span class="text-[#D2C9B0]" aria-hidden="true">•</span>
+                  <span class="text-[#6B707B] font-medium">${uc.date}</span>
+                </div>
+                <h2 class="text-[20px] sm:text-[23px] font-bold text-[#36383E] m-0 leading-snug">${uc.title}</h2>
+                <p class="text-[14.5px] text-[#6B707B] m-0 max-w-3xl">${uc.summary}</p>
+              </div>
+              <span class="ct-expand-arrow" aria-hidden="true">→</span>
+            </div>
+          </button>
+        `).join("");
+
+        collapsedView.querySelectorAll(".ct-case-card-btn").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            lastTriggerEl = btn;
+            openExpandedCase(btn.dataset.caseId);
+          });
+        });
+      }
+
+      function openExpandedCase(caseId) {
+        const uc = USE_CASES.find((item) => item.id === caseId);
+        if (!uc) return;
+
+        expandedView.innerHTML = `
+          <div class="ct-detail-surface">
+            <div class="flex flex-wrap items-center justify-between gap-4 pb-5 mb-7 border-b border-[#E2E4E9]">
+              <button
+                type="button"
+                id="backToUseCasesBtn"
+                class="inline-flex items-center gap-2 text-[14px] font-semibold text-[#CB3576] hover:text-[#30D5C8] bg-transparent border-0 cursor-pointer p-0 transition-colors"
+              >
+                <span aria-hidden="true">←</span> Back to Use Cases
+              </button>
+              <span class="text-[12.5px] font-medium text-[#6B707B]">${uc.ref} • ${uc.category} • ${uc.date}</span>
+            </div>
+
+            <div class="mb-8">
+              <span class="ct-eyebrow">${uc.ref} — ${uc.category}</span>
+              <h2 class="text-[26px] sm:text-[34px] font-extrabold text-[#36383E] m-0 mb-2 leading-tight">${uc.title}</h2>
+              <p class="text-[15.5px] text-[#4F535E] max-w-3xl m-0">${uc.summary}</p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+              <!-- Left Main Column: A–G -->
+              <div class="lg:col-span-7 space-y-5">
+                <div class="ct-detail-block">
+                  <h3 class="text-[12px] font-bold uppercase tracking-[0.12em] text-[#CB3576] mb-2">A. Project Overview</h3>
+                  <p class="text-[14.5px] text-[#4F535E] m-0">${uc.overview}</p>
+                </div>
+
+                <div class="ct-detail-block">
+                  <h3 class="text-[12px] font-bold uppercase tracking-[0.12em] text-[#CB3576] mb-2">B. The Challenge</h3>
+                  <p class="text-[14.5px] text-[#4F535E] m-0">${uc.challenge}</p>
+                </div>
+
+                <div class="ct-detail-block">
+                  <h3 class="text-[12px] font-bold uppercase tracking-[0.12em] text-[#CB3576] mb-2">C. My Role &amp; Responsibilities</h3>
+                  <ul class="list-disc pl-5 space-y-1 text-[14.5px] text-[#4F535E] m-0">
+                    ${uc.responsibilities.map((r) => `<li>${r}</li>`).join("")}
+                  </ul>
+                </div>
+
+                <div class="ct-detail-block">
+                  <h3 class="text-[12px] font-bold uppercase tracking-[0.12em] text-[#CB3576] mb-2">D. Approach &amp; Delivery</h3>
+                  <ul class="list-disc pl-5 space-y-1 text-[14.5px] text-[#4F535E] m-0">
+                    ${uc.approach.map((a) => `<li>${a}</li>`).join("")}
+                  </ul>
+                </div>
+
+                <div class="ct-detail-block">
+                  <h3 class="text-[12px] font-bold uppercase tracking-[0.12em] text-[#CB3576] mb-2">E. Key Decisions &amp; Dependencies</h3>
+                  <p class="text-[14.5px] text-[#4F535E] m-0">${uc.decisionsAndDependencies}</p>
+                </div>
+
+                <div class="ct-detail-block">
+                  <h3 class="text-[12px] font-bold uppercase tracking-[0.12em] text-[#CB3576] mb-2">F. Outcomes &amp; Lessons Learned</h3>
+                  <p class="text-[14.5px] text-[#4F535E] m-0">${uc.outcomesAndLessons}</p>
+                </div>
+
+                <div class="ct-detail-block">
+                  <h3 class="text-[12px] font-bold uppercase tracking-[0.12em] text-[#CB3576] mb-3">G. Skills &amp; Technologies</h3>
+                  <div class="flex flex-wrap gap-2">
+                    ${uc.skills.map((s) => `<span class="ct-pill">${s}</span>`).join("")}
+                  </div>
+                </div>
+              </div>
+
+              <!-- Right Column: Project Evidence -->
+              <aside class="lg:col-span-5 space-y-5" aria-label="Project Evidence">
+                <div class="bg-white rounded-[16px] border border-[#D2C9B0] p-5">
+                  <span class="ct-eyebrow !mb-1">PROJECT EVIDENCE</span>
+                  <h3 class="text-[18px] font-bold text-[#36383E] m-0 mb-1">Artefact Placeholders</h3>
+                  <p class="text-[13px] text-[#6B707B] m-0">
+                    Visual placeholders reserved for approved, sanitised Jira screenshots and Confluence documentation.
+                  </p>
+                </div>
+
+                ${uc.evidence.map((ev) => `
+                  <article class="ct-evidence-card">
+                    <div class="ct-evidence-thumb">
+                      <span class="text-[11px] font-bold uppercase tracking-[0.12em] text-[#CB3576] mb-1">Placeholder Thumbnail</span>
+                      <span class="text-[13px] font-semibold text-[#36383E]">${ev.category}</span>
+                    </div>
+                    <div class="p-5 space-y-2.5">
+                      <span class="text-[11px] font-bold uppercase tracking-[0.12em] text-[#6B707B]">${ev.category}</span>
+                      <h4 class="text-[16px] font-bold text-[#36383E] m-0">${ev.title}</h4>
+                      <p class="text-[13.5px] text-[#4F535E] m-0">${ev.description}</p>
+                      <button
+                        type="button"
+                        class="ct-btn ct-btn-secondary mt-2 evidence-note-btn"
+                        data-ev-title="${ev.title}"
+                        data-ev-cat="${ev.category}"
+                      >
+                        ${ev.actionLabel}
+                      </button>
+                    </div>
+                  </article>
+                `).join("")}
+              </aside>
+            </div>
+          </div>
+        `;
+
+        collapsedView.classList.add("hidden");
+        expandedView.classList.remove("hidden");
+        document.getElementById("useCasesTop").scrollIntoView({ behavior: "smooth", block: "start" });
+
+        const backBtn = document.getElementById("backToUseCasesBtn");
+        backBtn.focus();
+        backBtn.addEventListener("click", () => {
+          expandedView.classList.add("hidden");
+          expandedView.innerHTML = "";
+          collapsedView.classList.remove("hidden");
+          document.getElementById("useCasesTop").scrollIntoView({ behavior: "smooth", block: "start" });
+          if (lastTriggerEl) {
+            lastTriggerEl.focus();
+          }
+        });
+
+        expandedView.querySelectorAll(".evidence-note-btn").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            openWalkthroughModal({
+              eyebrow: btn.dataset.evCat,
+              title: btn.dataset.evTitle,
+              description: "Sanitised evidence will be linked here once final screenshots or Confluence references are approved.",
+              slotText: "Pending approved Jira / Confluence / image asset."
+            });
+          });
+        });
+      }
+
+      renderCollapsedCards();
+
+      // Walkthrough Modal + Escape Key Support
+      const modal = document.getElementById("walkthroughModal");
+      const modalEyebrow = document.getElementById("modalEyebrow");
+      const modalTitle = document.getElementById("modalTitle");
+      const modalDescription = document.getElementById("modalDescription");
+      const modalSlotText = document.getElementById("modalSlotText");
+      const closeModalBtn = document.getElementById("closeModalBtn");
+      const doneModalBtn = document.getElementById("doneModalBtn");
+      let lastModalTrigger = null;
+
+      function openWalkthroughModal(payload) {
+        modalEyebrow.textContent = payload.eyebrow;
+        modalTitle.textContent = payload.title;
+        modalDescription.textContent = payload.description;
+        modalSlotText.textContent = payload.slotText;
+        modal.classList.remove("hidden");
+        modal.classList.add("flex");
+        closeModalBtn.focus();
+      }
+
+      function closeWalkthroughModal() {
+        modal.classList.add("hidden");
+        modal.classList.remove("flex");
+        if (lastModalTrigger) {
+          lastModalTrigger.focus();
+          lastModalTrigger = null;
+        }
+      }
+
+      document.querySelectorAll("[data-walkthrough]").forEach((card) => {
+        card.addEventListener("click", () => {
+          lastModalTrigger = card;
+          const item = WALKTHROUGHS[card.dataset.walkthrough];
+          if (item) openWalkthroughModal(item);
+        });
+      });
+
+      closeModalBtn.addEventListener("click", closeWalkthroughModal);
+      doneModalBtn.addEventListener("click", closeWalkthroughModal);
+      modal.addEventListener("click", (e) => {
+        if (e.target === modal) closeWalkthroughModal();
+      });
+
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && !modal.classList.contains("hidden")) {
+          closeWalkthroughModal();
+        }
+      });
+
+      // Back To Top
+      function scrollToTop() {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+      document.getElementById("backToTopBtn").addEventListener("click", scrollToTop);
+      const floatingTop = document.getElementById("floatingBackToTopBtn");
+      floatingTop.addEventListener("click", scrollToTop);
+
+      const siteHeader = document.getElementById("siteHeader");
+      if (siteHeader && "IntersectionObserver" in window) {
+        new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            floatingTop.classList.toggle("is-visible", !entry.isIntersecting);
+          });
+        }, { threshold: 0 }).observe(siteHeader);
+      }
+    });
+  </script>
+</body>
+</html>
