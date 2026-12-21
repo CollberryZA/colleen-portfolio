@@ -14,11 +14,15 @@ The repository's only build dependencies are Node.js core modules.
 npm run build
 npm run validate
 npm run build:validate
+npm run build:staging
 ```
 
 - `npm run build` creates a clean `dist/`.
 - `npm run validate` verifies the generated artifact.
 - `npm run build:validate` performs a clean build and full validation.
+- `npm run build:staging` creates and validates a clean artifact with staging canonical URLs.
+
+Use `npm run build:staging` for the non-indexed staging site. Use `npm run build:validate` for production-canonical output. These commands do not deploy.
 
 ## Build Sources
 

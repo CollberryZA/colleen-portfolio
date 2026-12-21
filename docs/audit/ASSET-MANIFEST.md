@@ -1,9 +1,9 @@
 # Portfolio Asset and Download Manifest
 
-**Audit Date:** 2026-12-20  
+**Audit Date:** 2026-12-21
 **Scope:** Original files in `source/assets/` and `source/downloads/`, plus the separately hosted introduction video.
 
-No active visual asset or approved document was compressed, converted, renamed after approval, or replaced. Every file listed here remains in its original format.
+The approved About and Use Cases designs remain the reference for active pages. UC03 evidence attachments supplied with a double `.png` suffix contained JPEG data; repository copies were converted to valid PNG files, and the internal hostname in the Image 03 copy was replaced with `example.invalid`. Other evidence screenshots were not altered.
 
 ## Brand Assets
 
@@ -46,10 +46,23 @@ No active visual asset or approved document was compressed, converted, renamed a
 
 | Asset | Purpose | Active Use |
 |---|---|---|
-| `source/assets/pages/use-cases/uc01-raid-gap-tracker.jpg` | Sanitised UC-01 RAID/gap evidence | UC-01 evidence panel |
-| `source/assets/pages/use-cases/uc01-release-readiness-checklist.jpg` | Sanitised UC-01 release-readiness evidence | UC-01 evidence panel |
-| `source/assets/pages/use-cases/uc01-jira-sprint-3-board.jpg` | Sanitised UC-01 Jira sprint evidence | UC-01 evidence panel |
-| `source/assets/pages/use-cases/uc01-cohort-delivery-dashboard.jpg` | Sanitised UC-01 delivery dashboard evidence | UC-01 evidence panel |
+| `source/assets/media/uc01-ledgerflow-board.png` | Jira Sprint 3 board evidence | UC01 card and first gallery item |
+| `source/assets/media/uc01-release-readiness.png` | Release readiness checklist | UC01 Delivery Gates / Readiness |
+| `source/assets/media/uc01-gap-visibility-tracker.png` | Cohort gap and visibility tracker | UC01 Risk & Visibility |
+| `source/assets/media/uc01-delivery-analytics.png` | Delivery analytics and traceability dashboard | UC01 Outcomes & Telemetry |
+| `source/assets/media/uc02_01_squad_wip_board.png` | Squad WIP board | UC02 gallery, Image 01 |
+| `source/assets/media/uc02_02_cfd_cycle_time.png` | Cumulative flow and cycle-time evidence | UC02 gallery, Image 02 |
+| `source/assets/media/uc02_03_governance_playbook.png` | Governance playbook | UC02 gallery, Image 03 |
+| `source/assets/media/uc02_04_retro_flow_scorecard.png` | Retrospective flow scorecard | UC02 gallery, Image 04 |
+| `source/assets/media/uc03_01_ingestion_pipeline.png` | Sprint telemetry and commit ingestion pipeline | UC03 gallery, Image 01 |
+| `source/assets/media/uc03_02_sprint_summary_ui.png` | AI sprint summary and risk digest | UC03 gallery, Image 02 |
+| `source/assets/media/uc03_03_release_notes_diff.png` | Release-note draft and Jira/PR traceability | UC03 gallery, Image 03 |
+| `source/assets/media/uc03_04_approval_scorecard.png` | Human sign-off and audit scorecard | UC03 gallery, Image 04 |
+| `source/assets/media/figjam-vs-miro-thumbnail.png` | FigJam vs Miro demonstration thumbnail | More Ways to Explore: Agile Tooling & Collaboration |
+| `source/assets/media/making-work-visible-thumbnail.png` | Kanban visibility demonstration thumbnail | More Ways to Explore: Delivery Visibility |
+| `source/assets/media/behind-the-delivery-thumbnail.png` | Delivery practices demonstration thumbnail | More Ways to Explore: Working Practices |
+
+The four earlier UC-01 images, which are no longer referenced by active page code, are retained under `archive/legacy-assets/` and are not copied to `dist/`.
 
 ## Introduction Video Asset
 

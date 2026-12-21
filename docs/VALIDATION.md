@@ -5,10 +5,12 @@
 ```powershell
 npm run validate
 npm run build:validate
+npm run build:staging
 ```
 
 `npm run validate` validates an existing `dist/`.
 `npm run build:validate` removes and recreates `dist/`, then validates it.
+`npm run build:staging` removes and recreates `dist/` with staging canonical URLs, then runs the staging validation profile.
 
 ## Report
 

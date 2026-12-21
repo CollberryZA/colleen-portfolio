@@ -3,6 +3,8 @@
 **Audit Date:** 2026-12-20  
 **Scope:** All images, SVGs, favicons, documents, certificates, and video assets in `source/`, `dist/`, `about_v2.html`, `use-cases_v3.html`, and uploaded files.
 
+> Historical pre-implementation inventory. Its proposed destinations and “Required?” values describe the audit-time state, not the current repository. See `ASSET-MANIFEST.md` for the current asset map and `../RELEASE-READINESS.md` for current release caveats.
+
 ---
 
 ## 1. Brand, Social & UI Graphics (`source/assets/` & `dist/assets/`)

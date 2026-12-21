@@ -3,10 +3,10 @@ RewriteEngine On
 DirectoryIndex index.html
 
 # Explicit deny for accidental internal-path exposure
-RewriteRule ^(source|scripts|docs|archive|package\.json)(/|$) - [F,L]
+RewriteRule ^(source|docs|archive|\.git|\.github|node_modules|package\.json)(/|$) - [F,L]
 
 # Staging and production must expose only this static artifact
-<FilesMatch "(^\.|package\.json$|composer\.json$|composer\.lock$|README|^source$|^scripts$|^docs$|^archive$)">
+<FilesMatch "(^\.|package\.json$|composer\.json$|composer\.lock$|README|^source$|^docs$|^archive$)">
   Require all denied
 </FilesMatch>
 

@@ -44,9 +44,14 @@ jobs:
       - name: Set up Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: '24'
+          node-version-file: .nvmrc
 
-      - name: Build and validate artifact
+      - name: Build and validate staging artifact
+        if: github.ref == 'refs/heads/staging' || github.base_ref == 'staging'
+        run: npm run build:staging
+
+      - name: Build and validate production-canonical artifact
+        if: github.ref != 'refs/heads/staging' && github.base_ref != 'staging'
         run: npm run build:validate
 
       - name: Upload generated artifact
@@ -55,5 +60,6 @@ jobs:
         with:
           name: portfolio-dist
           path: dist/
+          include-hidden-files: true
           if-no-files-found: error
           retention-days: 7

@@ -100,6 +100,13 @@ No legacy files remain in active source or script directories.
 - The build copies `source/static/.htaccess` and `source/static/robots.txt` into `dist/`.
 - Legacy `.htaccess`, worker, monolith, and legacy scripts remain archived rather than deployed.
 
+## Post-Migration Update (2026-12-21)
+
+- UC01 now uses the four current `source/assets/media/uc01-*.png` files. The four earlier UC01 images listed above are superseded, no longer referenced by active code, and retained under `archive/legacy-assets/`.
+- UC02 and UC03 evidence galleries and the three portfolio video thumbnails use the current media assets documented in `docs/audit/ASSET-MANIFEST.md`.
+- `dist/` remains generated output and is not tracked or merged from the old `main` build artifacts.
+- See `docs/RELEASE-READINESS.md` for the reviewed branch comparison, current UC03 production blockers, validation, and staging deployment status.
+
 ## Approved Design Preservation
 
 ### About
