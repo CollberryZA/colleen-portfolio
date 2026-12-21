@@ -1,4 +1,25 @@
-tmp/
+# Build output (generated via `npm run build`, never manually maintained)
+dist/
+
+# Dependencies & local caches
 node_modules/
+tmp/
+.cache/
+
+# Secrets & environment config
 .env
+.env.*
+*.pem
+*.key
+
+# OS & editor files
 desktop.ini
+.DS_Store
+Thumbs.db
+*.log
+
+# Oversized local media backups (hosted externally via Vimeo)
+local-media-backup/
+*.mp4
+*.mov
+*.avi

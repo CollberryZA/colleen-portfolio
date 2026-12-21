@@ -1,0 +1,55 @@
+/* ============================================================================
+   Colleen Thomas — Brand Identity & Design System Tokens
+   Single Source of Truth aligned with Client Brand Guidelines PDF
+   ============================================================================ */
+:root {
+  /* Brand Palette */
+  --color-berry: #CB3576;
+  --color-berry-dark: #A9285F;
+  --color-hover-teal: #30D5C8;
+  --color-charcoal: #36383E;
+  --color-charcoal-deep: #2C2E33;
+  --color-footer-bg: #2B2D31;
+  --color-body-text: #4F535E;
+  --color-muted-text: #6B707B;
+  --color-card-surface: #F4F4F6;
+  --color-beige-frame: #D6CFAF;
+  --color-sand-band: #EAE4D3;
+  --color-sand-border: #D2C9B0;
+  --color-sand-divider: #C4B99B;
+  --color-white: #FFFFFF;
+
+  /* Typography */
+  --font-sans: 'Poppins', Arial, sans-serif;
+  --font-serif: 'Playfair Display', Georgia, 'Times New Roman', serif;
+  --font-script: 'Caveat', cursive;
+
+  /* Layout & Spatial Rhythm */
+  --container-max-width: 1180px;
+  --container-padding-x: 32px;
+  --section-padding-y: 88px;
+  --grid-gap: 36px;
+
+  /* Radii */
+  --radius-card-lg: 24px;
+  --radius-card-md: 22px;
+  --radius-frame-inner: 16px;
+  --radius-btn: 10px;
+
+  /* Elevation & Shadows */
+  --shadow-3d-card:
+    0 28px 50px -12px rgba(45, 42, 34, 0.22),
+    0 12px 24px -6px rgba(45, 42, 34, 0.10),
+    0 1px 3px rgba(45, 42, 34, 0.06);
+  --shadow-3d-card-hover:
+    0 36px 64px -12px rgba(45, 42, 34, 0.28),
+    0 16px 32px -6px rgba(45, 42, 34, 0.14),
+    0 2px 6px rgba(45, 42, 34, 0.08);
+  --shadow-3d-note:
+    0 24px 44px -8px rgba(0, 0, 0, 0.24),
+    0 8px 18px -4px rgba(0, 0, 0, 0.11);
+  --shadow-soft-card:
+    0 14px 32px -12px rgba(45, 42, 34, 0.12);
+  --shadow-hover-card:
+    0 22px 44px -14px rgba(45, 42, 34, 0.20);
+}

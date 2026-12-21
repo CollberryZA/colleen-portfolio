@@ -1,0 +1,11 @@
+{
+  "slug": "404",
+  "path": "/404.html",
+  "output": "404.html",
+  "activeNav": "",
+  "title": "Page Not Found — Colleen Thomas | Portfolio",
+  "description": "The requested portfolio page could not be found.",
+  "ogType": "website",
+  "styles": ["/styles/pages/terms.css"],
+  "scripts": []
+}
